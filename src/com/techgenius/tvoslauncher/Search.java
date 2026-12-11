@@ -153,7 +153,7 @@ final class Search {
         List<String> countries = HomeDashboard.getEffectiveReleasesCountries(c);
         String country = (countries != null && !countries.isEmpty())
                 ? countries.get(0) : HomeDashboard.defaultCountryForUiLang(c);
-        if (country == null || country.trim().isEmpty()) country = "US";
+        if (country == null || country.trim().isEmpty()) country = "PT";
         country = country.trim().toUpperCase(Locale.US);
         if ("AZ".equals(country)) country = "TR";
 
