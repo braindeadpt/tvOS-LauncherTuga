@@ -85,6 +85,7 @@ public final class HomeDashboard {
     private static final String KEY_W_CLEANUP = "widget_cleanup";
     private static final String KEY_WIDGET_ORDER = "widget_order";
     private static final String KEY_ALL_DEFAULT_V2 = "widgets_all_default_v2";
+    private static final String KEY_ALL_DEFAULT_V3 = "widgets_all_default_v3";
 
     public static final String WIDGET_PRAYER = "prayer";
     public static final String WIDGET_FOOTBALL = "football";
@@ -236,9 +237,16 @@ public final class HomeDashboard {
         if (!sp.getBoolean(KEY_ALL_DEFAULT_V2, false)) {
             sp.edit()
                     .putBoolean(KEY_ALL_DEFAULT_V2, true)
-                    .putBoolean(KEY_W_CRICKET, true)
                     .putBoolean(KEY_W_NEWS, true)
                     .putBoolean(KEY_W_TOP_MEDIA, true)
+                    .apply();
+        }
+        if (!sp.getBoolean(KEY_ALL_DEFAULT_V3, false)) {
+            // Tuga fork: cricket and prayer times are irrelevant defaults for Portugal.
+            sp.edit()
+                    .putBoolean(KEY_ALL_DEFAULT_V3, true)
+                    .putBoolean(KEY_W_CRICKET, false)
+                    .putBoolean(KEY_W_PRAYER, false)
                     .apply();
         }
         return sp;
@@ -261,7 +269,7 @@ public final class HomeDashboard {
     }
 
     public static boolean isWidgetPrayerEnabled(Context c) {
-        return prefs(c).getBoolean(KEY_W_PRAYER, true);
+        return prefs(c).getBoolean(KEY_W_PRAYER, false);
     }
 
     public static void setWidgetPrayerEnabled(Context c, boolean en) {
@@ -293,7 +301,7 @@ public final class HomeDashboard {
     }
 
     public static boolean isWidgetCricketEnabled(Context c) {
-        return prefs(c).getBoolean(KEY_W_CRICKET, true);
+        return prefs(c).getBoolean(KEY_W_CRICKET, false);
     }
 
     public static void setWidgetCricketEnabled(Context c, boolean en) {
