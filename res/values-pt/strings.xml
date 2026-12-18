@@ -1538,7 +1538,7 @@ Quer analisar?"</string>
  <string name="news_age_minutes">"Há %1$s min"</string>
  <string name="news_age_now">"Agora mesmo"</string>
  <string name="news_age_yesterday">"Ontem"</string>
- <string name="power_service_desc">"Permite que a TV Bela remapeie botões do comando, abra a sobreposição do Painel de controlo sobre qualquer aplicação, suspenda a TV (Desligar, Temporizador de suspensão) e feche aplicações em segundo plano."</string>
+ <string name="power_service_desc">"Permite que o TV Bela remapeie botões do comando, abra a sobreposição do Painel de controlo sobre qualquer aplicação, suspenda a TV (Desligar, Temporizador de suspensão) e feche aplicações em segundo plano."</string>
  <string name="presentation_image_missing_media">"Falta multimédia no diapositivo de imagem"</string>
  <string name="presentation_video_missing_media">"Falta multimédia no diapositivo de vídeo"</string>
  <string name="presentation_web_5_seconds_less_bccb7d2e">"Menos 5 segundos"</string>
