@@ -1122,7 +1122,12 @@ public class SetupActivity extends Activity {
                     .setTitle(I18n.resourceString(SetupActivity.this, R.string.text_adb_mode_required))
                     .setMessage(I18n.resourceString(SetupActivity.this, R.string.text_you_need_the_adb_mode_enabled_for_this_t))
                     .setPositiveButton(I18n.resourceString(SetupActivity.this, R.string.text_enable_adb_now), (d, w) -> {
-                        LocalAdb.setAdbMode(this, LocalAdb.ADB_MODE_PERSISTENT);
+                        // Do not flip the device into persistent ADB mode from the normal path:
+                        // enable it only for this step and close it again afterwards, unless the
+                        // user explicitly chose a persistent mode in "Avançado".
+                        final int modeNow = LocalAdb.getAdbMode(this);
+                        final boolean closeAfterStep = modeNow != LocalAdb.ADB_MODE_PERSISTENT
+                                && modeNow != LocalAdb.ADB_MODE_WIFI;
                         android.app.AlertDialog progress = new android.app.AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert)
                                 .setTitle(I18n.resourceString(SetupActivity.this, R.string.text_enabling_adb))
                                 .setMessage(I18n.resourceString(SetupActivity.this, R.string.text_turning_on_adb_debugging_for_this_troubl))
@@ -1138,6 +1143,9 @@ public class SetupActivity extends Activity {
                             show(index, 0);
                             if (success || LocalAdb.isAdbSettingEnabled(this) || LocalAdb.portReachable) {
                                 stepAction.run();
+                                if (closeAfterStep) {
+                                    scheduleAdbCloseAfterStep();
+                                }
                             } else {
                                 new android.app.AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert)
                                         .setTitle(I18n.resourceString(SetupActivity.this, R.string.text_turn_on_adb_debugging))
@@ -1161,6 +1169,29 @@ public class SetupActivity extends Activity {
             return;
         }
         stepAction.run();
+    }
+
+    private final android.os.Handler adbCloseHandler =
+            new android.os.Handler(android.os.Looper.getMainLooper());
+    private Runnable pendingAdbClose;
+
+    /**
+     * Troubleshooting steps (set default launcher, disable stock launchers) need ADB for a few
+     * seconds only. When the user did not explicitly pick a persistent ADB mode, the port is
+     * closed again shortly after the step starts — the step's own commands complete in the
+     * first seconds, and closeAdbPort also records the secure-close mode.
+     */
+    private void scheduleAdbCloseAfterStep() {
+        if (pendingAdbClose != null) {
+            adbCloseHandler.removeCallbacks(pendingAdbClose);
+        }
+        pendingAdbClose = () -> {
+            if (isFinishing()) return;
+            int modeNow = LocalAdb.getAdbMode(this);
+            if (modeNow == LocalAdb.ADB_MODE_PERSISTENT || modeNow == LocalAdb.ADB_MODE_WIFI) return;
+            LocalAdb.closeAdbPort(SetupActivity.this, null);
+        };
+        adbCloseHandler.postDelayed(pendingAdbClose, 20000L);
     }
 
     private void proceedToEasyAdbOrDirections() {

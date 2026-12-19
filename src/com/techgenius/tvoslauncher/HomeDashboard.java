@@ -134,6 +134,7 @@ public final class HomeDashboard {
     private static final String KEY_PRAYER_CACHE_JSON = "prayer_cache_json";
     private static final String KEY_PRAYER_CACHE_DAY = "prayer_cache_day";
     private static final String KEY_PRAYER_CACHE_CITY = "prayer_cache_city";
+    private static final String KEY_PRAYER_CACHE_METHOD = "prayer_cache_method";
 
     /** Popular quick-pick cities for Prayer Times: { "City, Country", "lat", "lon" }. */
     public static final String[][] PRAYER_POPULAR_CITIES = {
@@ -885,7 +886,11 @@ public final class HomeDashboard {
         if (!force && sp.getInt(KEY_PRAYER_CACHE_DAY, -1) == todayKey) {
             String cachedJson = sp.getString(KEY_PRAYER_CACHE_JSON, null);
             String cachedCity = sp.getString(KEY_PRAYER_CACHE_CITY, "");
-            if (cachedJson != null && (curCity.isEmpty() || curCity.equalsIgnoreCase(cachedCity))) {
+            // The cache is only valid for the calculation method it was fetched with — after an
+            // app update the default method may have changed, and yesterday's method must not
+            // keep serving times under the new method's name.
+            boolean methodMatches = sp.getInt(KEY_PRAYER_CACHE_METHOD, -1) == getPrayerMethod(c);
+            if (cachedJson != null && methodMatches && (curCity.isEmpty() || curCity.equalsIgnoreCase(cachedCity))) {
                 PrayerData d = parsePrayerJson(cachedJson, cachedCity);
                 if (d != null) {
                     if (cb != null) cb.onResult(d);
@@ -942,6 +947,7 @@ public final class HomeDashboard {
                             .putString(KEY_PRAYER_CACHE_JSON, resp)
                             .putInt(KEY_PRAYER_CACHE_DAY, todayKey)
                             .putString(KEY_PRAYER_CACHE_CITY, city)
+                            .putInt(KEY_PRAYER_CACHE_METHOD, method)
                             .apply();
                     if (cb != null) {
                         MAIN.post(() -> cb.onResult(parsed));
@@ -1166,7 +1172,7 @@ public final class HomeDashboard {
         "Bayern Munich", "Borussia Dortmund", "Bayer Leverkusen", "RB Leipzig",
         "Inter Milan", "AC Milan", "Juventus", "Napoli", "AS Roma", "Atalanta",
         "PSG", "Marseille", "Monaco", "Lyon",
-        "Ajax", "PSV", "Feyenoord", "Benfica", "Sporting CP", "Porto",
+        "Ajax", "PSV", "Feyenoord", "Benfica", "Sporting", "Porto",
         "Al-Nassr", "Al-Hilal", "Al-Ittihad", "Inter Miami", "Boca Juniors", "River Plate", "Flamengo"
     };
 
@@ -1202,7 +1208,7 @@ public final class HomeDashboard {
         if (raw == null) {
             Set<String> def = new HashSet<String>();
             def.add("Benfica");
-            def.add("FC Porto");
+            def.add("Porto");
             def.add("Sporting");
             return def;
         }
