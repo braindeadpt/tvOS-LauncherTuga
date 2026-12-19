@@ -297,13 +297,23 @@ final class AdminServer {
      * Streams the request body to a temp file, then extracts the file part (multipart/form-data,
      * field "file") or treats the whole body as the file (raw upload with X-File-Name).
      */
+    /** Slides are images and short clips: 256 MiB per upload is generous and keeps a weak box's storage safe. */
+    static final long MAX_UPLOAD_BYTES = 256L * 1024 * 1024;
+    /** Playlist/config JSON never exceeds a few dozen kilobytes in practice. */
+    static final long MAX_JSON_BYTES = 1024 * 1024;
+
     private void upload(Req r, OutputStream out) throws Exception {
+        if (r.contentLength > MAX_UPLOAD_BYTES + 1024 * 1024) {
+            drain(r);
+            json(out, 413, new JSONObject().put("error", I18n.resourceString(AdminServer.this.context, R.string.text_upload_too_large)));
+            return;
+        }
         File dir = new File(context.getCacheDir(), "uploads");
         dir.mkdirs();
         File raw = File.createTempFile("body", ".part", dir);
         try {
             try (OutputStream fo = new FileOutputStream(raw)) {
-                copy(r.body, fo, r.contentLength);
+                copyLimited(r.body, fo, r.contentLength, MAX_UPLOAD_BYTES + 1024 * 1024);
             }
             String type = headerOr(r.headers, "content-type", "");
             String name = header(r, "x-file-name");
@@ -492,8 +502,9 @@ final class AdminServer {
 
     private static JSONObject body(Req r) throws Exception {
         if (r.contentLength <= 0) return new JSONObject();
+        if (r.contentLength > MAX_JSON_BYTES) throw new IOException("body too large");
         ByteArrayOutputStream b = new ByteArrayOutputStream((int) Math.min(r.contentLength, 1 << 20));
-        copy(r.body, b, r.contentLength);
+        copyLimited(r.body, b, r.contentLength, MAX_JSON_BYTES);
         String s = b.toString("UTF-8").trim();
         return s.isEmpty() ? new JSONObject() : new JSONObject(s);
     }
@@ -503,6 +514,21 @@ final class AdminServer {
             @Override public void write(int b) { }
             @Override public void write(byte[] b, int o, int l) { }
         }, r.contentLength);
+    }
+
+    /** Like {@link #copy} but throws once more than {@code max} bytes have been written. */
+    private static void copyLimited(InputStream in, OutputStream out, long limit, long max) throws IOException {
+        byte[] buf = new byte[64 * 1024];
+        long left = limit;
+        long written = 0;
+        while (left > 0) {
+            int n = in.read(buf, 0, (int) Math.min(buf.length, left));
+            if (n < 0) break;
+            written += n;
+            if (written > max) throw new IOException("upload too large");
+            out.write(buf, 0, n);
+            left -= n;
+        }
     }
 
     private static void copy(InputStream in, OutputStream out, long limit) throws IOException {
@@ -543,6 +569,7 @@ final class AdminServer {
             case 403: return "Forbidden";
             case 404: return "Not Found";
             case 409: return "Conflict";
+            case 413: return "Payload Too Large";
             default: return "Internal Server Error";
         }
     }

@@ -323,7 +323,7 @@ public final class HomeDashboard {
     }
 
     public static boolean isWidgetNewsEnabled(Context c) {
-        return prefs(c).getBoolean(KEY_W_NEWS, true);
+        return prefs(c).getBoolean(KEY_W_NEWS, false);
     }
 
     public static void setWidgetNewsEnabled(Context c, boolean en) {
@@ -331,7 +331,7 @@ public final class HomeDashboard {
     }
 
     public static boolean isWidgetTopMediaEnabled(Context c) {
-        return prefs(c).getBoolean(KEY_W_TOP_MEDIA, true);
+        return prefs(c).getBoolean(KEY_W_TOP_MEDIA, false);
     }
 
     public static void setWidgetTopMediaEnabled(Context c, boolean en) {

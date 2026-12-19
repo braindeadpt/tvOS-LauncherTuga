@@ -739,6 +739,19 @@ public final class AppUpdater {
                     if (conn == null || conn.getResponseCode() != 200) {
                         throw new Exception("Download failed");
                     }
+                    // Weak boxes have little free storage: refuse the download up front when the
+                    // APK (plus a safety margin for the installer copy) does not fit.
+                    long contentLen = conn.getContentLength();
+                    long needed = (contentLen > 0 ? contentLen : 20_000_000L) * 2 + 5_000_000L;
+                    try {
+                        android.os.StatFs st = new android.os.StatFs(updatesDir.getAbsolutePath());
+                        long free = st.getAvailableBytes();
+                        if (free < needed) {
+                            throw new Exception("Not enough free storage (" + (free / 1_000_000) + " MB free, need ~" + (needed / 1_000_000) + " MB)");
+                        }
+                    } catch (IllegalArgumentException ignored) {
+                        // StatFs unavailable on this path: try the download anyway
+                    }
                     try (InputStream in = conn.getInputStream();
                          FileOutputStream fos = new FileOutputStream(partFile)) {
                         byte[] buf = new byte[32768];
@@ -818,6 +831,18 @@ public final class AppUpdater {
                                     Toast.LENGTH_LONG).show();
                         }
                     });
+                    return;
+                }
+                // The update must actually be newer in versionCode terms: a rebaked or re-signed
+                // build with the same or lower code would fail to install or silently downgrade.
+                if (!isVersionCodeUpgrade(appCtx, apkFile)) {
+                    downloading = false;
+                    try { if (apkFile.exists()) apkFile.delete(); } catch (Throwable ignored) {
+                    }
+                    if (onUiRefresh != null) MAIN.post(onUiRefresh);
+                    MAIN.post(() -> Toast.makeText(appCtx,
+                            I18n.resourceString(appCtx, R.string.text_update_not_newer_cannot_update),
+                            Toast.LENGTH_LONG).show());
                     return;
                 }
                 prefs(appCtx).edit().remove(KEY_INCOMPATIBLE_VER).apply();
@@ -1454,6 +1479,21 @@ public final class AppUpdater {
      * the archive must also carry the owner's release certificate fingerprint, and every parsing
      * problem fails closed.
      */
+    /** True only when the APK's versionCode is strictly greater than the installed build's. */
+    public static boolean isVersionCodeUpgrade(Context c, File apk) {
+        try {
+            android.content.pm.PackageManager pm = c.getPackageManager();
+            PackageInfo arc = pm.getPackageArchiveInfo(apk.getAbsolutePath(), 0);
+            PackageInfo cur = pm.getPackageInfo(c.getPackageName(), 0);
+            if (arc == null || cur == null) return false;
+            long arcCode = Build.VERSION.SDK_INT >= 28 ? arc.getLongVersionCode() : arc.versionCode;
+            long curCode = Build.VERSION.SDK_INT >= 28 ? cur.getLongVersionCode() : cur.versionCode;
+            return arcCode > curCode;
+        } catch (Throwable t) {
+            return false;
+        }
+    }
+
     public static boolean isSignatureCompatible(Context c, File apk) {
         if (c == null || apk == null || !apk.exists()) return false;
         try {

@@ -125,6 +125,7 @@ public class SetupActivity extends Activity {
         steps.add(this::homeAndPermissions);
         steps.add(this::defaultHomeSetup);
         steps.add(this::buttonMapperSetup);
+        steps.add(this::privacy);
         steps.add(this::finish_);
         boolean trustedLaunch = LaunchTrust.isInitialLaunchTrusted(this, getIntent());
         if (trustedLaunch && getIntent().getBooleanExtra("skip", false)) {  // adb: --ez skip true marks setup as done
@@ -993,10 +994,6 @@ public class SetupActivity extends Activity {
         }
 
         // permMode == 2: Manual Setup
-        if (!Perms.hasLocation(this) && !askedLocation) {
-            askedLocation = true;
-            handler.postDelayed(() -> Perms.requestLocation(this), 600);
-        }
         title(I18n.resourceString(SetupActivity.this, R.string.text_finish_setting_up));
         TextView s = subtitle(I18n.resourceString(SetupActivity.this, R.string.text_tvos_launcher_works_best_as_the_home_scr));
         ((LinearLayout.LayoutParams) s.getLayoutParams()).bottomMargin = u(16);
@@ -1005,11 +1002,6 @@ public class SetupActivity extends Activity {
         option(l, I18n.resourceString(SetupActivity.this, R.string.text_make_tvos_launcher_the_home_screen),
                 home ? I18n.resourceString(SetupActivity.this, R.string.text_the_home_button_opens_tvos_launcher) : I18n.resourceString(SetupActivity.this, R.string.text_choose_tvos_launcher_when_asked), home,
                 () -> Perms.requestDefaultHome(this));
-        if (!Perms.hasLocation(this)) {
-            option(l, I18n.resourceString(SetupActivity.this, R.string.text_show_the_wi_fi_name),
-                    I18n.resourceString(SetupActivity.this, R.string.text_in_control_center_needs_location_access), false,
-                    () -> Perms.requestLocation(this));
-        }
         if (Perms.listenerSupported(this) && !Perms.hasListener(this)) {
             option(l, I18n.resourceString(SetupActivity.this, R.string.text_continue_watching),
                     I18n.resourceString(SetupActivity.this, R.string.text_remember_what_you_play_in_each_app), false, () -> Perms.requestListener(this));
@@ -1287,6 +1279,25 @@ public class SetupActivity extends Activity {
                 mappedKeys.isEmpty() ? I18n.resourceString(SetupActivity.this, R.string.text_you_can_also_configure_buttons_later_in) : null,
                 false,
                 this::next);
+        dots();
+    }
+
+    void privacy() {
+        title(I18n.resourceString(SetupActivity.this, R.string.text_privacy));
+        subtitle(I18n.resourceString(SetupActivity.this, R.string.privacy_wizard_subtitle));
+        LinearLayout l = scrollableList();
+        for (String id : Privacy.ALL) {
+            final String fid = id;
+            option(l, Privacy.label(this, fid),
+                    Privacy.detail(this, fid) + " - " + (Privacy.enabled(this, fid)
+                            ? I18n.resourceString(SetupActivity.this, R.string.status_on)
+                            : I18n.resourceString(SetupActivity.this, R.string.status_off)),
+                    Privacy.enabled(this, fid), () -> {
+                        Privacy.setEnabled(this, fid, !Privacy.enabled(this, fid));
+                        show(index, 0);
+                    });
+        }
+        option(l, I18n.resourceString(SetupActivity.this, R.string.text_next_9f81b4), null, false, this::next);
         dots();
     }
 

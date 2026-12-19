@@ -14,9 +14,7 @@ import android.graphics.drawable.GradientDrawable;
 import android.os.Bundle;
 import android.os.Handler;
 import android.provider.Settings;
-import android.speech.RecognitionListener;
 import android.speech.RecognizerIntent;
-import android.speech.SpeechRecognizer;
 import android.text.Editable;
 import android.text.InputType;
 import android.text.TextUtils;
@@ -157,8 +155,6 @@ final class SearchPanel {
     GradientDrawable micBg;
     ImageView sourcesBtn;
     GradientDrawable sourcesBg;
-    SpeechRecognizer recognizer;
-    boolean listening, heard;
     boolean suppressTextWatch;
     int gen;
     String failed;
@@ -179,7 +175,9 @@ final class SearchPanel {
         apps = Search.apps(a, host.apps());
         searchableApps = Search.discoverSearchableApps(a);
         voice = new Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH).resolveActivity(a.getPackageManager()) != null;
-        live = SpeechRecognizer.isRecognitionAvailable(a);
+        // In-place dictation needs RECORD_AUDIO, which this privacy build does not request:
+        // the mic button always hands over to the TV's own voice-input app instead.
+        live = false;
 
         layer = new FrameLayout(a);
         layer.setClickable(true);
@@ -617,43 +615,13 @@ final class SearchPanel {
     void paintMic() {
         if (mic == null) return;
         boolean f = mic.isFocused();
-        micBg.setColor(listening ? 0xFFFF3B30 : f ? 0xF2FFFFFF : 0x1EFFFFFF);
-        micBg.setStroke(Math.max(1, dp(0.8f)), listening ? 0xFFFF3B30 : f ? 0xFFFFFFFF : 0x2EFFFFFF);
-        mic.setImageBitmap(Glyphs.get("mic", dp(20), listening || !f ? 0xFFF4F4F6 : 0xFF111114));
+        micBg.setColor(f ? 0xF2FFFFFF : 0x1EFFFFFF);
+        micBg.setStroke(Math.max(1, dp(0.8f)), f ? 0xFFFFFFFF : 0x2EFFFFFF);
+        mic.setImageBitmap(Glyphs.get("mic", dp(20), !f ? 0xFFF4F4F6 : 0xFF111114));
     }
 
     void listen() {
-        if (listening) {
-            if (recognizer != null) recognizer.stopListening();
-            return;
-        }
-        if (!live) {
-            prompt();
-            return;
-        }
-        if (a.checkSelfPermission(Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED) {
-            a.requestPermissions(new String[]{Manifest.permission.RECORD_AUDIO}, REQ_MIC);
-            return;
-        }
-        try {
-            if (recognizer == null) {
-                recognizer = SpeechRecognizer.createSpeechRecognizer(a);
-                recognizer.setRecognitionListener(new Dictation());
-            }
-            listening = true;
-            heard = false;
-            paintMic();
-            showQuery();
-            recognizer.startListening(speechIntent());
-        } catch (Exception e) {
-            stopped();
-            prompt();
-        }
-    }
-
-    void onMicPermission(boolean granted) {
-        if (granted) listen();
-        else prompt();
+        prompt();
     }
 
     Intent speechIntent() {
@@ -684,61 +652,11 @@ final class SearchPanel {
     }
 
     void stopped() {
-        listening = false;
         if (mic != null) mic.animate().scaleX(mic.isFocused() ? 1.1f : 1f).scaleY(mic.isFocused() ? 1.1f : 1f).setDuration(150).start();
         paintMic();
         showQuery();
     }
 
-    final class Dictation implements RecognitionListener {
-        @Override public void onReadyForSpeech(Bundle b) { }
-        @Override public void onBeginningOfSpeech() { }
-        @Override public void onBufferReceived(byte[] buf) { }
-        @Override public void onEndOfSpeech() { }
-        @Override public void onEvent(int type, Bundle b) { }
-
-        @Override public void onRmsChanged(float db) {
-            if (mic == null || !listening) return;
-            float s = 1f + Math.max(0f, Math.min(1f, (db + 2f) / 12f)) * 0.18f;
-            mic.setScaleX(s);
-            mic.setScaleY(s);
-        }
-
-        @Override public void onPartialResults(Bundle b) {
-            String t = first(b);
-            if (!t.isEmpty() && !closed) {
-                heard = true;
-                setQuery(t.toLowerCase());
-            }
-        }
-
-        @Override public void onResults(Bundle b) {
-            String t = first(b);
-            if (closed) return;
-            stopped();
-            if (!t.isEmpty()) setQuery(t.toLowerCase());
-        }
-
-        @Override public void onError(int error) {
-            if (closed) return;
-            boolean wasHeard = heard;
-            stopped();
-            if (error == SpeechRecognizer.ERROR_INSUFFICIENT_PERMISSIONS
-                    || (!wasHeard && (error == SpeechRecognizer.ERROR_CLIENT || error == SpeechRecognizer.ERROR_SERVER
-                    || error == SpeechRecognizer.ERROR_RECOGNIZER_BUSY))) {
-                prompt();
-            } else if (!wasHeard) {
-                queryEdit.setHint(error == SpeechRecognizer.ERROR_NETWORK || error == SpeechRecognizer.ERROR_NETWORK_TIMEOUT
-                        ? I18n.resourceString(a, R.string.text_voice_needs_the_internet)
-                        : I18n.resourceString(a, R.string.text_didn_t_catch_that_press_the_mic_to_try_a));
-            }
-        }
-
-        String first(Bundle b) {
-            ArrayList<String> r = b == null ? null : b.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION);
-            return r == null || r.isEmpty() || r.get(0) == null ? "" : r.get(0).trim();
-        }
-    }
 
     void onVoice(Intent data) {
         if (data == null) return;
@@ -748,9 +666,7 @@ final class SearchPanel {
 
     void showQuery() {
         boolean empty = query.length() == 0;
-        queryEdit.setHint(listening
-                ? I18n.resourceString(a, R.string.text_listening)
-                : I18n.resourceString(a, R.string.search_hint_click_to_type));
+        queryEdit.setHint(I18n.resourceString(a, R.string.search_hint_click_to_type));
         clearBtn.setVisibility(empty ? View.GONE : View.VISIBLE);
         wireHeaderFocus();
     }
@@ -2014,10 +1930,6 @@ final class SearchPanel {
     void release() {
         closed = true;
         hideSoftKeyboard();
-        if (recognizer != null) {
-            recognizer.destroy();
-            recognizer = null;
-        }
         host.handler().removeCallbacks(fetch);
         Search.cancel();
         net.shutdownNow();
