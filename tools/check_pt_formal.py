@@ -118,6 +118,10 @@ EXCEPTIONS = {
     "text_pulling_full_package_list_from_adb_and_c": {"completa"},
     "text_view_or_filter_the_complete_list_of_supp": {"completa"},
     "search_open_full_search_in_app": {"completa"},
+    # --- privacy/backup strings added in TV-4b ---
+    "settings_backup_saf_restored": {"vai"},        # "a aplicação vai recarregar" — 3rd person
+    "privacy_wizard_subtitle": {"liga"},            # "o que liga à internet" — what connects
+    "privacy_inv_search_detail": {"escreve", "escolhe", "sai"},  # você-forms / "sai o que escrever"
 }
 
 ALWAYS_RE = re.compile(r"\b(" + "|".join(ALWAYS_INFORMAL) + r")\b", re.IGNORECASE)
