@@ -1212,7 +1212,14 @@ public final class HomeDashboard {
             def.add("Sporting");
             return def;
         }
-        return new HashSet<String>(raw);
+        Set<String> out = new HashSet<String>(raw);
+        // The popular-team list renamed "Sporting CP" to "Sporting" — migrate stored favorites
+        // once, or the old entry becomes a ghost that no selectable row can uncheck.
+        if (out.remove("Sporting CP")) {
+            out.add("Sporting");
+            prefs(c).edit().putStringSet(KEY_FAV_TEAMS, out).apply();
+        }
+        return out;
     }
 
     public static void toggleFavoriteTeam(Context c, String team) {

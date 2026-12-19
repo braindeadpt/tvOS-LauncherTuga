@@ -369,6 +369,13 @@ final class Weather {
         try {
             j = new JSONObject(get("https://geocoding-api.open-meteo.com/v1/search?count=8&language=" + lang + "&name="
                     + URLEncoder.encode(q.trim(), "UTF-8")));
+            // A successful but empty localized answer (name unknown in that language) must
+            // still fall back to English, or existing cities become impossible to find.
+            JSONArray localized = j.optJSONArray("results");
+            if ((localized == null || localized.length() == 0) && !"en".equals(lang)) {
+                j = new JSONObject(get("https://geocoding-api.open-meteo.com/v1/search?count=8&language=en&name="
+                        + URLEncoder.encode(q.trim(), "UTF-8")));
+            }
         } catch (Exception localizedFailure) {
             j = new JSONObject(get("https://geocoding-api.open-meteo.com/v1/search?count=8&language=en&name="
                     + URLEncoder.encode(q.trim(), "UTF-8")));

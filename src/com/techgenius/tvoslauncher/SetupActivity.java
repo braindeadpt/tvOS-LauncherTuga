@@ -184,6 +184,7 @@ public class SetupActivity extends Activity {
     }
 
     void next() {
+        closeAdbIfArmed();
         show(index + 1, 1);
     }
 
@@ -1044,7 +1045,10 @@ public class SetupActivity extends Activity {
         option(l, I18n.resourceString(SetupActivity.this, R.string.text_step_2_disable_system_launchers_google_t),
                 CleanYourTv.getSystemLaunchersSummary(this),
                 !Perms.hasEnabledStockLauncher(this),
-                () -> runAdbTroubleshootStep(() -> CleanYourTv.showDisableSystemLaunchersDialog(this, () -> show(index, 0))));
+                () -> runAdbTroubleshootStep(() -> CleanYourTv.showDisableSystemLaunchersDialog(this, () -> {
+                    show(index, 0);
+                    closeAdbIfArmed();
+                })));
 
         boolean homeFixOn = ButtonMapper.isHomeFixEnabled(this);
         option(l, I18n.resourceString(SetupActivity.this, R.string.text_step_3_fix_home_button_via_accessibility),
@@ -1098,6 +1102,7 @@ public class SetupActivity extends Activity {
                             ? I18n.resourceString(SetupActivity.this, R.string.text_step_1_complete_default_home_launcher_se)
                             : I18n.resourceString(SetupActivity.this, R.string.text_could_not_connect_to_adb_enable_usb_netw),
                     android.widget.Toast.LENGTH_LONG).show();
+            closeAdbIfArmed();
         }));
     }
 
@@ -1173,17 +1178,30 @@ public class SetupActivity extends Activity {
      * closed again shortly after the step starts — the step's own commands complete in the
      * first seconds, and closeAdbPort also records the secure-close mode.
      */
+    private boolean adbCloseArmed;
+
     private void scheduleAdbCloseAfterStep() {
+        // Arm, not a blind timer: troubleshooting steps are user-driven dialogs that can take
+        // minutes, so a fixed short timer could close the port mid-step. The port is closed by
+        // closeAdbIfArmed() when the step reports completion, when the wizard advances or when
+        // the activity is destroyed; the 5 minute post is only a backstop for an abandoned step.
+        adbCloseArmed = true;
         if (pendingAdbClose != null) {
             adbCloseHandler.removeCallbacks(pendingAdbClose);
         }
-        pendingAdbClose = () -> {
-            if (isFinishing()) return;
-            int modeNow = LocalAdb.getAdbMode(this);
-            if (modeNow == LocalAdb.ADB_MODE_PERSISTENT || modeNow == LocalAdb.ADB_MODE_WIFI) return;
-            LocalAdb.closeAdbPort(SetupActivity.this, null);
-        };
-        adbCloseHandler.postDelayed(pendingAdbClose, 20000L);
+        pendingAdbClose = this::closeAdbIfArmed;
+        adbCloseHandler.postDelayed(pendingAdbClose, 300000L);
+    }
+
+    void closeAdbIfArmed() {
+        if (!adbCloseArmed) return;
+        adbCloseArmed = false;
+        if (pendingAdbClose != null) {
+            adbCloseHandler.removeCallbacks(pendingAdbClose);
+        }
+        int modeNow = LocalAdb.getAdbMode(this);
+        if (modeNow == LocalAdb.ADB_MODE_PERSISTENT || modeNow == LocalAdb.ADB_MODE_WIFI) return;
+        LocalAdb.closeAdbPort(this, null);
     }
 
     private void proceedToEasyAdbOrDirections() {
@@ -1347,6 +1365,7 @@ public class SetupActivity extends Activity {
 
     @Override
     protected void onDestroy() {
+        closeAdbIfArmed();
         handler.removeCallbacksAndMessages(null);
         super.onDestroy();
     }
