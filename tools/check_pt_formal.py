@@ -124,22 +124,47 @@ ALWAYS_RE = re.compile(r"\b(" + "|".join(ALWAYS_INFORMAL) + r")\b", re.IGNORECAS
 CANDIDATE_RE = re.compile(r"\b(" + "|".join(IMPERATIVE_CANDIDATES) + r")\b", re.IGNORECASE)
 
 
-def main():
-    failures = []
-    xml = PT_STRINGS.read_text(encoding="utf-8")
-    for m in re.finditer(r'<string name="([^"]+)"[^>]*>(.*?)</string>', xml, re.S):
+# Regexes tolerate attributes in any order and extra element content, so no
+# entry shape escapes the scan.
+STRING_RE = re.compile(r'<string\b[^>]*\bname="([^"]+)"[^>]*>(.*?)</string>', re.S)
+PLURALS_RE = re.compile(r'<plurals\b[^>]*\bname="([^"]+)"[^>]*>(.*?)</plurals>', re.S)
+
+
+def scan_file(path, failures, check_candidates):
+    xml = path.read_text(encoding="utf-8")
+    for m in STRING_RE.finditer(xml):
         key, value = m.group(1), m.group(2)
         for hit in ALWAYS_RE.finditer(value):
-            failures.append("ALWAYS-INFORMAL '%s' in %s" % (hit.group(0), key))
-        for hit in CANDIDATE_RE.finditer(value):
-            form = hit.group(0).lower()
-            if form in EXCEPTIONS.get(key, set()):
-                continue
-            failures.append("IMPERATIVE-TU? '%s' in %s: %r" % (hit.group(0), key, value[:90]))
-    for m in re.finditer(r'<plurals name="([^"]+)"[^>]*>(.*?)</plurals>', xml, re.S):
+            failures.append("ALWAYS-INFORMAL '%s' in %s:%s" % (hit.group(0), path.name, key))
+        if check_candidates:
+            for hit in CANDIDATE_RE.finditer(value):
+                form = hit.group(0).lower()
+                if form in EXCEPTIONS.get(key, set()):
+                    continue
+                failures.append("IMPERATIVE-TU? '%s' in %s:%s: %r" % (hit.group(0), path.name, key, value[:90]))
+    for m in PLURALS_RE.finditer(xml):
         key, body = m.group(1), m.group(2)
         for hit in ALWAYS_RE.finditer(body):
-            failures.append("ALWAYS-INFORMAL '%s' in plurals:%s" % (hit.group(0), key))
+            failures.append("ALWAYS-INFORMAL '%s' in %s:plurals:%s" % (hit.group(0), path.name, key))
+        if check_candidates:
+            for hit in CANDIDATE_RE.finditer(body):
+                form = hit.group(0).lower()
+                if form in EXCEPTIONS.get(key, set()):
+                    continue
+                failures.append("IMPERATIVE-TU? '%s' in %s:plurals:%s" % (hit.group(0), path.name, key))
+
+
+def main():
+    failures = []
+    # values-pt: full rules — unambiguous "tu" forms plus imperative candidates.
+    scan_file(PT_STRINGS, failures, check_candidates=True)
+    # values-pt-rBR: only the unambiguous class. Brazilian careful writing also uses
+    # você, so teu/ti/queres-forms are wrong there too, but the imperative-candidate
+    # list and the pt-PT EXCEPTIONS do not transfer to pt-BR usage; scanning them
+    # would need a separate, reviewed exception list.
+    br = PT_STRINGS.parent.parent / "values-pt-rBR" / "strings.xml"
+    if br.exists():
+        scan_file(br, failures, check_candidates=False)
     if failures:
         print("pt-PT informal 'tu' forms found (use você / imperative formal):")
         for f in failures:
