@@ -105,7 +105,7 @@
     <string name="text_double_tap_2x" formatted="false">"双击 (2x)"</string>
     <string name="text_download_cleanyourtv" formatted="false">"下载 CleanYourTV"</string>
     <string name="text_each_scene_stays" formatted="false">"每个场景停留时间"</string>
-    <string name="text_enable_adb_debugging" formatted="false">"启用 ADB 调试"</string>
+
     <string name="text_enable_in_accessibility" formatted="false">"在无障碍设置中启用…"</string>
     <string name="text_enable_in_accessibility_so_remapped_butt" formatted="false">"在无障碍中启用以在所有应用中使用映射按键"</string>
     <string name="text_enabled" formatted="false">" [已启用]"</string>
@@ -130,14 +130,14 @@
     <string name="text_language" formatted="false">"语言"</string>
     <string name="text_language_weather_scenes_apps_and_people" formatted="false">"语言、天气、场景、应用与用户"</string>
     <string name="text_left" formatted="false">"居左"</string>
-    <string name="text_let_s_set_up_tvos_launcher" formatted="false">"让我们开始设置 tvOS Launcher。"</string>
+    <string name="text_let_s_set_up_tvos_launcher" formatted="false">"让我们开始设置 TV Bela。"</string>
     <string name="text_link_nuvio_forks_like_nuvio_native_legac" formatted="false">"关联使用同一 Nuvio 账号登录的 Nuvio 分支版本（如 Nuvio Native Legacy）。其程序坞图标将显示 Nuvio 的继续观看，搜索也会在其中打开影片。"</string>
     <string name="text_live_cricket_scores" formatted="false">"板球实时比分"</string>
     <string name="text_location_873ca7" formatted="false">"位置"</string>
     <string name="text_location_eeea97" formatted="false">"位置"</string>
     <string name="text_long_press_volume_button_fix" formatted="false">"长按音量键修复"</string>
     <string name="text_look" formatted="false">"外观"</string>
-    <string name="text_make_tvos_launcher_the_home_screen" formatted="false">"将 tvOS Launcher 设为主屏幕"</string>
+    <string name="text_make_tvos_launcher_the_home_screen" formatted="false">"将 TV Bela 设为主屏幕"</string>
     <string name="text_manual_setup" formatted="false">"手动设置"</string>
     <string name="text_map_any_button_on_your_remote_with_singl" formatted="false">"为遥控器上的任意按键设置单击 (1x)、双击 (2x) 和三击 (3x) 操作 — 快速打开控制中心、最近应用切换器或任意应用。"</string>
     <string name="text_memory" formatted="false">"内存"</string>
@@ -255,7 +255,7 @@
     <string name="text_tv_settings_95b137" formatted="false">"电视设置"</string>
     <string name="text_uninstall_3fd78c" formatted="false">"卸载"</string>
     <string name="text_uninstall_f2f89e" formatted="false">"卸载"</string>
-    <string name="text_uninstall_tvos_launcher" formatted="false">"卸载 tvOS Launcher"</string>
+    <string name="text_uninstall_tvos_launcher" formatted="false">"卸载 TV Bela"</string>
     <string name="text_universal_shortcut_actions" formatted="false">"通用快捷操作"</string>
     <string name="text_up_and_down_to_browse_ok_to_change_back" formatted="false">"上下浏览，按 OK 更改，按返回关闭"</string>
     <string name="text_up_and_down_to_move_ok_when_done" formatted="false">"上下移动位置，按 OK 完成"</string>
@@ -312,7 +312,7 @@
     <string name="profile_switch_to_manual_setup" formatted="false">"切换到手动设置"</string>
     <string name="legacy_error_remove_from_dock_b27d77465c" formatted="false">"从程序坞移除"</string>
     <string name="language_option_title" formatted="false">"中文"</string>
-    <string name="language_option_description" formatted="false">"使用中文版 tvOS Launcher"</string>
+    <string name="language_option_description" formatted="false">"使用中文版 TV Bela"</string>
     <string name="search_available_on">"在 %1$s 上"</string>
 
     <!-- Added local feature & UI strings -->
@@ -347,14 +347,14 @@
     <string name="adb_wifi_hint_connect_port">"连接端口（自动检测）"</string>
     <string name="adb_wifi_hint_ip">"IP 地址（默认：127.0.0.1）"</string>
     <string name="adb_wifi_hint_pair_port">"配对端口（手动备用）"</string>
-    <string name="adb_wifi_instructions">"ADB WiFi 自动配对步骤 (Chromecast Google TV Android 14 / Android 11+)：\n1. 启用开发者选项（设置 → 系统 → 关于 → 连续点击操作系统版本号 7 次）。\n2. 点击下方的“启动自动配对悬浮窗 →”（将在开发者选项上方打开悬浮助手）。\n3. 开启无线调试 → 打开“使用配对码配对设备”。\n4. 停留在当前界面！tvOS Launcher 会自动检测配对端口并从屏幕读取 6 位配对码，自动完成配对。"</string>
+    <string name="adb_wifi_instructions">"ADB WiFi 自动配对步骤 (Chromecast Google TV Android 14 / Android 11+)：\n1. 启用开发者选项（设置 → 系统 → 关于 → 连续点击操作系统版本号 7 次）。\n2. 点击下方的“启动自动配对悬浮窗 →”（将在开发者选项上方打开悬浮助手）。\n3. 开启无线调试 → 打开“使用配对码配对设备”。\n4. 停留在当前界面！TV Bela 会自动检测配对端口并从屏幕读取 6 位配对码，自动完成配对。"</string>
     <string name="adb_wifi_invalid_pair_port">"配对端口号无效。"</string>
     <string name="adb_wifi_keypad_prompt">"请输入右侧显示的 6 位配对码（按返回键隐藏键盘）："</string>
     <string name="adb_wifi_listening">"🔍 正在侦听无线调试配对服务…"</string>
     <string name="adb_wifi_overlay_failed">"无法显示悬浮窗。请启用无障碍服务或“显示在其他应用的上层”权限。"</string>
     <string name="adb_wifi_overlay_instr_a11y">"打开无线调试 →“使用配对码配对设备”，系统将自动读取端口与配对码。"</string>
     <string name="adb_wifi_overlay_instr_keypad">"打开无线调试 →“使用配对码配对设备”，端口将自动填充并弹出数字键盘。"</string>
-    <string name="adb_wifi_overlay_perm_msg">"由于 Android TV 在您离开设置后会立即关闭无线调试配对码，tvOS Launcher 需要悬浮显示在配对界面上方。\n\n• 启用 tvOS Launcher 无障碍服务（推荐）：自动读取配对端口和 6 位配对码，无需任何输入。\n• 或允许“显示在其他应用的上层”：通过 mDNS 检测配对端口，并在配对码上方显示快捷数字键盘。"</string>
+    <string name="adb_wifi_overlay_perm_msg">"由于 Android TV 在您离开设置后会立即关闭无线调试配对码，TV Bela 需要悬浮显示在配对界面上方。\n\n• 启用 TV Bela 无障碍服务（推荐）：自动读取配对端口和 6 位配对码，无需任何输入。\n• 或允许“显示在其他应用的上层”：通过 mDNS 检测配对端口，并在配对码上方显示快捷数字键盘。"</string>
     <string name="adb_wifi_overlay_perm_title">"ADB WiFi 配对需要悬浮窗权限"</string>
     <string name="adb_wifi_pair_failed_banner">"配对失败 — 请保持“使用配对码配对设备”页面打开或重试。"</string>
     <string name="adb_wifi_pair_failed_msg">"无法与无线调试配对（%1$s）。\n\n请使用“启动自动配对悬浮窗 →”，确保配对时屏幕上始终保持显示配对码。"</string>
@@ -463,7 +463,7 @@
     <string name="update_manual_btn_install">"手动安装"</string>
     <string name="update_manual_file_hint">"如果电视阻止应用内安装程序，请使用任意文件管理器打开上方保存的 APK 文件。"</string>
     <string name="update_manual_installer_failed">"安装程序错误：%1$s"</string>
-    <string name="update_manual_perm_needed">"请为 tvOS Launcher 开启“安装未知应用”权限，然后返回此处进行安装。"</string>
+    <string name="update_manual_perm_needed">"请为 TV Bela 开启“安装未知应用”权限，然后返回此处进行安装。"</string>
     <string name="update_manual_saved_apk">"更新 APK 已下载完成，可直接安装：\n%1$s"</string>
     <string name="update_manual_title">"手动安装 — v%1$s"</string>
 
@@ -606,9 +606,9 @@
     <string name="message_selected_tv_files_missing_1_s_download_cleanyour">"⚠️ 所选电视文件缺失 (%1$s) — 请重新下载 CleanYourTV"</string>
     <string name="message_selected_tv_model_1_s_would_you_like_to_delete_t">"已选电视型号：\n%1$s\n\n是否删除其他不需要的 CleanYourTV 型号文件以释放存储空间？"</string>
     <string name="message_sleep_off_in_minutes">"%1$s 分钟后关闭"</string>
-    <string name="message_this_runs_settings_put_global_adb_enabled_0_over">"此操作将通过本地 ADB 运行 \'settings put global adb_enabled 0\'，并验证家庭网络上的端口 5555 已关闭。\n\n如果已授予 WRITE_SECURE_SETTINGS，tvOS Launcher 将继续在进程内修复无障碍服务，无需使用 ADB！\n\n提示：为了获得最高安全性，您还可以打开“开发者选项”并点击“撤销 USB 调试授权”。"</string>
+    <string name="message_this_runs_settings_put_global_adb_enabled_0_over">"此操作将通过本地 ADB 运行 \'settings put global adb_enabled 0\'，并验证家庭网络上的端口 5555 已关闭。\n\n如果已授予 WRITE_SECURE_SETTINGS，TV Bela 将继续在进程内修复无障碍服务，无需使用 ADB！\n\n提示：为了获得最高安全性，您还可以打开“开发者选项”并点击“撤销 USB 调试授权”。"</string>
     <string name="message_unzipping_tv_models_in_download_folder_1_s_files">"正在 Download 文件夹中解压电视型号…（%1$s 个文件）"</string>
-    <string name="message_update_available_details">"GitHub 上有可用的新版本 tvOS Launcher。\n当前版本：v%1$s  →  新版本：v%2$s\n\n%3$s"</string>
+    <string name="message_update_available_details">"GitHub 上有可用的新版本 TV Bela。\n当前版本：v%1$s → 新版本：v%2$s\n\n%3$s"</string>
     <string name="message_update_changelog">"更新日志 — v%1$s"</string>
     <string name="message_update_current">"已是最新版本 (v%1$s)"</string>
     <string name="message_update_downloading">"正在下载更新 v%1$s…"</string>
@@ -617,7 +617,7 @@
     <string name="message_use_arrows_to_move">"使用方向键移动 · 完成后按 OK"</string>
     <string name="message_warning_manual_debloat_lists_all_system_apps_ins">"警告：手动精简会列出电视上安装的全部系统应用。\n\n• 仅在您确切了解操作后果时再禁用软件包。\n• 禁用核心 Android 系统服务、电视输入源/调谐器服务或设置软件包，可能导致 HDMI 输入、Wi-Fi、遥控器失效，甚至导致无限重启。\n\n是否自担风险继续？"</string>
     <string name="message_write_secure_settings_and_all_launcher_permissio">"WRITE_SECURE_SETTINGS 及所有启动器权限现已激活，出于安全考虑，ADB（端口 5555）已关闭。\n\n提示：为了获得最高安全性，您还可以在“开发者选项”中选择“撤销 USB 调试授权”。"</string>
-    <string name="message_your_current_tvos_launcher_settings_have_been_sa">"您当前的 tvOS Launcher 设置已保存至：\n\n%1$s"</string>
+    <string name="message_your_current_tvos_launcher_settings_have_been_sa">"您当前的 TV Bela 设置已保存至：\n\n%1$s"</string>
     <string name="network_no_internet">"无网络连接"</string>
     <string name="network_offline">"离线"</string>
     <string name="network_online">"在线"</string>
@@ -625,7 +625,7 @@
     <string name="news_age_minutes">"%1$s 分钟前"</string>
     <string name="news_age_now">"刚刚"</string>
     <string name="news_age_yesterday">"昨天"</string>
-    <string name="power_service_desc">"允许 techgenius 开发的 tvOS Launcher 重映射遥控器按键、在任意应用上方打开控制面板浮层、让电视进入休眠（关机、睡眠定时）以及关闭后台应用。"</string>
+    <string name="power_service_desc">"允许 TV Bela 重映射遥控器按键、在任意应用上方打开控制面板浮层、让电视进入休眠（关机、睡眠定时）以及关闭后台应用。"</string>
     <string name="presentation_duplicate_id">"幻灯片 %1$d 存在重复 ID"</string>
     <string name="presentation_image_missing_media">"图片幻灯片缺少媒体文件"</string>
     <string name="presentation_invalid_duration">"幻灯片 %1$d 的持续时间必须在 1 秒到 24 小时之间"</string>
@@ -720,7 +720,7 @@
     <string name="presentation_web_playback_2db1db07">"播放"</string>
     <string name="presentation_web_playlist_7af36c50">"播放列表"</string>
     <string name="presentation_web_plays_to_the_end_194589fa">"播放至结束"</string>
-    <string name="presentation_web_presentation_tvos_launcher_c959811f">"演示文稿 · tvOS Launcher"</string>
+    <string name="presentation_web_presentation_tvos_launcher_c959811f">"演示文稿 · TV Bela"</string>
     <string name="presentation_web_previous_slide_bfb54922">"上一张幻灯片"</string>
     <string name="presentation_web_remove_slide_913ae394">"移除幻灯片"</string>
     <string name="presentation_web_request_failed_status_d5f9abf9">"请求失败 ({status})"</string>
@@ -843,9 +843,9 @@
     <string name="settings_restore_from_download">"从 Download/%1$s 恢复"</string>
     <string name="settings_restore_from_folder">"从此文件夹恢复 (%1$s)"</string>
     <string name="settings_restored_from_path">"已成功从以下路径恢复设置：\\n%1$s"</string>
-    <string name="setup_adb_close_steps">"1. 打开电视“设置” → “系统” → “关于”，连续点击“版本号”7 次以解锁开发者选项。\\n2. 打开“设置” → “系统” → “开发者选项”，启用 USB 调试 / 网络调试。\\n3. 返回此处并选择“立即授予权限”（设置完成后将自动关闭 ADB 端口 5555）。"</string>
-    <string name="setup_adb_keep_steps">"1. 打开电视“设置” → “系统” → “关于”，连续点击“版本号”7 次以解锁开发者选项。\\n2. 打开“设置” → “系统” → “开发者选项”，启用 USB 调试 / 网络调试。\\n3. 返回此处并选择“立即授予权限”（ADB 将保持开启以供 CleanYourTV 使用）。"</string>
-    <string name="text_1_set_tvos_launcher_as_default_via_local">"1. 通过本地 ADB 将 tvOS Launcher 设为默认启动器"</string>
+
+
+
     <string name="text_2_disable_system_launchers_google_tv_and">"2. 禁用系统启动器 (Google TV / Android TV / OEM)"</string>
     <string name="text_3_days">"3 天"</string>
     <string name="text_3_fix_home_button_via_accessibility_butt">"3. 通过无障碍服务修复主屏幕按钮 (Button Mapper)"</string>
@@ -957,8 +957,8 @@
     <string name="text_channel_down">"频道减"</string>
     <string name="text_channel_up">"频道加"</string>
     <string name="text_channels">"频道"</string>
-    <string name="text_checked_items_are_currently_disabled_dis">"勾选的项目当前处于“已停用”状态。停用系统原厂启动器（例如 Google TV Home / LauncherX + setupwraith、Android TV Home 或 TCL/Philips OEM Home）后，按下主屏幕键时将强制系统使用 tvOS Launcher。"</string>
-    <string name="text_checks_github_releases_techgenius1_tvos">"检查 GitHub Releases (techgenius1/tvOS-Launcher) 中的最新 APK，并直接在电视上安装更新。"</string>
+    <string name="text_checked_items_are_currently_disabled_dis">"勾选的项目当前处于“已停用”状态。停用系统原厂启动器（例如 Google TV Home / LauncherX + setupwraith、Android TV Home 或 TCL/Philips OEM Home）后，按下主屏幕键时将强制系统使用 TV Bela。"</string>
+    <string name="text_checks_github_releases_techgenius1_tvos">"检查 GitHub Releases 中的最新 APK，并直接在电视上安装更新。"</string>
     <string name="text_choose_action">"选择操作"</string>
     <string name="text_choose_activity">"选择活动 (Activity)"</string>
     <string name="text_choose_background_folder_to_shuffle">"选择要随机轮换的背景文件夹"</string>
@@ -973,7 +973,7 @@
     <string name="text_choose_lock_screen_image">"选择锁屏图片"</string>
     <string name="text_choose_tv_model_6fead7">"选择电视型号…"</string>
     <string name="text_choose_tv_model_fcb2e7">"选择电视型号…"</string>
-    <string name="text_choose_tvos_launcher_when_asked">"提示时请选择 tvOS Launcher"</string>
+    <string name="text_choose_tvos_launcher_when_asked">"提示时请选择 TV Bela"</string>
     <string name="text_choose_wallpaper_folder_to_shuffle">"选择要随机轮换的壁纸文件夹"</string>
     <string name="text_chromecast_built_in_google_cast_receiver">"Chromecast built-in / Google Cast 接收器（可选 — 若需从手机投屏请保留）"</string>
     <string name="text_city_name_e_g_istanbul">"城市名称，例如 Istanbul"</string>
@@ -1071,7 +1071,7 @@
     <string name="text_didn_t_catch_that_press_the_mic_to_try_a">"未听清 — 请按麦克风键重试"</string>
     <string name="text_disable_all">"全部停用 ›"</string>
     <string name="text_disable_all_stock_launchers">"停用所有原厂启动器"</string>
-    <string name="text_disable_all_stock_launchers_set_tvos_lau">"停用所有原厂启动器并将 tvOS Launcher 设为主屏幕"</string>
+    <string name="text_disable_all_stock_launchers_set_tvos_lau">"停用所有原厂启动器并将 TV Bela 设为主屏幕"</string>
     <string name="text_disable_anyway">"仍然停用"</string>
     <string name="text_disable_stock_tv_launchers_tcl_philips_g">"停用电视原厂启动器（TCL / Philips / Google TV）"</string>
     <string name="text_disable_system_launchers_072c87">"停用系统启动器"</string>
@@ -1116,7 +1116,7 @@
     <string name="text_enable_keep_alive_348093">"启用保活"</string>
     <string name="text_enable_keep_alive_5ae818">"启用保活功能？"</string>
     <string name="text_enable_usb_network_debugging_in_develope">"在“开发者选项”中启用 USB / 网络调试"</string>
-    <string name="text_enable_via_adb">"通过 ADB 启用"</string>
+
     <string name="text_enabled_in_shuffle">"已加入随机轮播"</string>
     <string name="text_enabled_tap_to_disable_046b6f">" [已启用 — 点击停用]"</string>
     <string name="text_enabled_tap_to_disable_fff589">" [已启用 — 点击停用]"</string>
@@ -1138,7 +1138,7 @@
     <string name="text_filter_system_apps_b26cf2">"🔍 筛选系统应用…"</string>
     <string name="text_filter_system_apps_f2c530">"筛选系统应用"</string>
     <string name="text_filter_tv_models">"筛选电视型号"</string>
-    <string name="text_fix_home_button_launch_tvos_launcher">"修复主屏幕键（启动 tvOS Launcher）"</string>
+    <string name="text_fix_home_button_launch_tvos_launcher">"修复主屏幕键（启动 TV Bela）"</string>
     <string name="text_folder_shuffle">"文件夹随机轮播"</string>
     <string name="text_football_fav_teams">"收藏球队"</string>
     <string name="text_football_loading">"正在加载赛程…"</string>
@@ -1159,13 +1159,13 @@
     <string name="text_grant_all">"全部授权 ›"</string>
     <string name="text_grant_all_files_access">"授予所有文件访问权限…"</string>
     <string name="text_grant_all_permissions_via_local_adb">"通过本地 ADB 授予所有权限"</string>
-    <string name="text_grant_permissions_close_adb_now">"立即授予权限并关闭 ADB"</string>
+
     <string name="text_grant_permissions_now_keep_adb_open">"立即授予权限（保持 ADB 开启）"</string>
     <string name="text_grant_permissions_one_by_one_manually_th">"通过 Android TV 设置逐项手动授予权限"</string>
     <string name="text_grant_storage_access">"授予存储访问权限…"</string>
     <string name="text_granting_permissions_via_local_adb_if_an">"正在通过本地 ADB 授予权限…\n\n如果屏幕上出现“允许 USB 调试吗？”提示，请勾选“一律允许”并点击“允许”。"</string>
-    <string name="text_grants_write_secure_settings_closes_port">"授予 WRITE_SECURE_SETTINGS 并在完成后关闭 5555 端口"</string>
-    <string name="text_grants_write_secure_settings_once_to_sel">"一次性授予 WRITE_SECURE_SETTINGS 以自动修复无障碍服务，随后关闭 5555 端口"</string>
+
+
     <string name="text_gray">"灰色"</string>
     <string name="text_green">"绿色"</string>
     <string name="text_green_button">"绿色键"</string>
@@ -1180,7 +1180,7 @@
     <string name="text_home_button_fix_enabled_5232e5">"主屏幕键修复已启用。"</string>
     <string name="text_home_button_fix_enabled_d7a9be">"主屏幕键修复已启用！"</string>
     <string name="text_home_button_fix_enabled_please_also_enab">"主屏幕键修复已启用 — 请同时启用上方的无障碍服务以拦截主屏幕键。"</string>
-    <string name="text_home_button_fix_enabled_pressing_home_wi">"主屏幕键修复已启用 — 按主屏幕键将启动 tvOS Launcher。"</string>
+    <string name="text_home_button_fix_enabled_pressing_home_wi">"主屏幕键修复已启用 — 按主屏幕键将启动 TV Bela。"</string>
     <string name="text_home_screen_search_shortcut">"主屏幕搜索快捷方式"</string>
     <string name="text_home_screen_weather_shortcut">"主屏幕天气快捷方式"</string>
     <string name="text_home_screen_widget_settings">"主屏幕小组件设置"</string>
@@ -1231,8 +1231,8 @@
     <string name="text_looks_like">"似乎是 "</string>
     <string name="text_m">"分钟"</string>
     <string name="text_make_home_screen">"设为主屏幕"</string>
-    <string name="text_make_tvos_launcher_default_home">"将 tvOS Launcher 设为默认主屏幕"</string>
-    <string name="text_make_tvos_launcher_your_home_screen">"将 tvOS Launcher 设为您的主屏幕？"</string>
+    <string name="text_make_tvos_launcher_default_home">"将 TV Bela 设为默认主屏幕"</string>
+    <string name="text_make_tvos_launcher_your_home_screen">"将 TV Bela 设为您的主屏幕？"</string>
     <string name="text_manage_system_apps_in_tv_settings">"在电视设置中管理系统应用…"</string>
     <string name="text_manual_debloat_all_system_apps_22aced">"手动精简（所有系统应用）"</string>
     <string name="text_manual_debloat_all_system_apps_99b35c">"手动精简（所有系统应用）…"</string>
@@ -1249,9 +1249,9 @@
     <string name="text_mode_2_hy320_projector">"模式 2（HY320 / 投影仪）"</string>
     <string name="text_mode_2_hy320_projector_audioservice_ir_p">"模式 2 — HY320 / 投影仪（AudioService 与红外脉冲连发模式）"</string>
     <string name="text_mode_3_onn_tv_box_fast_release_stop_0_ex">"模式 3 — Onn TV Box（松手即停，释放无多余步进，ADB 与安全模式）"</string>
-    <string name="text_mode_manual_setup_without_adb">"模式：手动设置（不使用 ADB）"</string>
+
     <string name="text_mode_persistent_adb_setup_keep_adb_open">"模式：持久 ADB 设置（保持 ADB 开启）"</string>
-    <string name="text_mode_secure_auto_setup_close_adb_recomme">"模式：安全自动设置并关闭 ADB（推荐）"</string>
+
     <string name="text_models_by_system_app_similarity">"按系统应用相似度排序的型号"</string>
     <string name="text_movie">"电影"</string>
     <string name="text_movies_tv">"电影与剧集"</string>
@@ -1304,9 +1304,9 @@
     <string name="text_ok_to_switch_or_edit">"按 OK 切换或编辑"</string>
     <string name="text_on_default">"开启（默认）"</string>
     <string name="text_on_google_tv_if_you_disable_setupwraith">"在 Google TV 上，如果您停用了 setupwraith，请确保已在 Wi-Fi 设置中重新添加 Wi-Fi 网络。"</string>
-    <string name="text_on_pressing_home_launches_tvos_launcher">"开启 — 按主屏幕键启动 tvOS Launcher"</string>
-    <string name="text_on_tcl_and_philips_android_11_12_tvs_the">"在 TCL 和 Philips 的 Android 11/12 电视上，OEM 固件通常会隐藏 Android 默认主屏幕界面，并在按主屏幕键时强制打开原厂启动器。停用原厂启动器（选项 2）或启用主屏幕键修复（选项 3）可确保按主屏幕键始终打开 tvOS Launcher。"</string>
-    <string name="text_on_tcl_philips_and_google_tvs_oem_firmwa">"在 TCL、Philips 和 Google TV 上，OEM 固件通常会在按主屏幕键时强制打开原厂启动器。请按照以下步骤操作，使按主屏幕键始终打开 tvOS Launcher，然后点击继续。"</string>
+    <string name="text_on_pressing_home_launches_tvos_launcher">"开启 — 按主屏幕键启动 TV Bela"</string>
+    <string name="text_on_tcl_and_philips_android_11_12_tvs_the">"在 TCL 和 Philips 的 Android 11/12 电视上，OEM 固件通常会隐藏 Android 默认主屏幕界面，并在按主屏幕键时强制打开原厂启动器。停用原厂启动器（选项 2）或启用主屏幕键修复（选项 3）可确保按主屏幕键始终打开 TV Bela。"</string>
+    <string name="text_on_tcl_philips_and_google_tvs_oem_firmwa">"在 TCL、Philips 和 Google TV 上，OEM 固件通常会在按主屏幕键时强制打开原厂启动器。请按照以下步骤操作，使按主屏幕键始终打开 TV Bela，然后点击继续。"</string>
     <string name="text_on_the_lock_screen_only_clock_date_and_g">"在锁屏界面上，所选背景上方仅显示时钟、日期和问候语。按遥控器任意按键即可返回之前的位置。"</string>
     <string name="text_one_tap_actions">"一键操作"</string>
     <string name="text_one_wallpaper_has_to_stay_on">"至少需保留一张壁纸处于开启状态。"</string>
@@ -1346,7 +1346,7 @@
     <string name="text_play_as_soon_as_the_tv_turns_on_signage">"电视开机后立即播放（数字标牌）"</string>
     <string name="text_play_pause">"播放 / 暂停"</string>
     <string name="text_playing">"正在播放"</string>
-    <string name="text_please_allow_install_unknown_apps_for_tv">"请为 tvOS Launcher 允许“安装未知应用”。"</string>
+    <string name="text_please_allow_install_unknown_apps_for_tv">"请为 TV Bela 允许“安装未知应用”。"</string>
     <string name="text_please_download_cleanyourtv_first_it_wil">"请先下载 CleanYourTV。它会将最新版本下载到您的 Download 文件夹并解压电视配置文件。"</string>
     <string name="text_please_enable_usb_debugging_network_debu">"请在开发者选项中启用 USB 调试 / 网络调试，然后返回此处运行此步骤。"</string>
     <string name="text_popular_cities">"热门城市"</string>
@@ -1442,8 +1442,8 @@
     <string name="text_revoking_permissions">"正在撤销权限…"</string>
     <string name="text_rewind">"快退"</string>
     <string name="text_rotating_nature_scenes_with_a_glass_cloc">"轮换自然风景，搭配玻璃时钟和底部程序坞"</string>
-    <string name="text_run_role_home_set_home_activity">"运行 ROLE_HOME 与 set-home-activity ›"</string>
-    <string name="text_run_role_home_set_home_activity_over_loc">"通过本地 ADB 运行 ROLE_HOME 与 set-home-activity ›"</string>
+
+
     <string name="text_run_via_adb">"通过 ADB 运行 ›"</string>
     <string name="text_running_settings_put_global_adb_enabled">"正在运行 settings put global adb_enabled 0 并验证端口 5555…"</string>
     <string name="text_s_active_s_found" formatted="false">"已启用 %s / 找到 %s ›"</string>
@@ -1473,7 +1473,7 @@
     <string name="text_secure_mode_selected_adb_will_grant_writ">"已选择安全模式 — 配对后，ADB 将授予 WRITE_SECURE_SETTINGS 并关闭 5555 端口。"</string>
     <string name="text_secure_mode_write_secure_settings_close">"安全模式 — WRITE_SECURE_SETTINGS 并关闭 ADB（推荐）"</string>
     <string name="text_secure_setup_adb">"安全设置（ADB）"</string>
-    <string name="text_security_note_keep_alive_is_enabled_by_d">"安全说明：默认已开启保活。在安全模式下，tvOS Launcher 会使用 WRITE_SECURE_SETTINGS 在进程内直接恢复无障碍服务，无需调用 ADB（即使电视已开启 ADB）。在持久 ADB 模式下，保活也可通过 5555 端口使用本地 ADB。"</string>
+    <string name="text_security_note_keep_alive_is_enabled_by_d">"安全说明：默认已开启保活。在安全模式下，TV Bela 会使用 WRITE_SECURE_SETTINGS 在进程内直接恢复无障碍服务，无需调用 ADB（即使电视已开启 ADB）。在持久 ADB 模式下，保活也可通过 5555 端口使用本地 ADB。"</string>
     <string name="text_select_a_folder_and_enable_or_disable_in">"选择一个文件夹，并启用或禁用其中的单个壁纸"</string>
     <string name="text_select_a_usage_mode_for_permissions_butt">"选择权限使用模式（按键映射无障碍、继续观看和 Wi-Fi）。请在下方选择一种模式："</string>
     <string name="text_select_all_select_none">"全选 / 取消全选"</string>
@@ -1497,7 +1497,7 @@
     <string name="text_set_default_via_local_adb_recommended">"通过本地 ADB 设为默认（推荐）"</string>
     <string name="text_set_png_cutout">"设置（PNG 抠图）›"</string>
     <string name="text_setting_default_launcher">"正在设置默认启动器…"</string>
-    <string name="text_setting_role_home_and_default_home_activ">"正在通过本地 ADB 设置 ROLE_HOME 和默认主屏幕活动…"</string>
+
     <string name="text_settings_602_scan_641">"设置 (#602 · 扫描码 641)"</string>
     <string name="text_settings_backed_up">"设置已备份"</string>
     <string name="text_settings_button">"设置按钮"</string>
@@ -1524,11 +1524,11 @@
     <string name="text_sleep_standby_223">"休眠 / 待机 (223)"</string>
     <string name="text_smaller_more_compact_dock">"更小、更紧凑的程序坞"</string>
     <string name="text_sources_input_602_scan_757">"信号源 / 输入 (#602 · 扫描码 757)"</string>
-    <string name="text_standard_apple_tvos_dock_size">"标准 Apple tvOS 程序坞尺寸"</string>
+    <string name="text_standard_apple_tvos_dock_size">"标准程序坞尺寸"</string>
     <string name="text_start_with_the_tv">"随电视启动"</string>
     <string name="text_startup_keep_alive">"开机自启与保活"</string>
     <string name="text_step_1_complete_default_home_launcher_se">"第 1 步完成：已通过 ADB 设置默认主屏幕启动器！"</string>
-    <string name="text_step_1_set_tvos_launcher_as_default_via">"第 1 步：通过本地 ADB 将 tvOS Launcher 设为默认"</string>
+
     <string name="text_step_2_disable_system_launchers_google_t">"第 2 步：禁用系统启动器（Google TV / Android TV / OEM）"</string>
     <string name="text_step_3_fix_home_button_via_accessibility">"第 3 步：通过无障碍修复主页键（按键映射）"</string>
     <string name="text_step_4_open_android_system_home_settings">"第 4 步：打开 Android 系统主屏幕设置"</string>
@@ -1556,8 +1556,8 @@
     <string name="text_target_action_application">"目标操作 / 应用"</string>
     <string name="text_teal">"青色"</string>
     <string name="text_that_pin_doesn_t_match_the_one_on_the_tv">"该 PIN 码与电视上的不一致。"</string>
-    <string name="text_the_home_button_on_the_remote_will_open">"遥控器上的主页键将打开 tvOS Launcher。"</string>
-    <string name="text_the_home_button_opens_tvos_launcher">"主页键打开 tvOS Launcher"</string>
+    <string name="text_the_home_button_on_the_remote_will_open">"遥控器上的主页键将打开 TV Bela。"</string>
+    <string name="text_the_home_button_opens_tvos_launcher">"主页键打开 TV Bela"</string>
     <string name="text_this_tv_does_not_have_a_built_in_accessi">"此电视没有内置的无障碍设置界面。您可以通过本地 ADB 自动启用按键映射与控制面板服务。"</string>
     <string name="text_this_tv_s_settings_have_no_switch_for_th">"此电视的设置中没有此权限的开关。设置电视的人员可在同一网络下的电脑上一次性开启它：\n\n"</string>
     <string name="text_this_will_disable_keep_alive_and_remove">"这将禁用保活并移除无障碍服务、通知访问权、默认主屏幕角色及启动器权限（同时在本地和通过 ADB 移除）。"</string>
@@ -1587,8 +1587,8 @@
     <string name="text_tv_input_source">"电视输入 / 信号源"</string>
     <string name="text_tv_model_matched">"已匹配电视型号"</string>
     <string name="text_tv_speakers">"电视扬声器"</string>
-    <string name="text_tvos_launcher_will_launch_immediately_on">"tvOS Launcher 将在系统开机时立即启动。"</string>
-    <string name="text_tvos_launcher_works_best_as_the_home_scr">"tvOS Launcher 作为主屏幕使用时体验最佳。请一次性授予以下权限；此电视不支持的项目将自动跳过。"</string>
+    <string name="text_tvos_launcher_will_launch_immediately_on">"TV Bela 将在系统开机时立即启动。"</string>
+    <string name="text_tvos_launcher_works_best_as_the_home_scr">"TV Bela 作为主屏幕使用时体验最佳。请一次性授予以下权限；此电视不支持的项目将自动跳过。"</string>
     <string name="text_unexpected_server_error">"服务器意外错误"</string>
     <string name="text_unsupported_playback_command">"不支持的播放命令"</string>
     <string name="text_up">"上"</string>
@@ -1648,7 +1648,7 @@
     <string name="text_zoom">"缩放"</string>
     <string name="text_zoom_in">"放大"</string>
     <string name="text_zoom_out">"缩小"</string>
-    <string name="uninstall_restore_permissions_explanation">"在卸载 tvOS Launcher 之前：\n\n1. 重新加载 / 启用已精简的应用及已禁用的系统启动器，确保电视拥有可正常使用的原生主屏幕。\n2. 自动撤销 tvOS Launcher 的所有特殊权限（无障碍、保活、默认主屏幕角色），以便 Android 彻底卸载。\n3. 打开 tvOS Launcher 的 Android 应用卸载界面。\n\n您希望如何继续？"</string>
+    <string name="uninstall_restore_permissions_explanation">"在卸载 TV Bela 之前：\n\n1. 重新加载 / 启用已精简的应用及已禁用的系统启动器，确保电视拥有可正常使用的原生主屏幕。\n2. 自动撤销 TV Bela 的所有特殊权限（无障碍、保活、默认主屏幕角色），以便 Android 彻底卸载。\n3. 打开 TV Bela 的 Android 应用卸载界面。\n\n您希望如何继续？"</string>
     <string name="unit_hour_one">"小时"</string>
     <string name="unit_hour_other">"小时"</string>
     <string name="unit_row_one">"行"</string>

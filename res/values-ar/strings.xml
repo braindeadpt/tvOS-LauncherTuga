@@ -105,7 +105,7 @@
     <string name="text_double_tap_2x" formatted="false">"ضغطتان (2x)"</string>
     <string name="text_download_cleanyourtv" formatted="false">"تنزيل CleanYourTV"</string>
     <string name="text_each_scene_stays" formatted="false">"مدة بقاء كل مشهد"</string>
-    <string name="text_enable_adb_debugging" formatted="false">"تفعيل تصحيح أخطاء ADB"</string>
+
     <string name="text_enable_in_accessibility" formatted="false">"تفعيل في تسهيلات الاستخدام…"</string>
     <string name="text_enable_in_accessibility_so_remapped_butt" formatted="false">"تفعيل في تسهيلات الاستخدام لتعمل الأزرار في كل التطبيقات"</string>
     <string name="text_enabled" formatted="false">" [مفعل]"</string>
@@ -130,14 +130,14 @@
     <string name="text_language" formatted="false">"اللغة"</string>
     <string name="text_language_weather_scenes_apps_and_people" formatted="false">"اللغة والطقس والمشاهد والتطبيقات والأشخاص"</string>
     <string name="text_left" formatted="false">"يسار"</string>
-    <string name="text_let_s_set_up_tvos_launcher" formatted="false">"لنقم بإعداد tvOS Launcher."</string>
+    <string name="text_let_s_set_up_tvos_launcher" formatted="false">"لنقم بإعداد TV Bela."</string>
     <string name="text_link_nuvio_forks_like_nuvio_native_legac" formatted="false">"اربط إصدارات Nuvio المعدّلة (مثل Nuvio Native Legacy) التي تسجّل الدخول بحساب Nuvio نفسه. ستعرض أيقونتها في الشريط قائمة متابعة المشاهدة من Nuvio، وسيفتح البحث العناوين فيها."</string>
     <string name="text_live_cricket_scores" formatted="false">"نتائج الكريكيت المباشرة"</string>
     <string name="text_location_873ca7" formatted="false">"الموقع"</string>
     <string name="text_location_eeea97" formatted="false">"الموقع"</string>
     <string name="text_long_press_volume_button_fix" formatted="false">"إصلاح الضغط المطول على زر الصوت"</string>
     <string name="text_look" formatted="false">"المظهر"</string>
-    <string name="text_make_tvos_launcher_the_home_screen" formatted="false">"اجعل tvOS Launcher الشاشة الرئيسية"</string>
+    <string name="text_make_tvos_launcher_the_home_screen" formatted="false">"اجعل TV Bela الشاشة الرئيسية"</string>
     <string name="text_manual_setup" formatted="false">"إعداد يدوي"</string>
     <string name="text_map_any_button_on_your_remote_with_singl" formatted="false">"عيّن أي زر في الريموت بضغطة واحدة (1x) أو مزدوجة (2x) أو ثلاثية (3x) لفتح لوحة التحكم أو مبدل التطبيقات الحديثة أو أي تطبيق."</string>
     <string name="text_memory" formatted="false">"الذاكرة"</string>
@@ -255,7 +255,7 @@
     <string name="text_tv_settings_95b137" formatted="false">"إعدادات التلفزيون"</string>
     <string name="text_uninstall_3fd78c" formatted="false">"إلغاء التثبيت"</string>
     <string name="text_uninstall_f2f89e" formatted="false">"إلغاء التثبيت"</string>
-    <string name="text_uninstall_tvos_launcher" formatted="false">"إلغاء تثبيت tvOS Launcher"</string>
+    <string name="text_uninstall_tvos_launcher" formatted="false">"إلغاء تثبيت TV Bela"</string>
     <string name="text_universal_shortcut_actions" formatted="false">"إجراءات الاختصار الشاملة"</string>
     <string name="text_up_and_down_to_browse_ok_to_change_back" formatted="false">"لأعلى ولأسفل للتصفح، موافق للتغيير، رجوع للإغلاق"</string>
     <string name="text_up_and_down_to_move_ok_when_done" formatted="false">"لأعلى ولأسفل للنقل، وموافق عند الانتهاء"</string>
@@ -312,7 +312,7 @@
     <string name="profile_switch_to_manual_setup" formatted="false">"التبديل إلى الإعداد اليدوي"</string>
     <string name="legacy_error_remove_from_dock_b27d77465c" formatted="false">"إزالة من الشريط"</string>
     <string name="language_option_title" formatted="false">"العربية"</string>
-    <string name="language_option_description" formatted="false">"استخدم tvOS Launcher باللغة العربية"</string>
+    <string name="language_option_description" formatted="false">"استخدم TV Bela باللغة العربية"</string>
     <string name="search_available_on">"على %1$s"</string>
 
     <!-- Added local feature & UI strings -->
@@ -347,14 +347,14 @@
     <string name="adb_wifi_hint_connect_port">"منفذ الاتصال (تلقائي)"</string>
     <string name="adb_wifi_hint_ip">"عنوان IP (الافتراضي: 127.0.0.1)"</string>
     <string name="adb_wifi_hint_pair_port">"منفذ الإقران (بديل يدوي)"</string>
-    <string name="adb_wifi_instructions">"آلية عمل الإقران التلقائي عبر ADB WiFi (Chromecast Google TV Android 14 / Android 11+):\n1. فعّل خيارات المطور (الإعدادات → النظام → لمحة → اضغط على رقم إصدار النظام 7 مرات).\n2. اضغط على “بدء طبقة الإقران التلقائي →” أدناه (يفتح خيارات المطور مع مساعد عائم في الأعلى).\n3. فعّل تصحيح الأخطاء اللاسلكي → افتح “إقران الجهاز باستخدام رمز الإقران”.\n4. ابقَ على تلك الشاشة! يكتشف tvOS Launcher منفذ الإقران ويقرأ الرمز المكوّن من 6 أرقام مباشرة من الشاشة ويقترن تلقائياً."</string>
+    <string name="adb_wifi_instructions">"آلية عمل الإقران التلقائي عبر ADB WiFi (Chromecast Google TV Android 14 / Android 11+):\n1. فعّل خيارات المطور (الإعدادات → النظام → لمحة → اضغط على رقم إصدار النظام 7 مرات).\n2. اضغط على “بدء طبقة الإقران التلقائي →” أدناه (يفتح خيارات المطور مع مساعد عائم في الأعلى).\n3. فعّل تصحيح الأخطاء اللاسلكي → افتح “إقران الجهاز باستخدام رمز الإقران”.\n4. ابقَ على تلك الشاشة! يكتشف TV Bela منفذ الإقران ويقرأ الرمز المكوّن من 6 أرقام مباشرة من الشاشة ويقترن تلقائياً."</string>
     <string name="adb_wifi_invalid_pair_port">"رقم منفذ الإقران غير صالح."</string>
     <string name="adb_wifi_keypad_prompt">"أدخل الرمز المكوّن من 6 أرقام الظاهر على اليمين (رجوع لإخفاء لوحة المفاتيح):"</string>
     <string name="adb_wifi_listening">"🔍 جارٍ البحث عن خدمة إقران تصحيح الأخطاء اللاسلكي…"</string>
     <string name="adb_wifi_overlay_failed">"تعذّر عرض الطبقة العلوية. يُرجى تفعيل تسهيلات الاستخدام أو العرض فوق التطبيقات الأخرى."</string>
     <string name="adb_wifi_overlay_instr_a11y">"افتح تصحيح الأخطاء اللاسلكي → “إقران الجهاز باستخدام رمز الإقران”. ستُقرأ بيانات المنفذ والرمز تلقائياً."</string>
     <string name="adb_wifi_overlay_instr_keypad">"افتح تصحيح الأخطاء اللاسلكي → “إقران الجهاز باستخدام رمز الإقران”. سيُملأ المنفذ تلقائياً وستظهر لوحة المفاتيح."</string>
-    <string name="adb_wifi_overlay_perm_msg">"لأن Android TV يغلق رمز إقران تصحيح الأخطاء اللاسلكي بمجرد مغادرة الإعدادات، يحتاج tvOS Launcher إلى الظهور فوق شاشة الإقران.\n\n• فعّل خدمة تسهيلات الاستخدام لـ tvOS Launcher (موصى به): تقرأ منفذ الإقران والرمز المكوّن من 6 أرقام تلقائياً دون أي كتابة.\n• أو اسمح بـ “العرض فوق التطبيقات الأخرى”: يكتشف منفذ الإقران عبر mDNS ويعرض لوحة مفاتيح سريعة فوق رمز الإقران مباشرة."</string>
+    <string name="adb_wifi_overlay_perm_msg">"لأن Android TV يغلق رمز إقران تصحيح الأخطاء اللاسلكي بمجرد مغادرة الإعدادات، يحتاج TV Bela إلى الظهور فوق شاشة الإقران.\n\n• فعّل خدمة تسهيلات الاستخدام لـ TV Bela (موصى به): تقرأ منفذ الإقران والرمز المكوّن من 6 أرقام تلقائياً دون أي كتابة.\n• أو اسمح بـ “العرض فوق التطبيقات الأخرى”: يكتشف منفذ الإقران عبر mDNS ويعرض لوحة مفاتيح سريعة فوق رمز الإقران مباشرة."</string>
     <string name="adb_wifi_overlay_perm_title">"الطبقة العلوية مطلوبة لإقران ADB WiFi"</string>
     <string name="adb_wifi_pair_failed_banner">"فشل الإقران — أبقِ شاشة “الإقران بالرمز” مفتوحة أو أعد المحاولة."</string>
     <string name="adb_wifi_pair_failed_msg">"تعذّر الإقران مع تصحيح الأخطاء اللاسلكي (%1$s).\n\nاستخدم “بدء طبقة الإقران التلقائي →” حتى يبقى رمز الإقران ظاهراً على الشاشة أثناء الإقران."</string>
@@ -463,7 +463,7 @@
     <string name="update_manual_btn_install">"تثبيت يدوي"</string>
     <string name="update_manual_file_hint">"إذا كان التلفزيون يحظر المثبّتات داخل التطبيق، افتح ملف APK المحفوظ أعلاه باستخدام أي تطبيق مدير ملفات."</string>
     <string name="update_manual_installer_failed">"خطأ في المثبّت: %1$s"</string>
-    <string name="update_manual_perm_needed">"فعّل «تثبيت التطبيقات غير المعروفة» لـ tvOS Launcher، ثم ارجع إلى هنا للتثبيت."</string>
+    <string name="update_manual_perm_needed">"فعّل «تثبيت التطبيقات غير المعروفة» لـ TV Bela، ثم ارجع إلى هنا للتثبيت."</string>
     <string name="update_manual_saved_apk">"ملف APK للتحديث تم تنزيله بالفعل وجاهز للتثبيت:\n%1$s"</string>
     <string name="update_manual_title">"التثبيت اليدوي — v%1$s"</string>
 
@@ -606,9 +606,9 @@
     <string name="message_selected_tv_files_missing_1_s_download_cleanyour">"⚠️ ملفات التلفاز المحدد مفقودة (%1$s) — نزّل CleanYourTV مجددًا"</string>
     <string name="message_selected_tv_model_1_s_would_you_like_to_delete_t">"طراز التلفاز المحدد:\\n%1$s\\n\\nهل تريد حذف ملفات طرازات CleanYourTV الأخرى غير الضرورية لتوفير مساحة التخزين؟"</string>
     <string name="message_sleep_off_in_minutes">"إيقاف بعد %1$s د"</string>
-    <string name="message_this_runs_settings_put_global_adb_enabled_0_over">"يشغّل هذا الأمر \'settings put global adb_enabled 0\' عبر ADB المحلي ويتحقق من إغلاق المنفذ 5555 على شبكتك المنزلية.\\n\\nإذا كان إذن WRITE_SECURE_SETTINGS ممنوحًا بالفعل، فسيواصل tvOS Launcher إصلاح إمكانية الوصول مباشرةً دون الحاجة إلى ADB!\\n\\nتلميح: لأقصى درجات الأمان، يمكنك أيضًا فتح خيارات المطور والنقر على «إبطال تخويلات تصحيح أخطاء USB»."</string>
+    <string name="message_this_runs_settings_put_global_adb_enabled_0_over">"يشغّل هذا الأمر \'settings put global adb_enabled 0\' عبر ADB المحلي ويتحقق من إغلاق المنفذ 5555 على شبكتك المنزلية.\\n\\nإذا كان إذن WRITE_SECURE_SETTINGS ممنوحًا بالفعل، فسيواصل TV Bela إصلاح إمكانية الوصول مباشرةً دون الحاجة إلى ADB!\\n\\nتلميح: لأقصى درجات الأمان، يمكنك أيضًا فتح خيارات المطور والنقر على «إبطال تخويلات تصحيح أخطاء USB»."</string>
     <string name="message_unzipping_tv_models_in_download_folder_1_s_files">"جارٍ فك ضغط طرازات التلفاز في مجلد Download… (%1$s ملف)"</string>
-    <string name="message_update_available_details">"يتوفر إصدار جديد من tvOS Launcher على GitHub.\\nالإصدار الحالي: v%1$s  →  الإصدار الجديد: v%2$s\\n\\n%3$s"</string>
+    <string name="message_update_available_details">"يتوفر إصدار جديد من TV Bela على GitHub.\\nالإصدار الحالي: v%1$s → الإصدار الجديد: v%2$s\\n\\n%3$s"</string>
     <string name="message_update_changelog">"سجل التغييرات — v%1$s"</string>
     <string name="message_update_current">"لديك أحدث إصدار (v%1$s)"</string>
     <string name="message_update_downloading">"جارٍ تنزيل التحديث v%1$s…"</string>
@@ -617,7 +617,7 @@
     <string name="message_use_arrows_to_move">"استخدم الأسهم للتحريك · OK عند الانتهاء"</string>
     <string name="message_warning_manual_debloat_lists_all_system_apps_ins">"تحذير: يعرض التنظيف اليدوي كل تطبيقات النظام المثبّتة على التلفاز.\\n\\n• لا تعطّل أي حزمة إلا إذا كنت تعرف تمامًا ما تفعله.\\n• قد يؤدي تعطيل خدمات نظام Android الأساسية أو خدمات مداخل/موالف التلفاز أو حزم الإعدادات إلى تعطل مداخل HDMI أو Wi-Fi أو جهاز التحكم عن بُعد أو حدوث حلقة إقلاع.\\n\\nهل تريد المتابعة على مسؤوليتك الخاصة؟"</string>
     <string name="message_write_secure_settings_and_all_launcher_permissio">"تم تفعيل WRITE_SECURE_SETTINGS وكل أذونات المشغّل الآن، وأُغلق ADB (المنفذ 5555) حفاظًا على أمانك.\\n\\nتلميح: لأقصى درجات الأمان، يمكنك أيضًا تحديد «إبطال تخويلات تصحيح أخطاء USB» في خيارات المطور."</string>
-    <string name="message_your_current_tvos_launcher_settings_have_been_sa">"تم حفظ إعدادات tvOS Launcher الحالية في:\\n\\n%1$s"</string>
+    <string name="message_your_current_tvos_launcher_settings_have_been_sa">"تم حفظ إعدادات TV Bela الحالية في:\\n\\n%1$s"</string>
     <string name="network_no_internet">"لا يوجد اتصال بالإنترنت"</string>
     <string name="network_offline">"غير متصل"</string>
     <string name="network_online">"متصل"</string>
@@ -625,7 +625,7 @@
     <string name="news_age_minutes">"منذ %1$s د"</string>
     <string name="news_age_now">"الآن"</string>
     <string name="news_age_yesterday">"أمس"</string>
-    <string name="power_service_desc">"يتيح لـ tvOS Launcher من techgenius إعادة تعيين أزرار جهاز التحكم عن بُعد، وفتح لوحة التحكم فوق أي تطبيق، ووضع التلفاز في وضع السكون (إيقاف التشغيل، مؤقت النوم)، وإغلاق تطبيقات الخلفية."</string>
+    <string name="power_service_desc">"يتيح لـ TV Bela إعادة تعيين أزرار جهاز التحكم عن بُعد، وفتح لوحة التحكم فوق أي تطبيق، ووضع التلفاز في وضع السكون (إيقاف التشغيل، مؤقت النوم)، وإغلاق تطبيقات الخلفية."</string>
     <string name="presentation_duplicate_id">"تحتوي الشريحة %1$d على معرّف مكرر"</string>
     <string name="presentation_image_missing_media">"شريحة الصورة تفتقد إلى الوسائط"</string>
     <string name="presentation_invalid_duration">"يجب أن تكون مدة الشريحة %1$d بين ثانية واحدة و24 ساعة"</string>
@@ -720,7 +720,7 @@
     <string name="presentation_web_playback_2db1db07">"التشغيل"</string>
     <string name="presentation_web_playlist_7af36c50">"قائمة التشغيل"</string>
     <string name="presentation_web_plays_to_the_end_194589fa">"يعمل حتى النهاية"</string>
-    <string name="presentation_web_presentation_tvos_launcher_c959811f">"العرض التقديمي · tvOS Launcher"</string>
+    <string name="presentation_web_presentation_tvos_launcher_c959811f">"العرض التقديمي · TV Bela"</string>
     <string name="presentation_web_previous_slide_bfb54922">"الشريحة السابقة"</string>
     <string name="presentation_web_remove_slide_913ae394">"إزالة الشريحة"</string>
     <string name="presentation_web_request_failed_status_d5f9abf9">"فشل الطلب ({status})"</string>
@@ -843,9 +843,9 @@
     <string name="settings_restore_from_download">"الاستعادة من Download/%1$s"</string>
     <string name="settings_restore_from_folder">"الاستعادة من هذا المجلد (%1$s)"</string>
     <string name="settings_restored_from_path">"تمت استعادة الإعدادات بنجاح من:\\n%1$s"</string>
-    <string name="setup_adb_close_steps">"1. افتح إعدادات التلفاز → النظام → لمحة واضغط على رقم الإصدار 7 مرات لتفعيل خيارات المطوّر.\\n2. افتح الإعدادات → النظام → خيارات المطوّر وفعّل تصحيح أخطاء USB / تصحيح أخطاء الشبكة.\\n3. عد إلى هنا واختر «منح الأذونات الآن» (سيُغلق منفذ ADB 5555 تلقائيًا بعد الإعداد مباشرة)."</string>
-    <string name="setup_adb_keep_steps">"1. افتح إعدادات التلفاز → النظام → لمحة واضغط على رقم الإصدار 7 مرات لتفعيل خيارات المطوّر.\\n2. افتح الإعدادات → النظام → خيارات المطوّر وفعّل تصحيح أخطاء USB / تصحيح أخطاء الشبكة.\\n3. عد إلى هنا واختر «منح الأذونات الآن» (سيبقى ADB مفعّلًا لـ CleanYourTV)."</string>
-    <string name="text_1_set_tvos_launcher_as_default_via_local">"1. تعيين tvOS Launcher كافتراضي عبر ADB المحلي"</string>
+
+
+
     <string name="text_2_disable_system_launchers_google_tv_and">"2. تعطيل مشغلات النظام (Google TV / Android TV / OEM)"</string>
     <string name="text_3_days">"3 أيام"</string>
     <string name="text_3_fix_home_button_via_accessibility_butt">"3. إصلاح زر الرئيسية عبر إمكانية الوصول (Button Mapper)"</string>
@@ -957,8 +957,8 @@
     <string name="text_channel_down">"القناة السابقة"</string>
     <string name="text_channel_up">"القناة التالية"</string>
     <string name="text_channels">"القنوات"</string>
-    <string name="text_checked_items_are_currently_disabled_dis">"العناصر المحددة معطّلة حاليًا. يؤدي تعطيل مشغّل النظام الافتراضي (مثل Google TV Home / LauncherX + setupwraith، أو Android TV Home، أو مشغّل TCL/Philips الأصلي) إلى إجبار Android على استخدام tvOS Launcher عند الضغط على زر الشاشة الرئيسية."</string>
-    <string name="text_checks_github_releases_techgenius1_tvos">"يتحقق من GitHub Releases (techgenius1/tvOS-Launcher) للحصول على أحدث ملف APK وتثبيت التحديثات مباشرة على التلفاز."</string>
+    <string name="text_checked_items_are_currently_disabled_dis">"العناصر المحددة معطّلة حاليًا. يؤدي تعطيل مشغّل النظام الافتراضي (مثل Google TV Home / LauncherX + setupwraith، أو Android TV Home، أو مشغّل TCL/Philips الأصلي) إلى إجبار Android على استخدام TV Bela عند الضغط على زر الشاشة الرئيسية."</string>
+    <string name="text_checks_github_releases_techgenius1_tvos">"يتحقق من GitHub Releases للحصول على أحدث ملف APK وتثبيت التحديثات مباشرة على التلفاز."</string>
     <string name="text_choose_action">"اختر إجراءً"</string>
     <string name="text_choose_activity">"اختر نشاطًا"</string>
     <string name="text_choose_background_folder_to_shuffle">"اختر مجلد الخلفيات للتبديل العشوائي"</string>
@@ -973,7 +973,7 @@
     <string name="text_choose_lock_screen_image">"اختر صورة شاشة القفل"</string>
     <string name="text_choose_tv_model_6fead7">"اختر طراز التلفاز…"</string>
     <string name="text_choose_tv_model_fcb2e7">"اختر طراز التلفاز…"</string>
-    <string name="text_choose_tvos_launcher_when_asked">"اختر tvOS Launcher عند الطلب"</string>
+    <string name="text_choose_tvos_launcher_when_asked">"اختر TV Bela عند الطلب"</string>
     <string name="text_choose_wallpaper_folder_to_shuffle">"اختر مجلد الخلفيات للتبديل العشوائي"</string>
     <string name="text_chromecast_built_in_google_cast_receiver">"Chromecast المدمج / مستقبل Google Cast (اختياري — أبقِه إذا كنت تبث من الهاتف)"</string>
     <string name="text_city_name_e_g_istanbul">"اسم المدينة، مثل: إسطنبول"</string>
@@ -1071,7 +1071,7 @@
     <string name="text_didn_t_catch_that_press_the_mic_to_try_a">"لم أفهم ذلك — اضغط على الميكروفون للمحاولة مجددًا"</string>
     <string name="text_disable_all">"تعطيل الكل ›"</string>
     <string name="text_disable_all_stock_launchers">"تعطيل جميع المشغّلات الافتراضية"</string>
-    <string name="text_disable_all_stock_launchers_set_tvos_lau">"تعطيل المشغّلات الافتراضية وتعيين tvOS Launcher كشاشة رئيسية"</string>
+    <string name="text_disable_all_stock_launchers_set_tvos_lau">"تعطيل المشغّلات الافتراضية وتعيين TV Bela كشاشة رئيسية"</string>
     <string name="text_disable_anyway">"تعطيل على أي حال"</string>
     <string name="text_disable_stock_tv_launchers_tcl_philips_g">"تعطيل مشغّلات التلفاز الافتراضية (TCL / Philips / Google TV)"</string>
     <string name="text_disable_system_launchers_072c87">"تعطيل مشغّلات النظام"</string>
@@ -1116,7 +1116,7 @@
     <string name="text_enable_keep_alive_348093">"تفعيل الإبقاء نشطًا"</string>
     <string name="text_enable_keep_alive_5ae818">"تفعيل الإبقاء نشطًا؟"</string>
     <string name="text_enable_usb_network_debugging_in_develope">"فعّل تصحيح أخطاء USB / الشبكة في خيارات المطور"</string>
-    <string name="text_enable_via_adb">"تفعيل عبر ADB"</string>
+
     <string name="text_enabled_in_shuffle">"مُفعّل في التبديل العشوائي"</string>
     <string name="text_enabled_tap_to_disable_046b6f">" [مُفعّل — اضغط للتعطيل]"</string>
     <string name="text_enabled_tap_to_disable_fff589">" [مُفعّل — اضغط للتعطيل]"</string>
@@ -1138,7 +1138,7 @@
     <string name="text_filter_system_apps_b26cf2">"🔍 تصفية تطبيقات النظام…"</string>
     <string name="text_filter_system_apps_f2c530">"تصفية تطبيقات النظام"</string>
     <string name="text_filter_tv_models">"تصفية طرز التلفاز"</string>
-    <string name="text_fix_home_button_launch_tvos_launcher">"إصلاح زر الشاشة الرئيسية (تشغيل tvOS Launcher)"</string>
+    <string name="text_fix_home_button_launch_tvos_launcher">"إصلاح زر الشاشة الرئيسية (تشغيل TV Bela)"</string>
     <string name="text_folder_shuffle">"تبديل عشوائي للمجلد"</string>
     <string name="text_football_fav_teams">"الفرق المفضلة"</string>
     <string name="text_football_loading">"جارٍ تحميل المباريات…"</string>
@@ -1159,13 +1159,13 @@
     <string name="text_grant_all">"منح الكل ›"</string>
     <string name="text_grant_all_files_access">"منح إذن الوصول إلى جميع الملفات…"</string>
     <string name="text_grant_all_permissions_via_local_adb">"منح جميع الأذونات عبر ADB المحلي"</string>
-    <string name="text_grant_permissions_close_adb_now">"منح الأذونات وإغلاق ADB الآن"</string>
+
     <string name="text_grant_permissions_now_keep_adb_open">"منح الأذونات الآن (إبقاء ADB مفتوحًا)"</string>
     <string name="text_grant_permissions_one_by_one_manually_th">"امنح الأذونات يدويًا واحدًا تلو الآخر عبر إعدادات Android TV"</string>
     <string name="text_grant_storage_access">"منح إذن الوصول إلى التخزين…"</string>
     <string name="text_granting_permissions_via_local_adb_if_an">"جارٍ منح الأذونات عبر ADB المحلي…\\n\\nإذا ظهرت رسالة «هل تريد السماح بتصحيح أخطاء USB؟» على الشاشة، حدّد «السماح دائمًا» واضغط سماح."</string>
-    <string name="text_grants_write_secure_settings_closes_port">"يمنح WRITE_SECURE_SETTINGS ويغلق المنفذ 5555 عند الانتهاء"</string>
-    <string name="text_grants_write_secure_settings_once_to_sel">"يمنح WRITE_SECURE_SETTINGS مرة واحدة لإصلاح إمكانية الوصول ذاتيًا، ثم يغلق المنفذ 5555"</string>
+
+
     <string name="text_gray">"رمادي"</string>
     <string name="text_green">"أخضر"</string>
     <string name="text_green_button">"الزر الأخضر"</string>
@@ -1180,7 +1180,7 @@
     <string name="text_home_button_fix_enabled_5232e5">"تم تفعيل إصلاح زر الشاشة الرئيسية."</string>
     <string name="text_home_button_fix_enabled_d7a9be">"تم تفعيل إصلاح زر الشاشة الرئيسية!"</string>
     <string name="text_home_button_fix_enabled_please_also_enab">"تم تفعيل إصلاح زر الشاشة الرئيسية — يُرجى أيضًا تفعيل خدمة إمكانية الوصول أعلاه لالتقاط ضغط زر الشاشة الرئيسية."</string>
-    <string name="text_home_button_fix_enabled_pressing_home_wi">"تم تفعيل إصلاح زر الشاشة الرئيسية — سيؤدي الضغط على زر الرئيسية إلى تشغيل tvOS Launcher."</string>
+    <string name="text_home_button_fix_enabled_pressing_home_wi">"تم تفعيل إصلاح زر الشاشة الرئيسية — سيؤدي الضغط على زر الرئيسية إلى تشغيل TV Bela."</string>
     <string name="text_home_screen_search_shortcut">"اختصار البحث في الشاشة الرئيسية"</string>
     <string name="text_home_screen_weather_shortcut">"اختصار الطقس في الشاشة الرئيسية"</string>
     <string name="text_home_screen_widget_settings">"إعدادات ودجت الشاشة الرئيسية"</string>
@@ -1231,8 +1231,8 @@
     <string name="text_looks_like">"يبدو "</string>
     <string name="text_m">"د"</string>
     <string name="text_make_home_screen">"تعيين كشاشة رئيسية"</string>
-    <string name="text_make_tvos_launcher_default_home">"تعيين tvOS Launcher كشاشة رئيسية افتراضية"</string>
-    <string name="text_make_tvos_launcher_your_home_screen">"تعيين tvOS Launcher كشاشتك الرئيسية؟"</string>
+    <string name="text_make_tvos_launcher_default_home">"تعيين TV Bela كشاشة رئيسية افتراضية"</string>
+    <string name="text_make_tvos_launcher_your_home_screen">"تعيين TV Bela كشاشتك الرئيسية؟"</string>
     <string name="text_manage_system_apps_in_tv_settings">"إدارة تطبيقات النظام في إعدادات التلفاز…"</string>
     <string name="text_manual_debloat_all_system_apps_22aced">"الإزالة اليدوية (جميع تطبيقات النظام)"</string>
     <string name="text_manual_debloat_all_system_apps_99b35c">"الإزالة اليدوية (جميع تطبيقات النظام)…"</string>
@@ -1249,9 +1249,9 @@
     <string name="text_mode_2_hy320_projector">"الوضع 2 (HY320 / جهاز العرض)"</string>
     <string name="text_mode_2_hy320_projector_audioservice_ir_p">"الوضع 2 — HY320 / جهاز العرض (AudioService ووضع نبضات الأشعة تحت الحمراء)"</string>
     <string name="text_mode_3_onn_tv_box_fast_release_stop_0_ex">"الوضع 3 — Onn TV Box (إيقاف سريع عند الإفلات، 0 خطوات إضافية عند الإفلات، وضع ADB والوضع الآمن)"</string>
-    <string name="text_mode_manual_setup_without_adb">"الوضع: إعداد يدوي (بدون ADB)"</string>
+
     <string name="text_mode_persistent_adb_setup_keep_adb_open">"الوضع: إعداد ADB الدائم (إبقاء ADB مفتوحًا)"</string>
-    <string name="text_mode_secure_auto_setup_close_adb_recomme">"الوضع: إعداد تلقائي آمن وإغلاق ADB (موصى به)"</string>
+
     <string name="text_models_by_system_app_similarity">"الطرز حسب تشابه تطبيقات النظام"</string>
     <string name="text_movie">"فيلم"</string>
     <string name="text_movies_tv">"الأفلام والتلفاز"</string>
@@ -1304,9 +1304,9 @@
     <string name="text_ok_to_switch_or_edit">"OK للتبديل أو التعديل"</string>
     <string name="text_on_default">"مفعّل (الافتراضي)"</string>
     <string name="text_on_google_tv_if_you_disable_setupwraith">"على Google TV، إذا عطّلت setupwraith، فتأكد من إعادة إضافة شبكة Wi-Fi في إعدادات Wi-Fi."</string>
-    <string name="text_on_pressing_home_launches_tvos_launcher">"مفعّل — الضغط على الرئيسية يشغّل tvOS Launcher"</string>
-    <string name="text_on_tcl_and_philips_android_11_12_tvs_the">"في أجهزة تلفاز TCL وPhilips بنظام Android 11/12، غالبًا ما يُخفي برنامج OEM الثابت واجهة الشاشة الرئيسية الافتراضية لـ Android ويفرض المشغّل الأساسي عند الضغط على الرئيسية. تعطيل المشغّل الأساسي (الخيار 2) أو تفعيل إصلاح زر الرئيسية (الخيار 3) يضمن فتح tvOS Launcher دائمًا عند الضغط على الرئيسية."</string>
-    <string name="text_on_tcl_philips_and_google_tvs_oem_firmwa">"في أجهزة تلفاز TCL وPhilips وGoogle TV، غالبًا ما يفرض برنامج OEM الثابت المشغّل الأساسي عند الضغط على الرئيسية. اتبع الخطوات أدناه ليفتح tvOS Launcher دائمًا عند الضغط على الرئيسية، ثم انقر على متابعة."</string>
+    <string name="text_on_pressing_home_launches_tvos_launcher">"مفعّل — الضغط على الرئيسية يشغّل TV Bela"</string>
+    <string name="text_on_tcl_and_philips_android_11_12_tvs_the">"في أجهزة تلفاز TCL وPhilips بنظام Android 11/12، غالبًا ما يُخفي برنامج OEM الثابت واجهة الشاشة الرئيسية الافتراضية لـ Android ويفرض المشغّل الأساسي عند الضغط على الرئيسية. تعطيل المشغّل الأساسي (الخيار 2) أو تفعيل إصلاح زر الرئيسية (الخيار 3) يضمن فتح TV Bela دائمًا عند الضغط على الرئيسية."</string>
+    <string name="text_on_tcl_philips_and_google_tvs_oem_firmwa">"في أجهزة تلفاز TCL وPhilips وGoogle TV، غالبًا ما يفرض برنامج OEM الثابت المشغّل الأساسي عند الضغط على الرئيسية. اتبع الخطوات أدناه ليفتح TV Bela دائمًا عند الضغط على الرئيسية، ثم انقر على متابعة."</string>
     <string name="text_on_the_lock_screen_only_clock_date_and_g">"في شاشة القفل، تظهر الساعة والتاريخ والتحية فقط فوق الخلفيات التي اخترتها. يؤدي الضغط على أي زر في جهاز التحكم إلى العودة حيث كنت."</string>
     <string name="text_one_tap_actions">"إجراءات بنقرة واحدة"</string>
     <string name="text_one_wallpaper_has_to_stay_on">"يجب إبقاء خلفية واحدة مفعّلة."</string>
@@ -1346,7 +1346,7 @@
     <string name="text_play_as_soon_as_the_tv_turns_on_signage">"التشغيل فور تشغيل التلفاز (عرض إعلاني)"</string>
     <string name="text_play_pause">"تشغيل / إيقاف مؤقت"</string>
     <string name="text_playing">"قيد التشغيل"</string>
-    <string name="text_please_allow_install_unknown_apps_for_tv">"يرجى السماح بـ «تثبيت التطبيقات غير المعروفة» لـ tvOS Launcher."</string>
+    <string name="text_please_allow_install_unknown_apps_for_tv">"يرجى السماح بـ «تثبيت التطبيقات غير المعروفة» لـ TV Bela."</string>
     <string name="text_please_download_cleanyourtv_first_it_wil">"يرجى تنزيل CleanYourTV أولًا. سينزّل أحدث إصدار إلى مجلد Download ويستخرج ملفات تعريف التلفاز."</string>
     <string name="text_please_enable_usb_debugging_network_debu">"يرجى تفعيل تصحيح أخطاء USB / تصحيح الأخطاء عبر الشبكة في خيارات المطوّر، ثم العودة إلى هنا لتنفيذ هذه الخطوة."</string>
     <string name="text_popular_cities">"المدن الشائعة"</string>
@@ -1442,8 +1442,8 @@
     <string name="text_revoking_permissions">"جارٍ سحب الأذونات…"</string>
     <string name="text_rewind">"إرجاع"</string>
     <string name="text_rotating_nature_scenes_with_a_glass_cloc">"مشاهد طبيعية متبدّلة مع ساعة زجاجية وشريط سفلي"</string>
-    <string name="text_run_role_home_set_home_activity">"تشغيل ROLE_HOME و set-home-activity ›"</string>
-    <string name="text_run_role_home_set_home_activity_over_loc">"تشغيل ROLE_HOME و set-home-activity عبر ADB المحلي ›"</string>
+
+
     <string name="text_run_via_adb">"تشغيل عبر ADB ›"</string>
     <string name="text_running_settings_put_global_adb_enabled">"جارٍ تشغيل settings put global adb_enabled 0 والتحقق من المنفذ 5555…"</string>
     <string name="text_s_active_s_found" formatted="false">"%s نشط / %s موجود ›"</string>
@@ -1473,7 +1473,7 @@
     <string name="text_secure_mode_selected_adb_will_grant_writ">"تم تحديد الوضع الآمن — سيمنح ADB إذن WRITE_SECURE_SETTINGS ويغلق المنفذ 5555 عند الاقتران."</string>
     <string name="text_secure_mode_write_secure_settings_close">"الوضع الآمن — WRITE_SECURE_SETTINGS وإغلاق ADB (موصى به)"</string>
     <string name="text_secure_setup_adb">"الإعداد الآمن (ADB)"</string>
-    <string name="text_security_note_keep_alive_is_enabled_by_d">"ملاحظة أمنية: ميزة الإبقاء نشطًا (Keep Alive) مفعّلة افتراضيًا. في الوضع الآمن، يستخدم tvOS Launcher إذن WRITE_SECURE_SETTINGS لاستعادة إمكانية الوصول مباشرةً دون المساس بـ ADB (حتى لو كان ADB مفعّلًا على التلفاز). في وضع ADB المستمر، يمكن لميزة الإبقاء نشطًا أيضًا استخدام ADB المحلي على المنفذ 5555."</string>
+    <string name="text_security_note_keep_alive_is_enabled_by_d">"ملاحظة أمنية: ميزة الإبقاء نشطًا (Keep Alive) مفعّلة افتراضيًا. في الوضع الآمن، يستخدم TV Bela إذن WRITE_SECURE_SETTINGS لاستعادة إمكانية الوصول مباشرةً دون المساس بـ ADB (حتى لو كان ADB مفعّلًا على التلفاز). في وضع ADB المستمر، يمكن لميزة الإبقاء نشطًا أيضًا استخدام ADB المحلي على المنفذ 5555."</string>
     <string name="text_select_a_folder_and_enable_or_disable_in">"اختر مجلدًا وفعّل أو عطّل الخلفيات الفردية بداخله"</string>
     <string name="text_select_a_usage_mode_for_permissions_butt">"اختر وضع استخدام للأذونات (إمكانية الوصول لـ Button Mapper، ومتابعة المشاهدة، وWi-Fi). اختر وضع استخدام واحدًا أدناه:"</string>
     <string name="text_select_all_select_none">"تحديد الكل / إلغاء التحديد"</string>
@@ -1497,7 +1497,7 @@
     <string name="text_set_default_via_local_adb_recommended">"التعيين كافتراضي عبر ADB المحلي (موصى به)"</string>
     <string name="text_set_png_cutout">"تعيين (قصاصة PNG) ›"</string>
     <string name="text_setting_default_launcher">"جارٍ تعيين المشغّل الافتراضي…"</string>
-    <string name="text_setting_role_home_and_default_home_activ">"جارٍ تعيين ROLE_HOME ونشاط الشاشة الرئيسية الافتراضي عبر ADB المحلي…"</string>
+
     <string name="text_settings_602_scan_641">"الإعدادات (#602 · فحص 641)"</string>
     <string name="text_settings_backed_up">"تم نسخ الإعدادات احتياطيًا"</string>
     <string name="text_settings_button">"زر الإعدادات"</string>
@@ -1524,11 +1524,11 @@
     <string name="text_sleep_standby_223">"السكون / الاستعداد (223)"</string>
     <string name="text_smaller_more_compact_dock">"شريط أصغر وأكثر إحكامًا"</string>
     <string name="text_sources_input_602_scan_757">"المصادر / الإدخال (#602 · فحص 757)"</string>
-    <string name="text_standard_apple_tvos_dock_size">"حجم شريط Apple tvOS القياسي"</string>
+    <string name="text_standard_apple_tvos_dock_size">"حجم الشريط القياسي"</string>
     <string name="text_start_with_the_tv">"البدء مع تشغيل التلفاز"</string>
     <string name="text_startup_keep_alive">"بدء التشغيل والإبقاء نشطًا"</string>
     <string name="text_step_1_complete_default_home_launcher_se">"اكتملت الخطوة 1: تم تعيين مشغّل الشاشة الرئيسية الافتراضي عبر ADB!"</string>
-    <string name="text_step_1_set_tvos_launcher_as_default_via">"الخطوة 1: تعيين tvOS Launcher كافتراضي عبر ADB المحلي"</string>
+
     <string name="text_step_2_disable_system_launchers_google_t">"الخطوة 2: تعطيل مشغّلات النظام (Google TV / Android TV / الشركة المصنّعة)"</string>
     <string name="text_step_3_fix_home_button_via_accessibility">"الخطوة 3: إصلاح زر الشاشة الرئيسية عبر إمكانية الوصول (Button Mapper)"</string>
     <string name="text_step_4_open_android_system_home_settings">"الخطوة 4: فتح إعدادات الشاشة الرئيسية لنظام Android"</string>
@@ -1556,8 +1556,8 @@
     <string name="text_target_action_application">"الإجراء / التطبيق المستهدف"</string>
     <string name="text_teal">"أزرق مخضر"</string>
     <string name="text_that_pin_doesn_t_match_the_one_on_the_tv">"رمز PIN هذا لا يطابق الرمز الظاهر على التلفاز."</string>
-    <string name="text_the_home_button_on_the_remote_will_open">"سيفتح زر الشاشة الرئيسية في جهاز التحكم عن بُعد تطبيق tvOS Launcher."</string>
-    <string name="text_the_home_button_opens_tvos_launcher">"زر الشاشة الرئيسية يفتح tvOS Launcher"</string>
+    <string name="text_the_home_button_on_the_remote_will_open">"سيفتح زر الشاشة الرئيسية في جهاز التحكم عن بُعد تطبيق TV Bela."</string>
+    <string name="text_the_home_button_opens_tvos_launcher">"زر الشاشة الرئيسية يفتح TV Bela"</string>
     <string name="text_this_tv_does_not_have_a_built_in_accessi">"لا يحتوي هذا التلفاز على شاشة مدمجة لإعدادات إمكانية الوصول. يمكنك تفعيل خدمة Button Mapper ولوحة التحكم تلقائيًا عبر ADB المحلي."</string>
     <string name="text_this_tv_s_settings_have_no_switch_for_th">"لا تحتوي إعدادات هذا التلفاز على مفتاح لهذا الإذن. يمكن لمن أعدّ التلفاز تفعيله مرة واحدة من جهاز كمبيوتر على نفس الشبكة:\\n\\n"</string>
     <string name="text_this_will_disable_keep_alive_and_remove">"سيؤدي هذا إلى تعطيل ميزة الإبقاء نشطًا وإزالة خدمة إمكانية الوصول، والوصول إلى الإشعارات، ودور الشاشة الرئيسية الافتراضي، وأذونات المشغّل (محليًا وعبر ADB)."</string>
@@ -1587,8 +1587,8 @@
     <string name="text_tv_input_source">"مدخل / مصدر التلفاز"</string>
     <string name="text_tv_model_matched">"تمت مطابقة طراز التلفاز"</string>
     <string name="text_tv_speakers">"سماعات التلفاز"</string>
-    <string name="text_tvos_launcher_will_launch_immediately_on">"سيعمل tvOS Launcher فور إقلاع النظام."</string>
-    <string name="text_tvos_launcher_works_best_as_the_home_scr">"يعمل tvOS Launcher بأفضل شكل كشاشة رئيسية. اسمح بهذه الأذونات مرة واحدة؛ وسيتم تخطي أي شيء لا يدعمه هذا التلفاز."</string>
+    <string name="text_tvos_launcher_will_launch_immediately_on">"سيعمل TV Bela فور إقلاع النظام."</string>
+    <string name="text_tvos_launcher_works_best_as_the_home_scr">"يعمل TV Bela بأفضل شكل كشاشة رئيسية. اسمح بهذه الأذونات مرة واحدة؛ وسيتم تخطي أي شيء لا يدعمه هذا التلفاز."</string>
     <string name="text_unexpected_server_error">"خطأ غير متوقع في الخادم"</string>
     <string name="text_unsupported_playback_command">"أمر تشغيل غير مدعوم"</string>
     <string name="text_up">"أعلى"</string>
@@ -1648,7 +1648,7 @@
     <string name="text_zoom">"التكبير"</string>
     <string name="text_zoom_in">"تكبير"</string>
     <string name="text_zoom_out">"تصغير"</string>
-    <string name="uninstall_restore_permissions_explanation">"قبل إلغاء تثبيت tvOS Launcher:\\n\\n1. أعد تحميل / تفعيل أي تطبيقات أُزيلت ومشغّلات النظام المعطّلة ليعمل التلفاز بشاشة رئيسية أصلية سليمة.\\n2. اسحب تلقائيًا جميع الأذونات الخاصة لـ tvOS Launcher (إمكانية الوصول، الإبقاء نشطًا، دور الشاشة الرئيسية الافتراضي) ليتمكن Android من إلغاء التثبيت بسلاسة.\\n3. افتح شاشة إلغاء تثبيت تطبيق Android الخاصة بـ tvOS Launcher.\\n\\nكيف تود المتابعة؟"</string>
+    <string name="uninstall_restore_permissions_explanation">"قبل إلغاء تثبيت TV Bela:\\n\\n1. أعد تحميل / تفعيل أي تطبيقات أُزيلت ومشغّلات النظام المعطّلة ليعمل التلفاز بشاشة رئيسية أصلية سليمة.\\n2. اسحب تلقائيًا جميع الأذونات الخاصة لـ TV Bela (إمكانية الوصول، الإبقاء نشطًا، دور الشاشة الرئيسية الافتراضي) ليتمكن Android من إلغاء التثبيت بسلاسة.\\n3. افتح شاشة إلغاء تثبيت تطبيق Android الخاصة بـ TV Bela.\\n\\nكيف تود المتابعة؟"</string>
     <string name="unit_hour_one">"ساعة"</string>
     <string name="unit_hour_other">"ساعات"</string>
     <string name="unit_row_one">"صف"</string>

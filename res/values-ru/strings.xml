@@ -31,7 +31,7 @@
     <string name="message_update_changelog">"Список изменений — v%1$s"</string>
     <string name="message_update_downloading">"Загрузка обновления v%1$s…"</string>
     <string name="message_update_installing_adb">"Автоматическая установка обновления v%1$s через ADB…"</string>
-    <string name="message_update_available_details">"На GitHub доступна новая версия tvOS Launcher.\nТекущая версия: v%1$s  →  Новая версия: v%2$s\n\n%3$s"</string>
+    <string name="message_update_available_details">"На GitHub доступна новая версия TV Bela.\nТекущая версия: v%1$s → Новая версия: v%2$s\n\n%3$s"</string>
     <string name="message_update_signature_mismatch">"Загруженное обновление (v%1$s) подписано другим ключом.\n\nAndroid требует удалить текущую версию перед сменой подписи. Сохраните настройки в Настройки -&gt; Резервное копирование и переустановите приложение."</string>
     <string name="message_cloud_sign_in">"Войти в %1$s"</string>
     <string name="message_cloud_unreachable">"Не удалось подключиться к %1$s"</string>
@@ -59,9 +59,9 @@
     <string name="news_age_yesterday">"Вчера"</string>
     <string name="news_age_minutes">"%1$s мин назад"</string>
     <string name="news_age_hours">"%1$s ч назад"</string>
-    <string name="power_service_desc">"Позволяет tvOS Launcher от techgenius переназначать кнопки пульта, открывать Панель управления поверх любых приложений, переводить TV в спящий режим (Выключение, Таймер сна) и закрывать фоновые приложения."</string>
+    <string name="power_service_desc">"Позволяет TV Bela переназначать кнопки пульта, открывать Панель управления поверх любых приложений, переводить TV в спящий режим (Выключение, Таймер сна) и закрывать фоновые приложения."</string>
     <string name="text_12_hour" formatted="false">"12 часов"</string>
-    <string name="text_1_set_tvos_launcher_as_default_via_local" formatted="false">"1. Сделать tvOS Launcher лаунчером по умолчанию через локальный ADB"</string>
+
     <string name="text_24_hour" formatted="false">"24 часа"</string>
     <string name="text_2_disable_system_launchers_google_tv_and" formatted="false">"2. Отключить системные лаунчеры (Google TV / Android TV / OEM)"</string>
     <string name="text_3_days" formatted="false">"3 дня"</string>
@@ -221,9 +221,9 @@
     <string name="text_check_for_updates" formatted="false">"Проверить обновления"</string>
     <string name="text_check_now" formatted="false">"Проверить сейчас ›"</string>
     <string name="text_check_permissions" formatted="false">"Проверить разрешения"</string>
-    <string name="text_checked_items_are_currently_disabled_dis" formatted="false">"Отмеченные пункты сейчас ОТКЛЮЧЕНЫ. Отключение штатного системного лаунчера (например, Google TV Home / LauncherX + setupwraith, Android TV Home или лаунчера TCL/Philips) заставляет Android открывать tvOS Launcher по нажатию кнопки «Домой»."</string>
+    <string name="text_checked_items_are_currently_disabled_dis" formatted="false">"Отмеченные пункты сейчас ОТКЛЮЧЕНЫ. Отключение штатного системного лаунчера (например, Google TV Home / LauncherX + setupwraith, Android TV Home или лаунчера TCL/Philips) заставляет Android открывать TV Bela по нажатию кнопки «Домой»."</string>
     <string name="text_checking" formatted="false">"Проверка…"</string>
-    <string name="text_checks_github_releases_techgenius1_tvos" formatted="false">"Проверяет GitHub Releases (techgenius1/tvOS-Launcher) на наличие нового APK и устанавливает обновления прямо на TV."</string>
+    <string name="text_checks_github_releases_techgenius1_tvos" formatted="false">"Проверяет GitHub Releases на наличие нового APK и устанавливает обновления прямо на TV."</string>
     <string name="text_choose_a_background" formatted="false">"Выберите фон"</string>
     <string name="text_choose_a_city" formatted="false">"Выбрать город…"</string>
     <string name="text_choose_a_photo_or_ambient_colour_theme_b" formatted="false">"Выберите фото или цветовую тему позади приложений."</string>
@@ -244,7 +244,7 @@
     <string name="text_choose_tv_model_6fead7" formatted="false">"Выберите модель TV…"</string>
     <string name="text_choose_tv_model_eb4b40" formatted="false">"Выбрать модель ТВ"</string>
     <string name="text_choose_tv_model_fcb2e7" formatted="false">"Выберите модель TV…"</string>
-    <string name="text_choose_tvos_launcher_when_asked" formatted="false">"Выберите tvOS Launcher при запросе"</string>
+    <string name="text_choose_tvos_launcher_when_asked" formatted="false">"Выберите TV Bela при запросе"</string>
     <string name="text_choose_wallpaper_folder_to_shuffle" formatted="false">"Выберите папку с обоями для смены"</string>
     <string name="text_choose_which_scenes_take_turns_behind_th" formatted="false">"Выберите сцены, которые будут сменять друг друга за часами."</string>
     <string name="text_choose_your_scenes" formatted="false">"Выберите сцены"</string>
@@ -372,7 +372,7 @@
     <string name="text_didn_t_catch_that_press_the_mic_to_try_a" formatted="false">"Не удалось распознать — нажмите на микрофон, чтобы повторить"</string>
     <string name="text_disable_all" formatted="false">"Отключить все ›"</string>
     <string name="text_disable_all_stock_launchers" formatted="false">"Отключить все штатные лаунчеры"</string>
-    <string name="text_disable_all_stock_launchers_set_tvos_lau" formatted="false">"Отключить все штатные лаунчеры и сделать tvOS Launcher главным экраном"</string>
+    <string name="text_disable_all_stock_launchers_set_tvos_lau" formatted="false">"Отключить все штатные лаунчеры и сделать TV Bela главным экраном"</string>
     <string name="text_disable_anyway" formatted="false">"Всё равно отключить"</string>
     <string name="text_disable" formatted="false">"Отключить"</string>
     <string name="text_disable_selected" formatted="false">"Отключить выбранные"</string>
@@ -419,7 +419,7 @@
     <string name="text_each_wallpaper_stays" formatted="false">"Длительность обоев"</string>
     <string name="text_emoji" formatted="false">"Эмодзи"</string>
     <string name="text_enable_accessibility_service_in_settings" formatted="false">"Включите службу специальных возможностей в «Настройках», чтобы открывать меню питания Android"</string>
-    <string name="text_enable_adb_debugging" formatted="false">"Включите отладку ADB"</string>
+
     <string name="text_enable_adb_for_persistent_mode" formatted="false">"Включить ADB для постоянного режима?"</string>
     <string name="text_enable_adb_now" formatted="false">"Включить ADB сейчас"</string>
     <string name="text_enable_adb_switch" formatted="false">"Включить ADB и переключить"</string>
@@ -432,7 +432,7 @@
     <string name="text_enable_keep_alive_348093" formatted="false">"Включить поддержание работы"</string>
     <string name="text_enable_keep_alive_5ae818" formatted="false">"Включить поддержание работы?"</string>
     <string name="text_enable_usb_network_debugging_in_develope" formatted="false">"Включите отладку по USB / сети в разделе «Для разработчиков»"</string>
-    <string name="text_enable_via_adb" formatted="false">"Включить через ADB"</string>
+
     <string name="text_enabled" formatted="false">" [Включено]"</string>
     <string name="text_enabled_in_shuffle" formatted="false">"Включено в подборку"</string>
     <string name="text_enabled_tap_to_disable_046b6f" formatted="false">" [Включено — нажмите, чтобы отключить]"</string>
@@ -456,7 +456,7 @@
     <string name="text_filter_system_apps_f2c530" formatted="false">"Фильтр системных приложений"</string>
     <string name="text_filter_tv_models" formatted="false">"Фильтр моделей TV"</string>
     <string name="text_finish_setting_up" formatted="false">"Завершение настройки"</string>
-    <string name="text_fix_home_button_launch_tvos_launcher" formatted="false">"Исправить кнопку «Домой» (запуск tvOS Launcher)"</string>
+    <string name="text_fix_home_button_launch_tvos_launcher" formatted="false">"Исправить кнопку «Домой» (запуск TV Bela)"</string>
     <string name="text_folder_shuffle" formatted="false">"Случайные фото из папки"</string>
     <string name="text_football_fav_teams" formatted="false">"Любимые команды"</string>
     <string name="text_football_loading" formatted="false">"Загрузка матчей…"</string>
@@ -485,13 +485,13 @@
     <string name="text_grant_all" formatted="false">"Выдать все ›"</string>
     <string name="text_grant_all_files_access" formatted="false">"Выдать доступ ко всем файлам…"</string>
     <string name="text_grant_all_permissions_via_local_adb" formatted="false">"Выдать все разрешения через локальный ADB"</string>
-    <string name="text_grant_permissions_close_adb_now" formatted="false">"Выдать разрешения и закрыть ADB"</string>
+
     <string name="text_grant_permissions_now_keep_adb_open" formatted="false">"Выдать разрешения сейчас (оставить ADB открытым)"</string>
     <string name="text_grant_permissions_one_by_one_manually_th" formatted="false">"Выдайте разрешения вручную по одному в настройках Android TV"</string>
     <string name="text_grant_storage_access" formatted="false">"Выдать доступ к хранилищу…"</string>
     <string name="text_granting_permissions_via_local_adb_if_an" formatted="false">"Выдача разрешений через локальный ADB…\n\nЕсли на экране появится запрос «Разрешить отладку по USB?», отметьте «Всегда разрешать» и нажмите «Разрешить»."</string>
-    <string name="text_grants_write_secure_settings_closes_port" formatted="false">"Выдаёт WRITE_SECURE_SETTINGS и закрывает порт 5555 по завершении"</string>
-    <string name="text_grants_write_secure_settings_once_to_sel" formatted="false">"Однократно выдаёт WRITE_SECURE_SETTINGS для автовосстановления спец. возможностей, затем закрывает порт 5555"</string>
+
+
     <string name="text_gray" formatted="false">"Серый"</string>
     <string name="text_green_button" formatted="false">"Зелёная кнопка"</string>
     <string name="text_green" formatted="false">"Зелёный"</string>
@@ -508,7 +508,7 @@
     <string name="text_home_button_fix_enabled_5232e5" formatted="false">"Исправление кнопки «Домой» включено."</string>
     <string name="text_home_button_fix_enabled_d7a9be" formatted="false">"Исправление кнопки «Домой» включено!"</string>
     <string name="text_home_button_fix_enabled_please_also_enab" formatted="false">"Исправление кнопки «Домой» включено — включите также службу специальных возможностей выше, чтобы перехватывать нажатие «Домой»."</string>
-    <string name="text_home_button_fix_enabled_pressing_home_wi" formatted="false">"Исправление кнопки «Домой» включено — кнопка «Домой» будет открывать tvOS Launcher."</string>
+    <string name="text_home_button_fix_enabled_pressing_home_wi" formatted="false">"Исправление кнопки «Домой» включено — кнопка «Домой» будет открывать TV Bela."</string>
     <string name="text_home_permissions" formatted="false">"ГЛАВНЫЙ ЭКРАН И РАЗРЕШЕНИЯ"</string>
     <string name="text_home_screen" formatted="false">"Главный экран"</string>
     <string name="text_home_screen_search_shortcut" formatted="false">"Ярлык поиска на главном экране"</string>
@@ -551,7 +551,7 @@
     <string name="text_last_channel" formatted="false">"Предыдущий канал"</string>
     <string name="text_launch_automatically_on_system_boot" formatted="false">"Автозапуск при включении системы"</string>
     <string name="text_left" formatted="false">"Слева"</string>
-    <string name="text_let_s_set_up_tvos_launcher" formatted="false">"Давайте настроим tvOS Launcher."</string>
+    <string name="text_let_s_set_up_tvos_launcher" formatted="false">"Давайте настроим TV Bela."</string>
     <string name="text_link_nuvio_forks_like_nuvio_native_legac" formatted="false">"Привяжите форки Nuvio (например, Nuvio Native Legacy), вошедшие в тот же аккаунт Nuvio. Их плитка в доке покажет «Продолжить просмотр» Nuvio, а Поиск будет открывать в них фильмы и сериалы."</string>
     <string name="text_listening" formatted="false">"Слушаю…"</string>
     <string name="text_live_cricket_scores" formatted="false">"Крикет (онлайн-счёт)"</string>
@@ -576,9 +576,9 @@
     <string name="text_looks_like" formatted="false">"Похоже, это "</string>
     <string name="text_m" formatted="false">" мин"</string>
     <string name="text_make_home_screen" formatted="false">"Сделать главным экраном"</string>
-    <string name="text_make_tvos_launcher_default_home" formatted="false">"Сделать tvOS Launcher главным экраном по умолчанию"</string>
-    <string name="text_make_tvos_launcher_the_home_screen" formatted="false">"Сделать tvOS Launcher главным экраном"</string>
-    <string name="text_make_tvos_launcher_your_home_screen" formatted="false">"Сделать tvOS Launcher вашим главным экраном?"</string>
+    <string name="text_make_tvos_launcher_default_home" formatted="false">"Сделать TV Bela главным экраном по умолчанию"</string>
+    <string name="text_make_tvos_launcher_the_home_screen" formatted="false">"Сделать TV Bela главным экраном"</string>
+    <string name="text_make_tvos_launcher_your_home_screen" formatted="false">"Сделать TV Bela вашим главным экраном?"</string>
     <string name="text_manage_system_apps_in_tv_settings" formatted="false">"Управление системными приложениями в настройках TV…"</string>
     <string name="text_manual_debloat_all_system_apps_22aced" formatted="false">"Ручная очистка (все системные приложения)"</string>
     <string name="text_manual_debloat_all_system_apps_99b35c" formatted="false">"Ручная очистка (все системные приложения)…"</string>
@@ -600,9 +600,9 @@
     <string name="text_mode_2_hy320_projector" formatted="false">"Режим 2 (HY320 / Проектор)"</string>
     <string name="text_mode_2_hy320_projector_audioservice_ir_p" formatted="false">"Режим 2 — HY320 / Проектор (AudioService и импульсный режим ИК)"</string>
     <string name="text_mode_3_onn_tv_box_fast_release_stop_0_ex" formatted="false">"Режим 3 — Onn TV Box (мгновенная остановка при отпускании, 0 лишних шагов, режимы ADB и Безопасный)"</string>
-    <string name="text_mode_manual_setup_without_adb" formatted="false">"Режим: Ручная настройка (без ADB)"</string>
+
     <string name="text_mode_persistent_adb_setup_keep_adb_open" formatted="false">"Режим: Постоянный ADB (держать ADB открытым)"</string>
-    <string name="text_mode_secure_auto_setup_close_adb_recomme" formatted="false">"Режим: Безопасная автонастройка и закрытие ADB (рекомендуется)"</string>
+
     <string name="text_models_by_system_app_similarity" formatted="false">"Модели по сходству системных приложений"</string>
     <string name="text_move" formatted="false">"Переместить"</string>
     <string name="text_move_icon" formatted="false">"Переместить значок"</string>
@@ -681,9 +681,9 @@
     <string name="text_on_default" formatted="false">"Вкл. (по умолчанию)"</string>
     <string name="status_on" formatted="false">"Вкл."</string>
     <string name="text_on_google_tv_if_you_disable_setupwraith" formatted="false">"На Google TV при отключении setupwraith убедитесь, что ваша сеть Wi-Fi была заново добавлена в настройках Wi-Fi."</string>
-    <string name="text_on_pressing_home_launches_tvos_launcher" formatted="false">"Вкл. — нажатие «Домой» открывает tvOS Launcher"</string>
-    <string name="text_on_tcl_and_philips_android_11_12_tvs_the" formatted="false">"На телевизорах TCL и Philips с Android 11/12 прошивка производителя часто скрывает системный выбор главного экрана и принудительно открывает штатный лаунчер по кнопке «Домой». Отключение штатного лаунчера (пункт 2) или включение исправления кнопки «Домой» (пункт 3) гарантирует, что кнопка «Домой» всегда будет открывать tvOS Launcher."</string>
-    <string name="text_on_tcl_philips_and_google_tvs_oem_firmwa" formatted="false">"На телевизорах TCL, Philips и Google TV прошивка часто принудительно запускает штатный лаунчер при нажатии «Домой». Выполните шаги ниже, чтобы кнопка «Домой» всегда открывала tvOS Launcher, затем нажмите «Продолжить»."</string>
+    <string name="text_on_pressing_home_launches_tvos_launcher" formatted="false">"Вкл. — нажатие «Домой» открывает TV Bela"</string>
+    <string name="text_on_tcl_and_philips_android_11_12_tvs_the" formatted="false">"На телевизорах TCL и Philips с Android 11/12 прошивка производителя часто скрывает системный выбор главного экрана и принудительно открывает штатный лаунчер по кнопке «Домой». Отключение штатного лаунчера (пункт 2) или включение исправления кнопки «Домой» (пункт 3) гарантирует, что кнопка «Домой» всегда будет открывать TV Bela."</string>
+    <string name="text_on_tcl_philips_and_google_tvs_oem_firmwa" formatted="false">"На телевизорах TCL, Philips и Google TV прошивка часто принудительно запускает штатный лаунчер при нажатии «Домой». Выполните шаги ниже, чтобы кнопка «Домой» всегда открывала TV Bela, затем нажмите «Продолжить»."</string>
     <string name="text_on_the_lock_screen_only_clock_date_and_g" formatted="false">"На экране блокировки поверх выбранного фона отображаются только часы, дата и приветствие. Нажатие любой кнопки пульта вернёт вас обратно."</string>
     <string name="text_on_this_tv" formatted="false">"На этом ТВ"</string>
     <string name="text_one_photo_and_a_grid_of_app_banners" formatted="false">"Одно фото и сетка баннеров приложений"</string>
@@ -736,7 +736,7 @@
     <string name="text_play" formatted="false">"Воспроизвести"</string>
     <string name="text_play_pause" formatted="false">"Воспроизведение / Пауза"</string>
     <string name="text_playing" formatted="false">"Воспроизведение"</string>
-    <string name="text_please_allow_install_unknown_apps_for_tv" formatted="false">"Разрешите установку неизвестных приложений для tvOS Launcher."</string>
+    <string name="text_please_allow_install_unknown_apps_for_tv" formatted="false">"Разрешите установку неизвестных приложений для TV Bela."</string>
     <string name="text_please_download_cleanyourtv_first_it_wil" formatted="false">"Сначала загрузите CleanYourTV. Последний выпуск будет загружен в папку Download и распакован с профилями ТВ."</string>
     <string name="text_please_enable_usb_debugging_network_debu" formatted="false">"Включите «Отладку по USB / сети» в разделе «Для разработчиков», затем вернитесь сюда для выполнения этого шага."</string>
     <string name="text_popular_cities" formatted="false">"ПОПУЛЯРНЫЕ ГОРОДА"</string>
@@ -868,8 +868,8 @@
     <string name="text_right" formatted="false">"Справа"</string>
     <string name="text_rotating_nature_scenes_with_a_glass_cloc" formatted="false">"Сменяющиеся природные сцены со стеклянными часами и нижним доком"</string>
     <string name="text_run_first_time_setup_again" formatted="false">"Запустить первоначальную настройку заново…"</string>
-    <string name="text_run_role_home_set_home_activity" formatted="false">"Выполнить ROLE_HOME и set-home-activity ›"</string>
-    <string name="text_run_role_home_set_home_activity_over_loc" formatted="false">"Выполнить ROLE_HOME и set-home-activity через локальный ADB ›"</string>
+
+
     <string name="text_run_via_adb" formatted="false">"Выполнить через ADB ›"</string>
     <string name="text_running_settings_put_global_adb_enabled" formatted="false">"Выполнение «settings put global adb_enabled 0» и проверка порта 5555…"</string>
     <string name="text_s_active_s_found" formatted="false">"%s активных / %s найдено ›"</string>
@@ -908,7 +908,7 @@
     <string name="text_secure_mode_selected_adb_will_grant_writ" formatted="false">"Выбран Безопасный режим — после сопряжения ADB выдаст WRITE_SECURE_SETTINGS и закроет порт 5555."</string>
     <string name="text_secure_mode_write_secure_settings_close" formatted="false">"Безопасный режим — WRITE_SECURE_SETTINGS и закрыть ADB (рекомендуется)"</string>
     <string name="text_secure_setup_adb" formatted="false">"Безопасная настройка (ADB)"</string>
-    <string name="text_security_note_keep_alive_is_enabled_by_d" formatted="false">"Примечание по безопасности: поддержание работы включено по умолчанию. В Безопасном режиме tvOS Launcher использует WRITE_SECURE_SETTINGS для восстановления спец. возможностей напрямую без обращения к ADB (даже если ADB включён на TV). В постоянном режиме ADB также может использоваться локальный ADB на порту 5555."</string>
+    <string name="text_security_note_keep_alive_is_enabled_by_d" formatted="false">"Примечание по безопасности: поддержание работы включено по умолчанию. В Безопасном режиме TV Bela использует WRITE_SECURE_SETTINGS для восстановления спец. возможностей напрямую без обращения к ADB (даже если ADB включён на TV). В постоянном режиме ADB также может использоваться локальный ADB на порту 5555."</string>
     <string name="text_select_a_folder_and_enable_or_disable_in" formatted="false">"Выберите папку и включайте или отключайте отдельные обои в ней"</string>
     <string name="text_select_a_usage_mode_for_permissions_butt" formatted="false">"Выберите режим выдачи разрешений (спец. возможности для кнопок, «Продолжить просмотр» и Wi-Fi). Выберите ОДИН вариант ниже:"</string>
     <string name="text_select_all_none" formatted="false">"Выбрать все / снять"</string>
@@ -935,7 +935,7 @@
     <string name="text_set_manually" formatted="false">"Задано вручную"</string>
     <string name="text_set_png_cutout" formatted="false">"Задать (вырез PNG) ›"</string>
     <string name="text_setting_default_launcher" formatted="false">"Назначение лаунчера по умолчанию…"</string>
-    <string name="text_setting_role_home_and_default_home_activ" formatted="false">"Установка ROLE_HOME и главной активности по умолчанию через локальный ADB…"</string>
+
     <string name="text_settings_602_scan_641" formatted="false">"Настройки (#602 · скан-код 641)"</string>
     <string name="text_settings" formatted="false">"Настройки"</string>
     <string name="text_settings_backed_up" formatted="false">"Настройки сохранены"</string>
@@ -973,12 +973,12 @@
     <string name="text_smaller_more_compact_dock" formatted="false">"Более компактный док"</string>
     <string name="text_sound" formatted="false">"Звук"</string>
     <string name="text_sources_input_602_scan_757" formatted="false">"Источники / Вход (#602 · скан-код 757)"</string>
-    <string name="text_standard_apple_tvos_dock_size" formatted="false">"Стандартный размер дока Apple tvOS"</string>
+    <string name="text_standard_apple_tvos_dock_size" formatted="false">"Стандартный размер дока"</string>
     <string name="text_start" formatted="false">"Начать ›"</string>
     <string name="text_start_with_the_tv" formatted="false">"Запускать вместе с TV"</string>
     <string name="text_startup_keep_alive" formatted="false">"ЗАПУСК И ПОДДЕРЖАНИЕ РАБОТЫ"</string>
     <string name="text_step_1_complete_default_home_launcher_se" formatted="false">"Шаг 1 выполнен: лаунчер по умолчанию установлен через ADB!"</string>
-    <string name="text_step_1_set_tvos_launcher_as_default_via" formatted="false">"Шаг 1: Сделать tvOS Launcher лаунчером по умолчанию через локальный ADB"</string>
+
     <string name="text_step_2_disable_system_launchers_google_t" formatted="false">"Шаг 2: Отключить системные лаунчеры (Google TV / Android TV / OEM)"</string>
     <string name="text_step_3_fix_home_button_via_accessibility" formatted="false">"Шаг 3: Исправить кнопку «Домой» через спец. возможности (Назначение кнопок)"</string>
     <string name="text_step_4_open_android_system_home_settings" formatted="false">"Шаг 4: Открыть системные настройки главного экрана Android"</string>
@@ -1009,8 +1009,8 @@
     <string name="text_teal" formatted="false">"Бирюзовый"</string>
     <string name="text_temperature" formatted="false">"Температура"</string>
     <string name="text_that_pin_doesn_t_match_the_one_on_the_tv" formatted="false">"Этот PIN-код не совпадает с кодом на TV."</string>
-    <string name="text_the_home_button_on_the_remote_will_open" formatted="false">"Кнопка «Домой» на пульте будет открывать tvOS Launcher."</string>
-    <string name="text_the_home_button_opens_tvos_launcher" formatted="false">"Кнопка «Домой» открывает tvOS Launcher"</string>
+    <string name="text_the_home_button_on_the_remote_will_open" formatted="false">"Кнопка «Домой» на пульте будет открывать TV Bela."</string>
+    <string name="text_the_home_button_opens_tvos_launcher" formatted="false">"Кнопка «Домой» открывает TV Bela"</string>
     <string name="text_this_resets_look_scenes_clock_and_langua" formatted="false">"Вид, сцены, часы и язык будут сброшены к значениям по умолчанию."</string>
     <string name="text_this_tv_does_not_have_a_built_in_accessi" formatted="false">"На этом TV нет встроенного экрана настроек спец. возможностей. Вы можете автоматически включить службу «Назначение кнопок и Панель управления» через локальный ADB."</string>
     <string name="text_this_tv_s_settings_have_no_switch_for_th" formatted="false">"В настройках этого TV нет переключателя для данного разрешения. Его можно один раз включить с компьютера в той же сети:\n\n"</string>
@@ -1048,12 +1048,12 @@
     <string name="text_tv_settings_32ce87" formatted="false">"Настройки ТВ"</string>
     <string name="text_tv_settings_95b137" formatted="false">"Настройки ТВ"</string>
     <string name="text_tv_speakers" formatted="false">"Динамики TV"</string>
-    <string name="text_tvos_launcher_will_launch_immediately_on" formatted="false">"tvOS Launcher будет запускаться сразу при включении системы."</string>
-    <string name="text_tvos_launcher_works_best_as_the_home_scr" formatted="false">"tvOS Launcher лучше всего работает в качестве главного экрана. Разрешите эти пункты один раз; всё, что не поддерживается вашим TV, будет пропущено."</string>
+    <string name="text_tvos_launcher_will_launch_immediately_on" formatted="false">"TV Bela будет запускаться сразу при включении системы."</string>
+    <string name="text_tvos_launcher_works_best_as_the_home_scr" formatted="false">"TV Bela лучше всего работает в качестве главного экрана. Разрешите эти пункты один раз; всё, что не поддерживается вашим TV, будет пропущено."</string>
     <string name="text_unexpected_server_error" formatted="false">"Неожиданная ошибка сервера"</string>
     <string name="text_uninstall_3fd78c" formatted="false">"Удалить"</string>
     <string name="text_uninstall_f2f89e" formatted="false">"УДАЛЕНИЕ"</string>
-    <string name="text_uninstall_tvos_launcher" formatted="false">"Удалить tvOS Launcher"</string>
+    <string name="text_uninstall_tvos_launcher" formatted="false">"Удалить TV Bela"</string>
     <string name="text_universal_shortcut_actions" formatted="false">"УНИВЕРСАЛЬНЫЕ ЯРЛЫКИ"</string>
     <string name="text_unsupported_playback_command" formatted="false">"Неподдерживаемая команда воспроизведения"</string>
     <string name="text_up_and_down_to_browse_ok_to_change_back" formatted="false">"Вверх/вниз для обзора, OK для изменения, Назад для закрытия"</string>
@@ -1165,11 +1165,11 @@
     <string name="message_on_google_tv_sets_wi_fi_networks_saved_during_in" formatted="false">"На телевизорах Google TV сети Wi-Fi, сохранённые при первой настройке, принадлежат пакету com.google.android.tungsten.setupwraith. Отключение setupwraith (чтобы штатный лаунчер Google TV не возвращался) удалит Wi-Fi-сеть, принадлежащую setupwraith.\n\nПеред отключением setupwraith:\n1. Откройте Настройки Wi-Fi → выберите вашу сеть Wi-Fi → Забыть сеть.\n2. Подключитесь к Wi-Fi заново (теперь сеть будет принадлежать com.android.tv.settings).\n3. Вернитесь сюда и нажмите «Wi-Fi переподключён — продолжить»."</string>
     <string name="message_no_disabled_app_list_has_been_saved_by_cleanyour" formatted="false">"CleanYourTV ещё не сохранял список отключённых приложений.\n\nКогда вы запустите очистку, каждый отключённый пакет будет записан здесь, чтобы вы могли просмотреть их, включить отдельные приложения или восстановить все сразу."</string>
     <string name="message_no_saved_disabled_app_backup_was_found_and_no_tv" formatted="false">"Резервная копия отключённых приложений не найдена, и модель TV не выбрана.\n\nСначала выберите модель вашего TV, чтобы восстановление знало, какие пакеты нужно включить обратно."</string>
-    <string name="message_your_current_tvos_launcher_settings_have_been_sa">"Текущие настройки tvOS Launcher сохранены в:\n\n%1$s"</string>
+    <string name="message_your_current_tvos_launcher_settings_have_been_sa">"Текущие настройки TV Bela сохранены в:\n\n%1$s"</string>
     <string name="message_persistent_adb_mode_keep_port_1_s_open">"Постоянный режим ADB (порт %1$s открыт)"</string>
     <string name="message_connected_paired_port_1_s_open">"Подключено и сопряжено (порт %1$s открыт)"</string>
     <string name="message_port_1_s_open_ready_to_pair">"Порт %1$s открыт · Готово к сопряжению"</string>
-    <string name="message_this_runs_settings_put_global_adb_enabled_0_over" formatted="false">"Будет выполнена команда «settings put global adb_enabled 0» через локальный ADB и проверено, что порт 5555 закрыт в вашей домашней сети.\n\nЕсли разрешение WRITE_SECURE_SETTINGS уже выдано, tvOS Launcher продолжит восстанавливать спец. возможности напрямую без ADB!\n\nСовет: для максимальной безопасности также откройте «Для разработчиков» и выберите «Отозвать доступ к отладке по USB»."</string>
+    <string name="message_this_runs_settings_put_global_adb_enabled_0_over" formatted="false">"Будет выполнена команда «settings put global adb_enabled 0» через локальный ADB и проверено, что порт 5555 закрыт в вашей домашней сети.\n\nЕсли разрешение WRITE_SECURE_SETTINGS уже выдано, TV Bela продолжит восстанавливать спец. возможности напрямую без ADB!\n\nСовет: для максимальной безопасности также откройте «Для разработчиков» и выберите «Отозвать доступ к отладке по USB»."</string>
     <string name="message_keep_alive_monitors_the_accessibility_service_an" formatted="false">"Функция поддержания работы следит за службой специальных возможностей и автоматически включает её обратно, если телевизор её отключает.\n\n✓ Поскольку на этом TV выдано разрешение WRITE_SECURE_SETTINGS, восстановление выполняется напрямую внутри процесса — держать сетевой ADB (порт 5555) открытым не нужно."</string>
     <string name="message_security_warning_keep_alive_monitors_and_restore" formatted="false">"⚠️ Предупреждение безопасности:\n\n«Поддержание работы» отслеживает и восстанавливает разрешения, если телевизор отключает их в фоне.\n\nБез разрешения WRITE_SECURE_SETTINGS для поддержания работы требуется постоянно включённая отладка по сети (ADB на порту 5555) в домашней сети. Для лучшей защиты сначала выполните «Сопрячь / Восстановить ADB» в Безопасном режиме, чтобы выдать WRITE_SECURE_SETTINGS и закрыть порт 5555.\n\nВсё равно включить «Поддержание работы»?"</string>
     <string name="message_warning_manual_debloat_lists_all_system_apps_ins" formatted="false">"ВНИМАНИЕ: в ручной очистке показаны ВСЕ системные приложения вашего TV.\n\n• Отключайте пакеты, только если точно знаете, за что они отвечают.\n• Отключение базовых служб Android, служб входов/тюнера TV или пакетов настроек может сломать HDMI, Wi-Fi, пульт или привести к циклической перезагрузке.\n\nПродолжить на свой страх и риск?"</string>
@@ -1241,8 +1241,8 @@
     <string name="profile_color_lavender" formatted="false">"Лаванда"</string>
     <string name="profile_color_peach" formatted="false">"Персиковый"</string>
     <string name="profile_color_silver" formatted="false">"Серебристый"</string>
-    <string name="setup_adb_close_steps" formatted="false">"1. Откройте Настройки ТВ → Система → О системе и нажмите «Сборка» 7 раз, чтобы открыть параметры разработчика.\n2. Откройте Настройки → Система → Для разработчиков и включите Отладку по USB / Сети.\n3. Вернитесь сюда и выберите «Выдать разрешения» (порт ADB 5555 закроется автоматически сразу после настройки)."</string>
-    <string name="setup_adb_keep_steps" formatted="false">"1. Откройте Настройки ТВ → Система → О системе и нажмите «Сборка» 7 раз, чтобы открыть параметры разработчика.\n2. Откройте Настройки → Система → Для разработчиков и включите Отладку по USB / Сети.\n3. Вернитесь сюда и выберите «Выдать разрешения» (ADB останется включённым для CleanYourTV)."</string>
+
+
     <string name="cyt_disable_selected_packages">"✅ Отключить выбранные пакеты (%1$s)"</string>
     <string name="cyt_restore_all_saved_packages">"Восстановить все сохранённые пакеты (%1$s)"</string>
     <string name="cyt_all_tv_models">"Все модели ТВ (%1$s)"</string>
@@ -1311,7 +1311,7 @@
     <string name="folder_no_image_files">"В этой папке нет изображений (%1$s)"</string>
     <string name="settings_restore_from_download">"Восстановить из Download/%1$s"</string>
     <string name="settings_restore_from_folder">"Восстановить из этой папки (%1$s)"</string>
-    <string name="uninstall_restore_permissions_explanation" formatted="false">"Перед удалением tvOS Launcher:\n\n1. Включите обратно все отключённые приложения и системные лаунчеры, чтобы у ТВ остался рабочий домашний экран.\n2. Автоматически отзовите все специальные разрешения tvOS Launcher (Спец. возможности, Keep Alive, лаунчер по умолчанию), чтобы Android удалил приложение без ошибок.\n3. Откройте системный экран удаления tvOS Launcher.\n\nКак вы хотите продолжить?"</string>
+    <string name="uninstall_restore_permissions_explanation" formatted="false">"Перед удалением TV Bela:\n\n1. Включите обратно все отключённые приложения и системные лаунчеры, чтобы у ТВ остался рабочий домашний экран.\n2. Автоматически отзовите все специальные разрешения TV Bela (Спец. возможности, Keep Alive, лаунчер по умолчанию), чтобы Android удалил приложение без ошибок.\n3. Откройте системный экран удаления TV Bela.\n\nКак вы хотите продолжить?"</string>
     <string name="cyt_restore_saved_confirmation">"Найдены сохранённые данные об отключённых приложениях (пакетов: %1$s).\n\nВключить обратно все %1$s сохранённых пакетов через ADB?"</string>
     <string name="folder_shuffle_enabled">"Перемешивание папки включено: %1$s"</string>
     <string name="folder_shuffle_enabled_empty" formatted="false">"Перемешивание папки включено: "</string>
@@ -1367,7 +1367,7 @@
     <string name="profile_name_profile">"Профиль %1$s"</string>
     <string name="legacy_error_remove_from_dock_b27d77465c" formatted="false">"Убрать из дока"</string>
     <string name="language_option_title" formatted="false">"Русский"</string>
-    <string name="language_option_description" formatted="false">"Использовать tvOS Launcher на русском"</string>
+    <string name="language_option_description" formatted="false">"Использовать TV Bela на русском"</string>
     <string name="search_keywords_input" formatted="false">"вход hdmi av scart тв источник"</string>
     <string name="search_keywords_control_center" formatted="false">"панель управления питание сон выключение"</string>
     <string name="search_keywords_weather" formatted="false">"погода температура дождь прогноз"</string>
@@ -1416,14 +1416,14 @@
     <string name="adb_wifi_hint_connect_port">"Порт подключения (авто)"</string>
     <string name="adb_wifi_hint_ip">"IP-адрес (по умолчанию: 127.0.0.1)"</string>
     <string name="adb_wifi_hint_pair_port">"Порт сопряжения (вручную)"</string>
-    <string name="adb_wifi_instructions">"Как работает автосопряжение ADB WiFi (Chromecast Google TV Android 14 / Android 11+):\n1. Включите параметры разработчика (Настройки → Система → О системе → нажмите 7 раз на «Сборка ОС»).\n2. Нажмите «Запустить автосопряжение →» ниже (откроются параметры разработчика с плавающим помощником поверх).\n3. Включите «Отладка по Wi-Fi» → откройте «Подключить устройство с помощью кода».\n4. Оставайтесь на этом экране! tvOS Launcher сам определит порт и считает 6-значный код с экрана."</string>
+    <string name="adb_wifi_instructions">"Как работает автосопряжение ADB WiFi (Chromecast Google TV Android 14 / Android 11+):\n1. Включите параметры разработчика (Настройки → Система → О системе → нажмите 7 раз на «Сборка ОС»).\n2. Нажмите «Запустить автосопряжение →» ниже (откроются параметры разработчика с плавающим помощником поверх).\n3. Включите «Отладка по Wi-Fi» → откройте «Подключить устройство с помощью кода».\n4. Оставайтесь на этом экране! TV Bela сам определит порт и считает 6-значный код с экрана."</string>
     <string name="adb_wifi_invalid_pair_port">"Неверный номер порта сопряжения."</string>
     <string name="adb_wifi_keypad_prompt">"Введите 6-значный код справа (Назад — скрыть клавиатуру):"</string>
     <string name="adb_wifi_listening">"🔍 Поиск службы сопряжения беспроводной отладки…"</string>
     <string name="adb_wifi_overlay_failed">"Не удалось показать окно поверх экрана. Включите Спец. возможности или разрешение «Поверх других приложений»."</string>
     <string name="adb_wifi_overlay_instr_a11y">"Откройте «Отладка по Wi-Fi» → «Подключить устройство с помощью кода». Порт и код считаются автоматически."</string>
     <string name="adb_wifi_overlay_instr_keypad">"Откройте «Отладка по Wi-Fi» → «Подключить устройство с помощью кода». Порт определится сам и появится клавиатура."</string>
-    <string name="adb_wifi_overlay_perm_msg">"Так как Android TV закрывает код сопряжения сразу после выхода из Настроек, tvOS Launcher должен отображаться поверх экрана сопряжения.\n\n• Включите службу спец. возможностей tvOS Launcher (рекомендуется): автоматически считает порт и 6-значный код без ввода.\n• Или разрешите «Поверх других приложений»: определит порт через mDNS и покажет удобную цифровую клавиатуру."</string>
+    <string name="adb_wifi_overlay_perm_msg">"Так как Android TV закрывает код сопряжения сразу после выхода из Настроек, TV Bela должен отображаться поверх экрана сопряжения.\n\n• Включите службу спец. возможностей TV Bela (рекомендуется): автоматически считает порт и 6-значный код без ввода.\n• Или разрешите «Поверх других приложений»: определит порт через mDNS и покажет удобную цифровую клавиатуру."</string>
     <string name="adb_wifi_overlay_perm_title">"Требуется разрешение поверх экрана для ADB WiFi"</string>
     <string name="adb_wifi_pair_failed_banner">"Ошибка сопряжения — не закрывайте окно с кодом и повторите попытку."</string>
     <string name="adb_wifi_pair_failed_msg">"Не удалось выполнить сопряжение с беспроводной отладкой (%1$s).\n\nИспользуйте «Запустить автосопряжение →», чтобы окно с кодом оставалось открытым на экране."</string>
@@ -1532,7 +1532,7 @@
     <string name="update_manual_btn_install">"Установить вручную"</string>
     <string name="update_manual_file_hint">"Если телевизор блокирует встроенные установщики, откройте сохранённый APK выше через любой файловый менеджер."</string>
     <string name="update_manual_installer_failed">"Ошибка установщика: %1$s"</string>
-    <string name="update_manual_perm_needed">"Включите «Установка неизвестных приложений» для tvOS Launcher, затем вернитесь сюда для установки."</string>
+    <string name="update_manual_perm_needed">"Включите «Установка неизвестных приложений» для TV Bela, затем вернитесь сюда для установки."</string>
     <string name="update_manual_saved_apk">"APK-файл обновления уже загружен и готов к установке:\n%1$s"</string>
     <string name="update_manual_title">"Ручная установка — v%1$s"</string>
 
@@ -1619,7 +1619,7 @@
     <string name="presentation_web_playback_2db1db07">"Воспроизведение"</string>
     <string name="presentation_web_playlist_7af36c50">"Плейлист"</string>
     <string name="presentation_web_plays_to_the_end_194589fa">"Воспроизводится до конца"</string>
-    <string name="presentation_web_presentation_tvos_launcher_c959811f">"Презентация · tvOS Launcher"</string>
+    <string name="presentation_web_presentation_tvos_launcher_c959811f">"Презентация · TV Bela"</string>
     <string name="presentation_web_previous_slide_bfb54922">"Предыдущий слайд"</string>
     <string name="presentation_web_remove_slide_913ae394">"Удалить слайд"</string>
     <string name="presentation_web_request_failed_status_d5f9abf9">"Ошибка запроса ({status})"</string>

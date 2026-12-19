@@ -105,7 +105,7 @@
     <string name="text_double_tap_2x" formatted="false">"डबल टैप (2x)"</string>
     <string name="text_download_cleanyourtv" formatted="false">"CleanYourTV डाउनलोड करें"</string>
     <string name="text_each_scene_stays" formatted="false">"प्रत्येक दृश्य का समय"</string>
-    <string name="text_enable_adb_debugging" formatted="false">"ADB डीबगिंग सक्षम करें"</string>
+
     <string name="text_enable_in_accessibility" formatted="false">"एक्सेसिबिलिटी में सक्षम करें…"</string>
     <string name="text_enable_in_accessibility_so_remapped_butt" formatted="false">"एक्सेसिबिलिटी में सक्षम करें ताकि रीमैप किए गए बटन सभी ऐप्स में काम करें"</string>
     <string name="text_enabled" formatted="false">" [सक्षम]"</string>
@@ -130,14 +130,14 @@
     <string name="text_language" formatted="false">"भाषा"</string>
     <string name="text_language_weather_scenes_apps_and_people" formatted="false">"भाषा, मौसम, दृश्य, ऐप्स और लोग"</string>
     <string name="text_left" formatted="false">"बाएं"</string>
-    <string name="text_let_s_set_up_tvos_launcher" formatted="false">"आइए tvOS Launcher सेट करें।"</string>
+    <string name="text_let_s_set_up_tvos_launcher" formatted="false">"आइए TV Bela सेट करें।"</string>
     <string name="text_link_nuvio_forks_like_nuvio_native_legac" formatted="false">"उसी Nuvio खाते से साइन इन करने वाले Nuvio फ़ोर्क (जैसे Nuvio Native Legacy) जोड़ें। फिर उनकी डॉक टाइल पर Nuvio का Continue Watching दिखेगा और Search उनमें टाइटल खोलेगा।"</string>
     <string name="text_live_cricket_scores" formatted="false">"लाइव क्रिकेट स्कोर"</string>
     <string name="text_location_873ca7" formatted="false">"स्थान"</string>
     <string name="text_location_eeea97" formatted="false">"स्थान"</string>
     <string name="text_long_press_volume_button_fix" formatted="false">"वॉल्यूम बटन दबाए रखने का सुधार"</string>
     <string name="text_look" formatted="false">"रूप"</string>
-    <string name="text_make_tvos_launcher_the_home_screen" formatted="false">"tvOS Launcher को होम स्क्रीन बनाएं"</string>
+    <string name="text_make_tvos_launcher_the_home_screen" formatted="false">"TV Bela को होम स्क्रीन बनाएं"</string>
     <string name="text_manual_setup" formatted="false">"मैन्युअल सेटअप"</string>
     <string name="text_map_any_button_on_your_remote_with_singl" formatted="false">"अपने रिमोट के किसी भी बटन पर सिंगल (1x), डबल (2x) और ट्रिपल टैप (3x) सेट करें — कंट्रोल पैनल, हाल के ऐप्स स्विचर या कोई भी ऐप खोलें।"</string>
     <string name="text_memory" formatted="false">"मेमोरी"</string>
@@ -255,7 +255,7 @@
     <string name="text_tv_settings_95b137" formatted="false">"टीवी सेटिंग्स"</string>
     <string name="text_uninstall_3fd78c" formatted="false">"अनइंस्टॉल करें"</string>
     <string name="text_uninstall_f2f89e" formatted="false">"अनइंस्टॉल"</string>
-    <string name="text_uninstall_tvos_launcher" formatted="false">"tvOS Launcher अनइंस्टॉल करें"</string>
+    <string name="text_uninstall_tvos_launcher" formatted="false">"TV Bela अनइंस्टॉल करें"</string>
     <string name="text_universal_shortcut_actions" formatted="false">"यूनिवर्सल शॉर्टकट क्रियाएं"</string>
     <string name="text_up_and_down_to_browse_ok_to_change_back" formatted="false">"ब्राउज़ करने के लिए ऊपर/नीचे, बदलने के लिए OK, बंद करने के लिए Back"</string>
     <string name="text_up_and_down_to_move_ok_when_done" formatted="false">"स्थानांतरित करने के लिए ऊपर/नीचे, पूरा होने पर OK"</string>
@@ -312,7 +312,7 @@
     <string name="profile_switch_to_manual_setup" formatted="false">"मैन्युअल सेटअप पर स्विच करें"</string>
     <string name="legacy_error_remove_from_dock_b27d77465c" formatted="false">"डॉक से हटाएं"</string>
     <string name="language_option_title" formatted="false">"हिन्दी (Indian)"</string>
-    <string name="language_option_description" formatted="false">"tvOS Launcher का उपयोग हिन्दी में करें"</string>
+    <string name="language_option_description" formatted="false">"TV Bela का उपयोग हिन्दी में करें"</string>
     <string name="search_available_on">"%1$s पर"</string>
 
     <!-- Added local feature & UI strings -->
@@ -347,14 +347,14 @@
     <string name="adb_wifi_hint_connect_port">"कनेक्ट पोर्ट (स्वतः पहचाना गया)"</string>
     <string name="adb_wifi_hint_ip">"IP पता (डिफ़ॉल्ट: 127.0.0.1)"</string>
     <string name="adb_wifi_hint_pair_port">"पेयरिंग पोर्ट (मैन्युअल विकल्प)"</string>
-    <string name="adb_wifi_instructions">"ADB WiFi ऑटो-पेयर कैसे काम करता है (Chromecast Google TV Android 14 / Android 11+):\n1. डेवलपर विकल्प सक्षम करें (सेटिंग्स → सिस्टम → अबाउट → OS बिल्ड पर 7 बार टैप करें)।\n2. नीचे “ऑटो-पेयर ओवरले शुरू करें →” पर क्लिक करें (ऊपर फ़्लोटिंग हेल्पर के साथ डेवलपर विकल्प खुलता है)।\n3. वायरलेस डीबगिंग चालू करें → “पेयरिंग कोड से डिवाइस पेयर करें” खोलें।\n4. उसी स्क्रीन पर बने रहें! tvOS Launcher पेयरिंग पोर्ट अपने-आप पहचानता है और स्क्रीन से 6-अंकीय कोड सीधे पढ़कर अपने-आप पेयर कर देता है।"</string>
+    <string name="adb_wifi_instructions">"ADB WiFi ऑटो-पेयर कैसे काम करता है (Chromecast Google TV Android 14 / Android 11+):\n1. डेवलपर विकल्प सक्षम करें (सेटिंग्स → सिस्टम → अबाउट → OS बिल्ड पर 7 बार टैप करें)।\n2. नीचे “ऑटो-पेयर ओवरले शुरू करें →” पर क्लिक करें (ऊपर फ़्लोटिंग हेल्पर के साथ डेवलपर विकल्प खुलता है)।\n3. वायरलेस डीबगिंग चालू करें → “पेयरिंग कोड से डिवाइस पेयर करें” खोलें।\n4. उसी स्क्रीन पर बने रहें! TV Bela पेयरिंग पोर्ट अपने-आप पहचानता है और स्क्रीन से 6-अंकीय कोड सीधे पढ़कर अपने-आप पेयर कर देता है।"</string>
     <string name="adb_wifi_invalid_pair_port">"अमान्य पेयरिंग पोर्ट नंबर।"</string>
     <string name="adb_wifi_keypad_prompt">"दाईं ओर दिख रहा 6-अंकीय कोड दर्ज करें (कीपैड छिपाने के लिए Back दबाएं):"</string>
     <string name="adb_wifi_listening">"🔍 वायरलेस डीबगिंग पेयरिंग सेवा की प्रतीक्षा की जा रही है…"</string>
     <string name="adb_wifi_overlay_failed">"ओवरले दिखाया नहीं जा सका। कृपया एक्सेसिबिलिटी या अन्य ऐप्स के ऊपर दिखाएं सक्षम करें।"</string>
     <string name="adb_wifi_overlay_instr_a11y">"वायरलेस डीबगिंग → “पेयरिंग कोड से डिवाइस पेयर करें” खोलें। पोर्ट और कोड अपने-आप पढ़ लिए जाएंगे।"</string>
     <string name="adb_wifi_overlay_instr_keypad">"वायरलेस डीबगिंग → “पेयरिंग कोड से डिवाइस पेयर करें” खोलें। पोर्ट अपने-आप भर जाएगा और कीपैड खुल जाएगा।"</string>
-    <string name="adb_wifi_overlay_perm_msg">"चूंकि सेटिंग्स से बाहर निकलते ही Android TV वायरलेस डीबगिंग पेयरिंग कोड बंद कर देता है, इसलिए tvOS Launcher को पेयरिंग स्क्रीन के ऊपर दिखना ज़रूरी है।\n\n• tvOS Launcher एक्सेसिबिलिटी सेवा सक्षम करें (अनुशंसित): बिना कुछ टाइप किए पेयरिंग पोर्ट और 6-अंकीय कोड अपने-आप पढ़ती है।\n• या “अन्य ऐप्स के ऊपर दिखाएं” की अनुमति दें: mDNS के ज़रिए पेयरिंग पोर्ट पहचानता है और पेयरिंग कोड के ठीक ऊपर त्वरित कीपैड दिखाता है।"</string>
+    <string name="adb_wifi_overlay_perm_msg">"चूंकि सेटिंग्स से बाहर निकलते ही Android TV वायरलेस डीबगिंग पेयरिंग कोड बंद कर देता है, इसलिए TV Bela को पेयरिंग स्क्रीन के ऊपर दिखना ज़रूरी है।\n\n• TV Bela एक्सेसिबिलिटी सेवा सक्षम करें (अनुशंसित): बिना कुछ टाइप किए पेयरिंग पोर्ट और 6-अंकीय कोड अपने-आप पढ़ती है।\n• या “अन्य ऐप्स के ऊपर दिखाएं” की अनुमति दें: mDNS के ज़रिए पेयरिंग पोर्ट पहचानता है और पेयरिंग कोड के ठीक ऊपर त्वरित कीपैड दिखाता है।"</string>
     <string name="adb_wifi_overlay_perm_title">"ADB WiFi पेयरिंग के लिए ओवरले आवश्यक है"</string>
     <string name="adb_wifi_pair_failed_banner">"पेयरिंग विफल रही — “कोड से पेयर करें” खुला रखें या पुनः प्रयास करें।"</string>
     <string name="adb_wifi_pair_failed_msg">"वायरलेस डीबगिंग से पेयर नहीं हो सका (%1$s)।\n\nपेयरिंग के दौरान कोड को स्क्रीन पर खुला रखने के लिए “ऑटो-पेयर ओवरले शुरू करें →” का उपयोग करें।"</string>
@@ -463,7 +463,7 @@
     <string name="update_manual_btn_install">"मैन्युअल इंस्टॉल"</string>
     <string name="update_manual_file_hint">"यदि आपका टीवी इन-ऐप इंस्टॉलर ब्लॉक करता है, तो ऊपर सेव किए गए APK को किसी भी फ़ाइल मैनेजर से खोलें।"</string>
     <string name="update_manual_installer_failed">"इंस्टॉलर त्रुटि: %1$s"</string>
-    <string name="update_manual_perm_needed">"tvOS Launcher के लिए \'अज्ञात ऐप्स इंस्टॉल करें\' चालू करें, फिर इंस्टॉल करने के लिए यहाँ वापस आएँ।"</string>
+    <string name="update_manual_perm_needed">"TV Bela के लिए \'अज्ञात ऐप्स इंस्टॉल करें\' चालू करें, फिर इंस्टॉल करने के लिए यहाँ वापस आएँ।"</string>
     <string name="update_manual_saved_apk">"अपडेट APK पहले ही डाउनलोड हो गया है और इंस्टॉल के लिए तैयार है:\n%1$s"</string>
     <string name="update_manual_title">"मैन्युअल इंस्टॉल — v%1$s"</string>
 
@@ -606,9 +606,9 @@
     <string name="message_selected_tv_files_missing_1_s_download_cleanyour">"⚠️ चयनित TV फ़ाइलें गुम हैं (%1$s) — CleanYourTV फिर से डाउनलोड करें"</string>
     <string name="message_selected_tv_model_1_s_would_you_like_to_delete_t">"चयनित TV मॉडल:\n%1$s\n\nक्या आप स्टोरेज स्थान खाली करने के लिए अन्य अनावश्यक CleanYourTV मॉडल फ़ाइलें हटाना चाहेंगे?"</string>
     <string name="message_sleep_off_in_minutes">"%1$s मिनट में बंद"</string>
-    <string name="message_this_runs_settings_put_global_adb_enabled_0_over">"यह लोकल ADB पर \'settings put global adb_enabled 0\' चलाता है और जाँचता है कि आपके होम नेटवर्क पर पोर्ट 5555 बंद है।\n\nयदि WRITE_SECURE_SETTINGS पहले से दिया गया है, तो tvOS Launcher बिना ADB के ही इन-प्रोसेस एक्सेसिबिलिटी की मरम्मत जारी रखेगा!\n\nसुझाव: अधिकतम सुरक्षा के लिए, आप डेवलपर विकल्प खोलकर \'USB डीबगिंग अनुमतियाँ रद्द करें\' पर भी क्लिक कर सकते हैं।"</string>
+    <string name="message_this_runs_settings_put_global_adb_enabled_0_over">"यह लोकल ADB पर \'settings put global adb_enabled 0\' चलाता है और जाँचता है कि आपके होम नेटवर्क पर पोर्ट 5555 बंद है।\n\nयदि WRITE_SECURE_SETTINGS पहले से दिया गया है, तो TV Bela बिना ADB के ही इन-प्रोसेस एक्सेसिबिलिटी की मरम्मत जारी रखेगा!\n\nसुझाव: अधिकतम सुरक्षा के लिए, आप डेवलपर विकल्प खोलकर \'USB डीबगिंग अनुमतियाँ रद्द करें\' पर भी क्लिक कर सकते हैं।"</string>
     <string name="message_unzipping_tv_models_in_download_folder_1_s_files">"Download फ़ोल्डर में TV मॉडल अनज़िप हो रहे हैं… (%1$s फ़ाइलें)"</string>
-    <string name="message_update_available_details">"GitHub पर tvOS Launcher का नया संस्करण उपलब्ध है।\nवर्तमान संस्करण: v%1$s  →  नया संस्करण: v%2$s\n\n%3$s"</string>
+    <string name="message_update_available_details">"GitHub पर TV Bela का नया संस्करण उपलब्ध है।\nवर्तमान संस्करण: v%1$s → नया संस्करण: v%2$s\n\n%3$s"</string>
     <string name="message_update_changelog">"बदलाव सूची — v%1$s"</string>
     <string name="message_update_current">"आपका ऐप अप-टू-डेट है (v%1$s)"</string>
     <string name="message_update_downloading">"अपडेट v%1$s डाउनलोड हो रहा है…"</string>
@@ -617,7 +617,7 @@
     <string name="message_use_arrows_to_move">"ले जाने के लिए तीर कुंजियाँ उपयोग करें · पूर्ण होने पर OK दबाएँ"</string>
     <string name="message_warning_manual_debloat_lists_all_system_apps_ins">"चेतावनी: मैन्युअल डीब्लोट आपके TV पर इंस्टॉल सभी सिस्टम ऐप्स की सूची दिखाता है।\n\n• केवल तभी पैकेज अक्षम करें जब आप ठीक से जानते हों कि आप क्या कर रहे हैं।\n• मुख्य Android सिस्टम सेवाओं, TV इनपुट/ट्यूनर सेवाओं, या सेटिंग्स पैकेजों को अक्षम करने से HDMI इनपुट, Wi-Fi, रिमोट कंट्रोल खराब हो सकते हैं या बूटलूप हो सकता है।\n\nअपने जोखिम पर आगे बढ़ें?"</string>
     <string name="message_write_secure_settings_and_all_launcher_permissio">"WRITE_SECURE_SETTINGS और सभी लॉन्चर अनुमतियाँ अब सक्रिय हैं, और आपकी सुरक्षा के लिए ADB (पोर्ट 5555) बंद कर दिया गया है।\n\nसुझाव: अधिकतम सुरक्षा के लिए, आप डेवलपर विकल्पों में “USB डीबगिंग अनुमतियाँ रद्द करें” भी चुन सकते हैं।"</string>
-    <string name="message_your_current_tvos_launcher_settings_have_been_sa">"आपकी वर्तमान tvOS Launcher सेटिंग्स यहाँ सहेजी गई हैं:\n\n%1$s"</string>
+    <string name="message_your_current_tvos_launcher_settings_have_been_sa">"आपकी वर्तमान TV Bela सेटिंग्स यहाँ सहेजी गई हैं:\n\n%1$s"</string>
     <string name="network_no_internet">"इंटरनेट नहीं है"</string>
     <string name="network_offline">"ऑफ़लाइन"</string>
     <string name="network_online">"ऑनलाइन"</string>
@@ -625,7 +625,7 @@
     <string name="news_age_minutes">"%1$s मि पहले"</string>
     <string name="news_age_now">"अभी"</string>
     <string name="news_age_yesterday">"कल"</string>
-    <string name="power_service_desc">"techgenius द्वारा tvOS Launcher को रिमोट बटन रीमैप करने, किसी भी ऐप के ऊपर कंट्रोल पैनल ओवरले खोलने, TV को स्लीप पर डालने (पावर ऑफ़, स्लीप टाइमर), और पृष्ठभूमि ऐप्स बंद करने की अनुमति देता है।"</string>
+    <string name="power_service_desc">"TV Bela को रिमोट बटन रीमैप करने, किसी भी ऐप के ऊपर कंट्रोल पैनल ओवरले खोलने, TV को स्लीप पर डालने (पावर ऑफ़, स्लीप टाइमर), और पृष्ठभूमि ऐप्स बंद करने की अनुमति देता है।"</string>
     <string name="presentation_duplicate_id">"स्लाइड %1$d की ID डुप्लिकेट है"</string>
     <string name="presentation_image_missing_media">"छवि स्लाइड में मीडिया अनुपस्थित है"</string>
     <string name="presentation_invalid_duration">"स्लाइड %1$d की अवधि 1 सेकंड से 24 घंटे के बीच होनी चाहिए"</string>
@@ -720,7 +720,7 @@
     <string name="presentation_web_playback_2db1db07">"प्लेबैक"</string>
     <string name="presentation_web_playlist_7af36c50">"प्लेलिस्ट"</string>
     <string name="presentation_web_plays_to_the_end_194589fa">"अंत तक चलता है"</string>
-    <string name="presentation_web_presentation_tvos_launcher_c959811f">"प्रस्तुति · tvOS Launcher"</string>
+    <string name="presentation_web_presentation_tvos_launcher_c959811f">"प्रस्तुति · TV Bela"</string>
     <string name="presentation_web_previous_slide_bfb54922">"पिछली स्लाइड"</string>
     <string name="presentation_web_remove_slide_913ae394">"स्लाइड हटाएँ"</string>
     <string name="presentation_web_request_failed_status_d5f9abf9">"अनुरोध विफल ({status})"</string>
@@ -843,9 +843,9 @@
     <string name="settings_restore_from_download">"Download/%1$s से पुनर्स्थापित करें"</string>
     <string name="settings_restore_from_folder">"इस फ़ोल्डर (%1$s) से पुनर्स्थापित करें"</string>
     <string name="settings_restored_from_path">"सेटिंग्स सफलतापूर्वक यहाँ से पुनर्स्थापित की गईं:\\n%1$s"</string>
-    <string name="setup_adb_close_steps">"1. टीवी सेटिंग्स → सिस्टम → जानकारी खोलें और डेवलपर विकल्प अनलॉक करने के लिए बिल्ड पर 7 बार क्लिक करें।\\n2. सेटिंग्स → सिस्टम → डेवलपर विकल्प खोलें और USB डीबगिंग / नेटवर्क डीबगिंग सक्षम करें।\\n3. यहाँ वापस आएँ और अभी अनुमतियाँ दें चुनें (सेटअप के तुरंत बाद ADB पोर्ट 5555 अपने आप बंद हो जाएगा)।"</string>
-    <string name="setup_adb_keep_steps">"1. टीवी सेटिंग्स → सिस्टम → जानकारी खोलें और डेवलपर विकल्प अनलॉक करने के लिए बिल्ड पर 7 बार क्लिक करें।\\n2. सेटिंग्स → सिस्टम → डेवलपर विकल्प खोलें और USB डीबगिंग / नेटवर्क डीबगिंग सक्षम करें।\\n3. यहाँ वापस आएँ और अभी अनुमतियाँ दें चुनें (CleanYourTV के लिए ADB सक्षम रहेगा)।"</string>
-    <string name="text_1_set_tvos_launcher_as_default_via_local">"1. स्थानीय ADB के ज़रिए tvOS Launcher को डिफ़ॉल्ट के रूप में सेट करें"</string>
+
+
+
     <string name="text_2_disable_system_launchers_google_tv_and">"2. सिस्टम लॉन्चर अक्षम करें (Google TV / Android TV / OEM)"</string>
     <string name="text_3_days">"3 दिन"</string>
     <string name="text_3_fix_home_button_via_accessibility_butt">"3. एक्सेसिबिलिटी (Button Mapper) के ज़रिए होम बटन ठीक करें"</string>
@@ -957,8 +957,8 @@
     <string name="text_channel_down">"चैनल नीचे"</string>
     <string name="text_channel_up">"चैनल ऊपर"</string>
     <string name="text_channels">"चैनल"</string>
-    <string name="text_checked_items_are_currently_disabled_dis">"चयनित आइटम वर्तमान में अक्षम (DISABLED) हैं। स्टॉक सिस्टम लॉन्चर (जैसे Google TV Home / LauncherX + setupwraith, Android TV Home, या TCL/Philips OEM Home) को अक्षम करने पर होम कुंजी दबाने से Android, tvOS Launcher का उपयोग करने के लिए बाध्य होता है।"</string>
-    <string name="text_checks_github_releases_techgenius1_tvos">"नवीनतम APK के लिए GitHub रिलीज़ (techgenius1/tvOS-Launcher) की जाँच करता है और सीधे आपके टीवी पर अपडेट इंस्टॉल करता है।"</string>
+    <string name="text_checked_items_are_currently_disabled_dis">"चयनित आइटम वर्तमान में अक्षम (DISABLED) हैं। स्टॉक सिस्टम लॉन्चर (जैसे Google TV Home / LauncherX + setupwraith, Android TV Home, या TCL/Philips OEM Home) को अक्षम करने पर होम कुंजी दबाने से Android, TV Bela का उपयोग करने के लिए बाध्य होता है।"</string>
+    <string name="text_checks_github_releases_techgenius1_tvos">"नवीनतम APK के लिए GitHub रिलीज़ की जाँच करता है और सीधे आपके टीवी पर अपडेट इंस्टॉल करता है।"</string>
     <string name="text_choose_action">"क्रिया चुनें"</string>
     <string name="text_choose_activity">"गतिविधि चुनें"</string>
     <string name="text_choose_background_folder_to_shuffle">"शफ़ल करने के लिए पृष्ठभूमि फ़ोल्डर चुनें"</string>
@@ -973,7 +973,7 @@
     <string name="text_choose_lock_screen_image">"लॉक स्क्रीन छवि चुनें"</string>
     <string name="text_choose_tv_model_6fead7">"टीवी मॉडल चुनें…"</string>
     <string name="text_choose_tv_model_fcb2e7">"टीवी मॉडल चुनें…"</string>
-    <string name="text_choose_tvos_launcher_when_asked">"पूछे जाने पर tvOS Launcher चुनें"</string>
+    <string name="text_choose_tvos_launcher_when_asked">"पूछे जाने पर TV Bela चुनें"</string>
     <string name="text_choose_wallpaper_folder_to_shuffle">"शफ़ल करने के लिए वॉलपेपर फ़ोल्डर चुनें"</string>
     <string name="text_chromecast_built_in_google_cast_receiver">"Chromecast बिल्ट-इन / Google Cast रिसीवर (वैकल्पिक — यदि आप फ़ोन से कास्ट करते हैं तो इसे रखें)"</string>
     <string name="text_city_name_e_g_istanbul">"शहर का नाम, जैसे Istanbul"</string>
@@ -1071,7 +1071,7 @@
     <string name="text_didn_t_catch_that_press_the_mic_to_try_a">"समझ नहीं आया — फिर कोशिश करने के लिए माइक दबाएं"</string>
     <string name="text_disable_all">"सभी अक्षम करें ›"</string>
     <string name="text_disable_all_stock_launchers">"सभी स्टॉक लॉन्चर अक्षम करें"</string>
-    <string name="text_disable_all_stock_launchers_set_tvos_lau">"सभी स्टॉक लॉन्चर अक्षम करें और tvOS Launcher को होम सेट करें"</string>
+    <string name="text_disable_all_stock_launchers_set_tvos_lau">"सभी स्टॉक लॉन्चर अक्षम करें और TV Bela को होम सेट करें"</string>
     <string name="text_disable_anyway">"फिर भी अक्षम करें"</string>
     <string name="text_disable_stock_tv_launchers_tcl_philips_g">"स्टॉक TV लॉन्चर अक्षम करें (TCL / Philips / Google TV)"</string>
     <string name="text_disable_system_launchers_072c87">"सिस्टम लॉन्चर अक्षम करें"</string>
@@ -1116,7 +1116,7 @@
     <string name="text_enable_keep_alive_348093">"Keep Alive सक्षम करें"</string>
     <string name="text_enable_keep_alive_5ae818">"Keep Alive सक्षम करें?"</string>
     <string name="text_enable_usb_network_debugging_in_develope">"डेवलपर विकल्प में USB / नेटवर्क डीबगिंग सक्षम करें"</string>
-    <string name="text_enable_via_adb">"ADB के माध्यम से सक्षम करें"</string>
+
     <string name="text_enabled_in_shuffle">"शफ़ल में सक्षम"</string>
     <string name="text_enabled_tap_to_disable_046b6f">" [सक्षम — अक्षम करने के लिए टैप करें]"</string>
     <string name="text_enabled_tap_to_disable_fff589">" [सक्षम — अक्षम करने के लिए टैप करें]"</string>
@@ -1138,7 +1138,7 @@
     <string name="text_filter_system_apps_b26cf2">"🔍 सिस्टम ऐप्स फ़िल्टर करें…"</string>
     <string name="text_filter_system_apps_f2c530">"सिस्टम ऐप्स फ़िल्टर करें"</string>
     <string name="text_filter_tv_models">"TV मॉडल फ़िल्टर करें"</string>
-    <string name="text_fix_home_button_launch_tvos_launcher">"होम बटन फ़िक्स करें (tvOS Launcher लॉन्च करें)"</string>
+    <string name="text_fix_home_button_launch_tvos_launcher">"होम बटन फ़िक्स करें (TV Bela लॉन्च करें)"</string>
     <string name="text_folder_shuffle">"फ़ोल्डर शफ़ल"</string>
     <string name="text_football_fav_teams">"पसंदीदा टीमें"</string>
     <string name="text_football_loading">"मैच लोड हो रहे हैं…"</string>
@@ -1159,13 +1159,13 @@
     <string name="text_grant_all">"सभी की अनुमति दें ›"</string>
     <string name="text_grant_all_files_access">"सभी फ़ाइलों की पहुँच की अनुमति दें…"</string>
     <string name="text_grant_all_permissions_via_local_adb">"लोकल ADB से सभी अनुमतियाँ दें"</string>
-    <string name="text_grant_permissions_close_adb_now">"अनुमतियाँ दें और ADB अभी बंद करें"</string>
+
     <string name="text_grant_permissions_now_keep_adb_open">"अनुमतियाँ अभी दें (ADB खुला रखें)"</string>
     <string name="text_grant_permissions_one_by_one_manually_th">"Android TV सेटिंग्स से एक-एक करके मैन्युअल रूप से अनुमतियाँ दें"</string>
     <string name="text_grant_storage_access">"स्टोरेज की अनुमति दें…"</string>
     <string name="text_granting_permissions_via_local_adb_if_an">"लोकल ADB के माध्यम से अनुमतियाँ दी जा रही हैं…\\n\\nयदि स्क्रीन पर “USB डीबगिंग की अनुमति दें?” प्रॉम्प्ट दिखे, तो “हमेशा अनुमति दें” चुनें और अनुमति दें दबाएं।"</string>
-    <string name="text_grants_write_secure_settings_closes_port">"WRITE_SECURE_SETTINGS अनुमति देता है और पूरा होने पर पोर्ट 5555 बंद करता है"</string>
-    <string name="text_grants_write_secure_settings_once_to_sel">"एक्सेसिबिलिटी की स्वतः मरम्मत के लिए एक बार WRITE_SECURE_SETTINGS देता है, फिर पोर्ट 5555 बंद करता है"</string>
+
+
     <string name="text_gray">"स्लेटी"</string>
     <string name="text_green">"हरा"</string>
     <string name="text_green_button">"हरा बटन"</string>
@@ -1180,7 +1180,7 @@
     <string name="text_home_button_fix_enabled_5232e5">"होम बटन फ़िक्स सक्षम।"</string>
     <string name="text_home_button_fix_enabled_d7a9be">"होम बटन फ़िक्स सक्षम!"</string>
     <string name="text_home_button_fix_enabled_please_also_enab">"होम बटन फ़िक्स सक्षम — कृपया ऊपर एक्सेसिबिलिटी सेवा भी सक्षम करें ताकि होम कुंजी को इंटरसेप्ट किया जा सके।"</string>
-    <string name="text_home_button_fix_enabled_pressing_home_wi">"होम बटन फ़िक्स सक्षम — होम दबाने पर tvOS Launcher लॉन्च होगा।"</string>
+    <string name="text_home_button_fix_enabled_pressing_home_wi">"होम बटन फ़िक्स सक्षम — होम दबाने पर TV Bela लॉन्च होगा।"</string>
     <string name="text_home_screen_search_shortcut">"होम स्क्रीन खोज शॉर्टकट"</string>
     <string name="text_home_screen_weather_shortcut">"होम स्क्रीन मौसम शॉर्टकट"</string>
     <string name="text_home_screen_widget_settings">"होम स्क्रीन विजेट सेटिंग्स"</string>
@@ -1231,8 +1231,8 @@
     <string name="text_looks_like">"दिखता है "</string>
     <string name="text_m">"मि"</string>
     <string name="text_make_home_screen">"होम स्क्रीन बनाएं"</string>
-    <string name="text_make_tvos_launcher_default_home">"tvOS Launcher को डिफ़ॉल्ट होम बनाएं"</string>
-    <string name="text_make_tvos_launcher_your_home_screen">"tvOS Launcher को अपनी होम स्क्रीन बनाएं?"</string>
+    <string name="text_make_tvos_launcher_default_home">"TV Bela को डिफ़ॉल्ट होम बनाएं"</string>
+    <string name="text_make_tvos_launcher_your_home_screen">"TV Bela को अपनी होम स्क्रीन बनाएं?"</string>
     <string name="text_manage_system_apps_in_tv_settings">"TV सेटिंग्स में सिस्टम ऐप्स प्रबंधित करें…"</string>
     <string name="text_manual_debloat_all_system_apps_22aced">"मैन्युअल डीब्लोट (सभी सिस्टम ऐप्स)"</string>
     <string name="text_manual_debloat_all_system_apps_99b35c">"मैन्युअल डीब्लोट (सभी सिस्टम ऐप्स)…"</string>
@@ -1249,9 +1249,9 @@
     <string name="text_mode_2_hy320_projector">"मोड 2 (HY320 / प्रोजेक्टर)"</string>
     <string name="text_mode_2_hy320_projector_audioservice_ir_p">"मोड 2 — HY320 / प्रोजेक्टर (AudioService और IR पल्स-बर्स्ट मोड)"</string>
     <string name="text_mode_3_onn_tv_box_fast_release_stop_0_ex">"मोड 3 — Onn TV बॉक्स (तेज़ रिलीज़ स्टॉप, रिलीज़ पर 0 अतिरिक्त चरण, ADB और सुरक्षित मोड)"</string>
-    <string name="text_mode_manual_setup_without_adb">"मोड: मैन्युअल सेटअप (बिना ADB के)"</string>
+
     <string name="text_mode_persistent_adb_setup_keep_adb_open">"मोड: स्थायी ADB सेटअप (ADB खुला रखें)"</string>
-    <string name="text_mode_secure_auto_setup_close_adb_recomme">"मोड: सुरक्षित ऑटो सेटअप और ADB बंद करें (अनुशंसित)"</string>
+
     <string name="text_models_by_system_app_similarity">"सिस्टम ऐप समानता के अनुसार मॉडल"</string>
     <string name="text_movie">"फ़िल्म"</string>
     <string name="text_movies_tv">"फ़िल्में और TV"</string>
@@ -1304,9 +1304,9 @@
     <string name="text_ok_to_switch_or_edit">"बदलने या संपादित करने के लिए OK दबाएँ"</string>
     <string name="text_on_default">"चालू (डिफ़ॉल्ट)"</string>
     <string name="text_on_google_tv_if_you_disable_setupwraith">"Google TV पर, यदि आप setupwraith को अक्षम करते हैं, तो सुनिश्चित करें कि आपका Wi-Fi नेटवर्क Wi-Fi सेटिंग्स में फिर से जोड़ दिया गया है।"</string>
-    <string name="text_on_pressing_home_launches_tvos_launcher">"चालू — होम दबाने पर tvOS Launcher खुलता है"</string>
-    <string name="text_on_tcl_and_philips_android_11_12_tvs_the">"TCL और Philips Android 11/12 TV पर, OEM फ़र्मवेयर अक्सर Android डिफ़ॉल्ट होम UI को छिपा देता है और होम दबाने पर स्टॉक लॉन्चर को बाध्य करता है। स्टॉक लॉन्चर को अक्षम करने (विकल्प 2) या होम बटन फ़िक्स सक्षम करने (विकल्प 3) से यह सुनिश्चित होता है कि होम दबाने पर हमेशा tvOS Launcher ही खुले।"</string>
-    <string name="text_on_tcl_philips_and_google_tvs_oem_firmwa">"TCL, Philips और Google TV पर, OEM फ़र्मवेयर अक्सर होम दबाने पर स्टॉक लॉन्चर को बाध्य करता है। नीचे दिए गए चरणों का पालन करें ताकि होम दबाने पर हमेशा tvOS Launcher खुले, फिर जारी रखें पर क्लिक करें।"</string>
+    <string name="text_on_pressing_home_launches_tvos_launcher">"चालू — होम दबाने पर TV Bela खुलता है"</string>
+    <string name="text_on_tcl_and_philips_android_11_12_tvs_the">"TCL और Philips Android 11/12 TV पर, OEM फ़र्मवेयर अक्सर Android डिफ़ॉल्ट होम UI को छिपा देता है और होम दबाने पर स्टॉक लॉन्चर को बाध्य करता है। स्टॉक लॉन्चर को अक्षम करने (विकल्प 2) या होम बटन फ़िक्स सक्षम करने (विकल्प 3) से यह सुनिश्चित होता है कि होम दबाने पर हमेशा TV Bela ही खुले।"</string>
+    <string name="text_on_tcl_philips_and_google_tvs_oem_firmwa">"TCL, Philips और Google TV पर, OEM फ़र्मवेयर अक्सर होम दबाने पर स्टॉक लॉन्चर को बाध्य करता है। नीचे दिए गए चरणों का पालन करें ताकि होम दबाने पर हमेशा TV Bela खुले, फिर जारी रखें पर क्लिक करें।"</string>
     <string name="text_on_the_lock_screen_only_clock_date_and_g">"लॉक स्क्रीन पर, आपके चुने गए बैकग्राउंड के ऊपर केवल घड़ी, दिनांक और अभिवादन दिखाई देते हैं। रिमोट का कोई भी बटन दबाने पर आप वहीं लौट आते हैं जहाँ पहले थे।"</string>
     <string name="text_one_tap_actions">"वन-टैप कार्रवाइयाँ"</string>
     <string name="text_one_wallpaper_has_to_stay_on">"कम से कम एक वॉलपेपर चालू रहना आवश्यक है।"</string>
@@ -1346,7 +1346,7 @@
     <string name="text_play_as_soon_as_the_tv_turns_on_signage">"TV चालू होते ही चलाएँ (साइनेज)"</string>
     <string name="text_play_pause">"चलाएँ / रोकें"</string>
     <string name="text_playing">"चल रहा है"</string>
-    <string name="text_please_allow_install_unknown_apps_for_tv">"कृपया tvOS Launcher के लिए \'अज्ञात ऐप्स इंस्टॉल करें\' की अनुमति दें।"</string>
+    <string name="text_please_allow_install_unknown_apps_for_tv">"कृपया TV Bela के लिए \'अज्ञात ऐप्स इंस्टॉल करें\' की अनुमति दें।"</string>
     <string name="text_please_download_cleanyourtv_first_it_wil">"कृपया पहले CleanYourTV डाउनलोड करें। यह आपके Download फ़ोल्डर में नवीनतम रिलीज़ डाउनलोड करेगा और TV प्रोफ़ाइल निकालेगा।"</string>
     <string name="text_please_enable_usb_debugging_network_debu">"कृपया डेवलपर विकल्पों में USB डीबगिंग / नेटवर्क डीबगिंग सक्षम करें, फिर यह चरण चलाने के लिए यहाँ वापस आएँ।"</string>
     <string name="text_popular_cities">"लोकप्रिय शहर"</string>
@@ -1442,8 +1442,8 @@
     <string name="text_revoking_permissions">"अनुमतियाँ वापस ली जा रही हैं…"</string>
     <string name="text_rewind">"रिवाइंड"</string>
     <string name="text_rotating_nature_scenes_with_a_glass_cloc">"ग्लास घड़ी और निचले डॉक के साथ बदलते हुए प्राकृतिक दृश्य"</string>
-    <string name="text_run_role_home_set_home_activity">"ROLE_HOME और set-home-activity चलाएँ ›"</string>
-    <string name="text_run_role_home_set_home_activity_over_loc">"लोकल ADB पर ROLE_HOME और set-home-activity चलाएँ ›"</string>
+
+
     <string name="text_run_via_adb">"ADB के ज़रिए चलाएँ ›"</string>
     <string name="text_running_settings_put_global_adb_enabled">"settings put global adb_enabled 0 चलाया जा रहा है और पोर्ट 5555 सत्यापित किया जा रहा है…"</string>
     <string name="text_s_active_s_found" formatted="false">"%s सक्रिय / %s मिले ›"</string>
@@ -1473,7 +1473,7 @@
     <string name="text_secure_mode_selected_adb_will_grant_writ">"सुरक्षित मोड चुना गया — पेयर होने पर ADB, WRITE_SECURE_SETTINGS अनुमति देगा और पोर्ट 5555 बंद कर देगा।"</string>
     <string name="text_secure_mode_write_secure_settings_close">"सुरक्षित मोड — WRITE_SECURE_SETTINGS और ADB बंद करें (अनुशंसित)"</string>
     <string name="text_secure_setup_adb">"सुरक्षित सेटअप (ADB)"</string>
-    <string name="text_security_note_keep_alive_is_enabled_by_d">"सुरक्षा नोट: Keep Alive डिफ़ॉल्ट रूप से चालू है। सुरक्षित मोड में, tvOS Launcher बिना ADB को छुए (भले ही टीवी पर ADB चालू हो) सीधे इन-प्रोसेस एक्सेसिबिलिटी बहाल करने के लिए WRITE_SECURE_SETTINGS का उपयोग करता है। लगातार ADB मोड में, Keep Alive पोर्ट 5555 पर लोकल ADB का भी उपयोग कर सकता है।"</string>
+    <string name="text_security_note_keep_alive_is_enabled_by_d">"सुरक्षा नोट: Keep Alive डिफ़ॉल्ट रूप से चालू है। सुरक्षित मोड में, TV Bela बिना ADB को छुए (भले ही टीवी पर ADB चालू हो) सीधे इन-प्रोसेस एक्सेसिबिलिटी बहाल करने के लिए WRITE_SECURE_SETTINGS का उपयोग करता है। लगातार ADB मोड में, Keep Alive पोर्ट 5555 पर लोकल ADB का भी उपयोग कर सकता है।"</string>
     <string name="text_select_a_folder_and_enable_or_disable_in">"फ़ोल्डर चुनें और उसके अंदर के अलग-अलग वॉलपेपर चालू या बंद करें"</string>
     <string name="text_select_a_usage_mode_for_permissions_butt">"अनुमतियों के लिए उपयोग मोड चुनें (बटन मैपर एक्सेसिबिलिटी, देखना जारी रखें और Wi-Fi)। नीचे से कोई एक उपयोग मोड चुनें:"</string>
     <string name="text_select_all_select_none">"सभी चुनें / कोई नहीं चुनें"</string>
@@ -1497,7 +1497,7 @@
     <string name="text_set_default_via_local_adb_recommended">"लोकल ADB से डिफ़ॉल्ट सेट करें (अनुशंसित)"</string>
     <string name="text_set_png_cutout">"सेट करें (PNG कटआउट) ›"</string>
     <string name="text_setting_default_launcher">"डिफ़ॉल्ट लॉन्चर सेट हो रहा है…"</string>
-    <string name="text_setting_role_home_and_default_home_activ">"लोकल ADB पर ROLE_HOME और डिफ़ॉल्ट होम गतिविधि सेट हो रही है…"</string>
+
     <string name="text_settings_602_scan_641">"सेटिंग्स (#602 · Scan 641)"</string>
     <string name="text_settings_backed_up">"सेटिंग्स का बैकअप लिया गया"</string>
     <string name="text_settings_button">"सेटिंग्स बटन"</string>
@@ -1524,11 +1524,11 @@
     <string name="text_sleep_standby_223">"स्लीप / स्टैंडबाय (223)"</string>
     <string name="text_smaller_more_compact_dock">"छोटा, अधिक कॉम्पैक्ट डॉक"</string>
     <string name="text_sources_input_602_scan_757">"स्रोत / इनपुट (#602 · Scan 757)"</string>
-    <string name="text_standard_apple_tvos_dock_size">"मानक Apple tvOS डॉक आकार"</string>
+    <string name="text_standard_apple_tvos_dock_size">"मानक डॉक आकार"</string>
     <string name="text_start_with_the_tv">"टीवी के साथ शुरू करें"</string>
     <string name="text_startup_keep_alive">"स्टार्टअप और KEEP ALIVE"</string>
     <string name="text_step_1_complete_default_home_launcher_se">"चरण 1 पूर्ण: ADB द्वारा डिफ़ॉल्ट होम लॉन्चर सेट हो गया!"</string>
-    <string name="text_step_1_set_tvos_launcher_as_default_via">"चरण 1: लोकल ADB द्वारा tvOS Launcher को डिफ़ॉल्ट सेट करें"</string>
+
     <string name="text_step_2_disable_system_launchers_google_t">"चरण 2: सिस्टम लॉन्चर अक्षम करें (Google TV / Android TV / OEM)"</string>
     <string name="text_step_3_fix_home_button_via_accessibility">"चरण 3: एक्सेसिबिलिटी (बटन मैपर) से होम बटन ठीक करें"</string>
     <string name="text_step_4_open_android_system_home_settings">"चरण 4: Android सिस्टम होम सेटिंग्स खोलें"</string>
@@ -1556,8 +1556,8 @@
     <string name="text_target_action_application">"लक्षित क्रिया / एप्लिकेशन"</string>
     <string name="text_teal">"टील"</string>
     <string name="text_that_pin_doesn_t_match_the_one_on_the_tv">"यह PIN टीवी पर दिखाए गए PIN से मेल नहीं खाता।"</string>
-    <string name="text_the_home_button_on_the_remote_will_open">"रिमोट पर होम बटन दबाने से tvOS Launcher खुलेगा।"</string>
-    <string name="text_the_home_button_opens_tvos_launcher">"होम बटन से tvOS Launcher खुलता है"</string>
+    <string name="text_the_home_button_on_the_remote_will_open">"रिमोट पर होम बटन दबाने से TV Bela खुलेगा।"</string>
+    <string name="text_the_home_button_opens_tvos_launcher">"होम बटन से TV Bela खुलता है"</string>
     <string name="text_this_tv_does_not_have_a_built_in_accessi">"इस टीवी में बिल्ट-इन एक्सेसिबिलिटी सेटिंग्स स्क्रीन नहीं है। आप लोकल ADB के ज़रिए बटन मैपर और कंट्रोल पैनल सेवा अपने आप चालू कर सकते हैं।"</string>
     <string name="text_this_tv_s_settings_have_no_switch_for_th">"इस टीवी की सेटिंग्स में इस अनुमति के लिए कोई स्विच नहीं है। टीवी सेट अप करने वाले व्यक्ति इसे उसी नेटवर्क के किसी कंप्यूटर से एक बार चालू कर सकते हैं:\\n\\n"</string>
     <string name="text_this_will_disable_keep_alive_and_remove">"इससे Keep Alive बंद हो जाएगा और एक्सेसिबिलिटी सेवा, नोटिफ़िकेशन एक्सेस, डिफ़ॉल्ट होम रोल और लॉन्चर अनुमतियाँ (लोकल और ADB दोनों से) हट जाएँगी।"</string>
@@ -1587,8 +1587,8 @@
     <string name="text_tv_input_source">"टीवी इनपुट / स्रोत"</string>
     <string name="text_tv_model_matched">"टीवी मॉडल मिलान हुआ"</string>
     <string name="text_tv_speakers">"टीवी स्पीकर"</string>
-    <string name="text_tvos_launcher_will_launch_immediately_on">"सिस्टम बूट होते ही tvOS Launcher तुरंत शुरू हो जाएगा।"</string>
-    <string name="text_tvos_launcher_works_best_as_the_home_scr">"tvOS Launcher होम स्क्रीन के रूप में सबसे अच्छा काम करता है। इन्हें एक बार अनुमति दें; जो चीज़ यह टीवी सपोर्ट नहीं करता, उसे छोड़ दिया जाएगा।"</string>
+    <string name="text_tvos_launcher_will_launch_immediately_on">"सिस्टम बूट होते ही TV Bela तुरंत शुरू हो जाएगा।"</string>
+    <string name="text_tvos_launcher_works_best_as_the_home_scr">"TV Bela होम स्क्रीन के रूप में सबसे अच्छा काम करता है। इन्हें एक बार अनुमति दें; जो चीज़ यह टीवी सपोर्ट नहीं करता, उसे छोड़ दिया जाएगा।"</string>
     <string name="text_unexpected_server_error">"अप्रत्याशित सर्वर त्रुटि"</string>
     <string name="text_unsupported_playback_command">"असमर्थित प्लेबैक कमांड"</string>
     <string name="text_up">"ऊपर"</string>
@@ -1648,7 +1648,7 @@
     <string name="text_zoom">"ज़ूम"</string>
     <string name="text_zoom_in">"ज़ूम इन करें"</string>
     <string name="text_zoom_out">"ज़ूम आउट करें"</string>
-    <string name="uninstall_restore_permissions_explanation">"tvOS Launcher को अनइंस्टॉल करने से पहले:\\n\\n1. किसी भी डीब्लोट किए गए ऐप और अक्षम किए गए सिस्टम लॉन्चर को रीलोड / फिर से चालू करें ताकि आपके टीवी की स्टॉक होम स्क्रीन काम करती रहे।\\n2. tvOS Launcher की सभी विशेष अनुमतियाँ (एक्सेसिबिलिटी, Keep Alive, डिफ़ॉल्ट होम रोल) अपने आप निरस्त करें ताकि Android इसे साफ़-सुथरे ढंग से अनइंस्टॉल कर सके।\\n3. tvOS Launcher के लिए Android ऐप अनइंस्टॉल स्क्रीन खोलें।\\n\\nआप आगे कैसे बढ़ना चाहेंगे?"</string>
+    <string name="uninstall_restore_permissions_explanation">"TV Bela को अनइंस्टॉल करने से पहले:\\n\\n1. किसी भी डीब्लोट किए गए ऐप और अक्षम किए गए सिस्टम लॉन्चर को रीलोड / फिर से चालू करें ताकि आपके टीवी की स्टॉक होम स्क्रीन काम करती रहे।\\n2. TV Bela की सभी विशेष अनुमतियाँ (एक्सेसिबिलिटी, Keep Alive, डिफ़ॉल्ट होम रोल) अपने आप निरस्त करें ताकि Android इसे साफ़-सुथरे ढंग से अनइंस्टॉल कर सके।\\n3. TV Bela के लिए Android ऐप अनइंस्टॉल स्क्रीन खोलें।\\n\\nआप आगे कैसे बढ़ना चाहेंगे?"</string>
     <string name="unit_hour_one">"घंटा"</string>
     <string name="unit_hour_other">"घंटे"</string>
     <string name="unit_row_one">"पंक्ति"</string>

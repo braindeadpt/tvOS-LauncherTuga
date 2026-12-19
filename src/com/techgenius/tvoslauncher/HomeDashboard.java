@@ -126,7 +126,7 @@ public final class HomeDashboard {
         });
     }
 
-    private static final String KEY_PRAYER_METHOD = "prayer_method"; // Default 13 (Diyanet / Turkey & region)
+    private static final String KEY_PRAYER_METHOD = "prayer_method"; // Default 3 (Muslim World League)
     private static final String KEY_PRAYER_LOC_AUTO = "prayer_loc_auto";
     private static final String KEY_PRAYER_LOC_NAME = "prayer_loc_name";
     private static final String KEY_PRAYER_LOC_LAT = "prayer_loc_lat";
@@ -134,9 +134,12 @@ public final class HomeDashboard {
     private static final String KEY_PRAYER_CACHE_JSON = "prayer_cache_json";
     private static final String KEY_PRAYER_CACHE_DAY = "prayer_cache_day";
     private static final String KEY_PRAYER_CACHE_CITY = "prayer_cache_city";
+    private static final String KEY_PRAYER_CACHE_METHOD = "prayer_cache_method";
 
     /** Popular quick-pick cities for Prayer Times: { "City, Country", "lat", "lon" }. */
     public static final String[][] PRAYER_POPULAR_CITIES = {
+        {"Lisboa, Portugal", "38.7223", "-9.1393"},
+        {"Porto, Portugal", "41.1579", "-8.6291"},
         {"Istanbul, Turkey", "41.0082", "28.9784"},
         {"Ankara, Turkey", "39.9334", "32.8597"},
         {"Izmir, Turkey", "38.4237", "27.1428"},
@@ -763,10 +766,10 @@ public final class HomeDashboard {
         public String dateStr = "";
     }
 
-    public static final int[] PRAYER_METHOD_IDS = { 13, 3, 2, 4, 5, 0, 7 };
+    public static final int[] PRAYER_METHOD_IDS = { 3, 13, 2, 4, 5, 0, 7 };
     public static final String[] PRAYER_METHOD_NAMES = {
-        "Diyanet / Qafqaz (Regional)",
         "Muslim World League (MWL)",
+        "Diyanet / Qafqaz (Regional)",
         "ISNA (North America)",
         "Umm Al-Qura (Makkah)",
         "Egyptian General Authority",
@@ -775,7 +778,7 @@ public final class HomeDashboard {
     };
 
     public static int getPrayerMethod(Context c) {
-        return prefs(c).getInt(KEY_PRAYER_METHOD, 13);
+        return prefs(c).getInt(KEY_PRAYER_METHOD, 3);
     }
 
     public static void setPrayerMethod(Context c, int methodId) {
@@ -883,7 +886,11 @@ public final class HomeDashboard {
         if (!force && sp.getInt(KEY_PRAYER_CACHE_DAY, -1) == todayKey) {
             String cachedJson = sp.getString(KEY_PRAYER_CACHE_JSON, null);
             String cachedCity = sp.getString(KEY_PRAYER_CACHE_CITY, "");
-            if (cachedJson != null && (curCity.isEmpty() || curCity.equalsIgnoreCase(cachedCity))) {
+            // The cache is only valid for the calculation method it was fetched with — after an
+            // app update the default method may have changed, and yesterday's method must not
+            // keep serving times under the new method's name.
+            boolean methodMatches = sp.getInt(KEY_PRAYER_CACHE_METHOD, -1) == getPrayerMethod(c);
+            if (cachedJson != null && methodMatches && (curCity.isEmpty() || curCity.equalsIgnoreCase(cachedCity))) {
                 PrayerData d = parsePrayerJson(cachedJson, cachedCity);
                 if (d != null) {
                     if (cb != null) cb.onResult(d);
@@ -918,14 +925,14 @@ public final class HomeDashboard {
                         String geoRaw = httpGet("https://ipwho.is/");
                         JSONObject g = new JSONObject(geoRaw);
                         if (g.optBoolean("success", true)) {
-                            lat = (float) g.optDouble("latitude", 40.4093);
-                            lon = (float) g.optDouble("longitude", 49.8671);
-                            city = g.optString("city", "Baku");
+                            lat = (float) g.optDouble("latitude", 38.7223);
+                            lon = (float) g.optDouble("longitude", -9.1393);
+                            city = g.optString("city", "Lisboa");
                         }
                     } catch (Throwable ignored) {
-                        lat = 40.4093f;
-                        lon = 49.8671f;
-                        city = "Baku";
+                        lat = 38.7223f;
+                        lon = -9.1393f;
+                        city = "Lisboa";
                     }
                 }
                 int method = getPrayerMethod(c);
@@ -940,6 +947,7 @@ public final class HomeDashboard {
                             .putString(KEY_PRAYER_CACHE_JSON, resp)
                             .putInt(KEY_PRAYER_CACHE_DAY, todayKey)
                             .putString(KEY_PRAYER_CACHE_CITY, city)
+                            .putInt(KEY_PRAYER_CACHE_METHOD, method)
                             .apply();
                     if (cb != null) {
                         MAIN.post(() -> cb.onResult(parsed));
@@ -1164,7 +1172,7 @@ public final class HomeDashboard {
         "Bayern Munich", "Borussia Dortmund", "Bayer Leverkusen", "RB Leipzig",
         "Inter Milan", "AC Milan", "Juventus", "Napoli", "AS Roma", "Atalanta",
         "PSG", "Marseille", "Monaco", "Lyon",
-        "Ajax", "PSV", "Feyenoord", "Benfica", "Sporting CP", "Porto",
+        "Ajax", "PSV", "Feyenoord", "Benfica", "Sporting", "Porto",
         "Al-Nassr", "Al-Hilal", "Al-Ittihad", "Inter Miami", "Boca Juniors", "River Plate", "Flamengo"
     };
 
@@ -1199,12 +1207,19 @@ public final class HomeDashboard {
         Set<String> raw = prefs(c).getStringSet(KEY_FAV_TEAMS, null);
         if (raw == null) {
             Set<String> def = new HashSet<String>();
-            def.add("Qarabağ");
-            def.add("Galatasaray");
-            def.add("Real Madrid");
+            def.add("Benfica");
+            def.add("Porto");
+            def.add("Sporting");
             return def;
         }
-        return new HashSet<String>(raw);
+        Set<String> out = new HashSet<String>(raw);
+        // The popular-team list renamed "Sporting CP" to "Sporting" — migrate stored favorites
+        // once, or the old entry becomes a ghost that no selectable row can uncheck.
+        if (out.remove("Sporting CP")) {
+            out.add("Sporting");
+            prefs(c).edit().putStringSet(KEY_FAV_TEAMS, out).apply();
+        }
+        return out;
     }
 
     public static void toggleFavoriteTeam(Context c, String team) {
@@ -3396,7 +3411,7 @@ public final class HomeDashboard {
                 EXEC.execute(() -> {
                     List<Weather.Place> found = null;
                     try {
-                        found = Weather.search(q);
+                        found = Weather.search(host, q);
                     } catch (Throwable ignored) {}
                     final List<Weather.Place> res = found;
                     MAIN.post(() -> {

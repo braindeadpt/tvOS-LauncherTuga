@@ -66,7 +66,7 @@
     <string name="weather_condition_thunderstorms">"Tempestades"</string>
 
     <string name="language_option_title" formatted="false">"Português (Brasil)"</string>
-    <string name="language_option_description" formatted="false">"Usar o tvOS Launcher em português do Brasil"</string>
+    <string name="language_option_description" formatted="false">"Usar o TV Bela em português do Brasil"</string>
     <string name="search_available_on">"Em %1$s"</string>
 
     <!-- Added local feature & UI strings -->
@@ -101,14 +101,14 @@
     <string name="adb_wifi_hint_connect_port">"Porta de conexão (detectada automaticamente)"</string>
     <string name="adb_wifi_hint_ip">"Endereço IP (padrão: 127.0.0.1)"</string>
     <string name="adb_wifi_hint_pair_port">"Porta de pareamento (manual)"</string>
-    <string name="adb_wifi_instructions">"Como funciona o pareamento automático ADB WiFi (Chromecast Google TV Android 14 / Android 11+):\n1. Ative as Opções do desenvolvedor (Configurações → Sistema → Sobre → clique 7 vezes em Compilação do SO).\n2. Clique em “Iniciar sobreposição de pareamento →” abaixo (abre as Opções do desenvolvedor com um assistente flutuante).\n3. ATIVE a Depuração por Wi-Fi → abra “Parear dispositivo com código de pareamento”.\n4. Fique nessa tela! O tvOS Launcher detecta automaticamente a porta de pareamento, lê o código de 6 dígitos na tela e faz o pareamento automaticamente."</string>
+    <string name="adb_wifi_instructions">"Como funciona o pareamento automático ADB WiFi (Chromecast Google TV Android 14 / Android 11+):\n1. Ative as Opções do desenvolvedor (Configurações → Sistema → Sobre → clique 7 vezes em Compilação do SO).\n2. Clique em “Iniciar sobreposição de pareamento →” abaixo (abre as Opções do desenvolvedor com um assistente flutuante).\n3. ATIVE a Depuração por Wi-Fi → abra “Parear dispositivo com código de pareamento”.\n4. Fique nessa tela! O TV Bela detecta automaticamente a porta de pareamento, lê o código de 6 dígitos na tela e faz o pareamento automaticamente."</string>
     <string name="adb_wifi_invalid_pair_port">"Número de porta de pareamento inválido."</string>
     <string name="adb_wifi_keypad_prompt">"Digite o código de 6 dígitos mostrado à direita (Voltar para ocultar o teclado):"</string>
     <string name="adb_wifi_listening">"🔍 Aguardando serviço de pareamento da Depuração por Wi-Fi…"</string>
     <string name="adb_wifi_overlay_failed">"Não foi possível exibir a sobreposição. Ative a Acessibilidade ou Exibir sobre outros aplicativos."</string>
     <string name="adb_wifi_overlay_instr_a11y">"Abra Depuração por Wi-Fi → “Parear dispositivo com código de pareamento”. A porta e o código serão lidos automaticamente."</string>
     <string name="adb_wifi_overlay_instr_keypad">"Abra Depuração por Wi-Fi → “Parear dispositivo com código de pareamento”. A porta será preenchida e o teclado aparecerá."</string>
-    <string name="adb_wifi_overlay_perm_msg">"Como o Android TV fecha o código de pareamento da Depuração por Wi-Fi assim que você sai das Configurações, o tvOS Launcher precisa flutuar sobre a tela de pareamento.\n\n• Ative o Serviço de acessibilidade do tvOS Launcher (Recomendado): lê a porta de pareamento e o código de 6 dígitos automaticamente, sem digitar nada.\n• Ou permita “Exibir sobre outros aplicativos”: detecta a porta de pareamento via mDNS e exibe um teclado rápido sobre o código."</string>
+    <string name="adb_wifi_overlay_perm_msg">"Como o Android TV fecha o código de pareamento da Depuração por Wi-Fi assim que você sai das Configurações, o TV Bela precisa flutuar sobre a tela de pareamento.\n\n• Ative o Serviço de acessibilidade do TV Bela (Recomendado): lê a porta de pareamento e o código de 6 dígitos automaticamente, sem digitar nada.\n• Ou permita “Exibir sobre outros aplicativos”: detecta a porta de pareamento via mDNS e exibe um teclado rápido sobre o código."</string>
     <string name="adb_wifi_overlay_perm_title">"Sobreposição necessária para pareamento ADB WiFi"</string>
     <string name="adb_wifi_pair_failed_banner">"Falha no pareamento — mantenha “Parear com código” aberto ou tente novamente."</string>
     <string name="adb_wifi_pair_failed_msg">"Não foi possível parear com a Depuração por Wi-Fi (%1$s).\n\nUse “Iniciar sobreposição de pareamento →” para que o código permaneça aberto na tela durante o pareamento."</string>
@@ -217,7 +217,7 @@
     <string name="update_manual_btn_install">"Instalar manualmente"</string>
     <string name="update_manual_file_hint">"Se a TV bloquear instaladores dentro do aplicativo, abra o APK salvo acima usando qualquer gerenciador de arquivos."</string>
     <string name="update_manual_installer_failed">"Erro do instalador: %1$s"</string>
-    <string name="update_manual_perm_needed">"Ative \'Instalar apps desconhecidos\' para o tvOS Launcher e volte aqui para instalar."</string>
+    <string name="update_manual_perm_needed">"Ative \'Instalar apps desconhecidos\' para o TV Bela e volte aqui para instalar."</string>
     <string name="update_manual_saved_apk">"O APK da atualização já foi baixado e está pronto para instalar:\n%1$s"</string>
     <string name="update_manual_title">"Instalação manual — v%1$s"</string>
 
@@ -365,9 +365,9 @@
     <string name="message_selected_tv_files_missing_1_s_download_cleanyour">"⚠️ Arquivos da TV selecionada ausentes (%1$s) — Baixe o CleanYourTV novamente"</string>
     <string name="message_selected_tv_model_1_s_would_you_like_to_delete_t">"Modelo de TV selecionado:\\n%1$s\\n\\nDeseja excluir os outros arquivos desnecessários de modelos do CleanYourTV para liberar espaço de armazenamento?"</string>
     <string name="message_sleep_off_in_minutes">"Desliga em %1$s min"</string>
-    <string name="message_this_runs_settings_put_global_adb_enabled_0_over">"Isso executa \'settings put global adb_enabled 0\' via ADB Local e verifica se a porta 5555 está fechada na sua rede doméstica.\\n\\nSe WRITE_SECURE_SETTINGS já estiver concedida, o tvOS Launcher continuará reparando a Acessibilidade diretamente no processo sem precisar do ADB!\\n\\nDica: Para segurança máxima, você também pode abrir as Opções do Desenvolvedor e clicar em \'Revogar autorizações de depuração USB\'."</string>
+    <string name="message_this_runs_settings_put_global_adb_enabled_0_over">"Isso executa \'settings put global adb_enabled 0\' via ADB Local e verifica se a porta 5555 está fechada na sua rede doméstica.\\n\\nSe WRITE_SECURE_SETTINGS já estiver concedida, o TV Bela continuará reparando a Acessibilidade diretamente no processo sem precisar do ADB!\\n\\nDica: Para segurança máxima, você também pode abrir as Opções do Desenvolvedor e clicar em \'Revogar autorizações de depuração USB\'."</string>
     <string name="message_unzipping_tv_models_in_download_folder_1_s_files">"Descompactando modelos de TV na pasta Download… (%1$s arquivos)"</string>
-    <string name="message_update_available_details">"Uma nova versão do tvOS Launcher está disponível no GitHub.\\nVersão atual: v%1$s  →  Nova versão: v%2$s\\n\\n%3$s"</string>
+    <string name="message_update_available_details">"Uma nova versão do TV Bela está disponível no GitHub.\\nVersão atual: v%1$s → Nova versão: v%2$s\\n\\n%3$s"</string>
     <string name="message_update_changelog">"Registro de alterações — v%1$s"</string>
     <string name="message_update_current">"Você está atualizado (v%1$s)"</string>
     <string name="message_update_downloading">"Baixando atualização v%1$s…"</string>
@@ -376,7 +376,7 @@
     <string name="message_use_arrows_to_move">"Use as setas para mover · OK ao concluir"</string>
     <string name="message_warning_manual_debloat_lists_all_system_apps_ins">"AVISO: A Limpeza Manual lista TODOS os aplicativos do sistema instalados na sua TV.\\n\\n• Desative pacotes apenas se souber exatamente o que está fazendo.\\n• Desativar serviços principais do sistema Android, serviços de entrada/sintonizador da TV ou pacotes de Configurações pode comprometer entradas HDMI, Wi-Fi, controle remoto ou causar um bootloop.\\n\\nContinuar por sua conta e risco?"</string>
     <string name="message_write_secure_settings_and_all_launcher_permissio">"WRITE_SECURE_SETTINGS e todas as permissões do launcher estão ativas agora, e o ADB (porta 5555) foi fechado para sua segurança.\\n\\nDica: Para segurança máxima, você também pode selecionar “Revogar autorizações de depuração USB” nas Opções do Desenvolvedor."</string>
-    <string name="message_your_current_tvos_launcher_settings_have_been_sa">"Suas configurações atuais do tvOS Launcher foram salvas em:\\n\\n%1$s"</string>
+    <string name="message_your_current_tvos_launcher_settings_have_been_sa">"Suas configurações atuais do TV Bela foram salvas em:\\n\\n%1$s"</string>
     <string name="network_no_internet">"Sem internet"</string>
     <string name="network_offline">"Offline"</string>
     <string name="network_online">"Online"</string>
@@ -384,7 +384,7 @@
     <string name="news_age_minutes">"há %1$s min"</string>
     <string name="news_age_now">"Agora mesmo"</string>
     <string name="news_age_yesterday">"Ontem"</string>
-    <string name="power_service_desc">"Permite que o tvOS Launcher da techgenius remapeie botões do controle remoto, abra a sobreposição do Painel de Controle sobre qualquer aplicativo, coloque a TV em espera (Desligar, Temporizador) e feche aplicativos em segundo plano."</string>
+    <string name="power_service_desc">"Permite que a TV Bela remapeie botões do controle remoto, abra a sobreposição do Painel de Controle sobre qualquer aplicativo, coloque a TV em espera (Desligar, Temporizador) e feche aplicativos em segundo plano."</string>
     <string name="presentation_duplicate_id">"O slide %1$d possui um ID duplicado"</string>
     <string name="presentation_image_missing_media">"O slide de imagem está sem mídia"</string>
     <string name="presentation_invalid_duration">"A duração do slide %1$d deve estar entre 1 segundo e 24 horas"</string>
@@ -479,7 +479,7 @@
     <string name="presentation_web_playback_2db1db07">"Reprodução"</string>
     <string name="presentation_web_playlist_7af36c50">"Playlist"</string>
     <string name="presentation_web_plays_to_the_end_194589fa">"Reproduz até o fim"</string>
-    <string name="presentation_web_presentation_tvos_launcher_c959811f">"Apresentação · tvOS Launcher"</string>
+    <string name="presentation_web_presentation_tvos_launcher_c959811f">"Apresentação · TV Bela"</string>
     <string name="presentation_web_previous_slide_bfb54922">"Slide anterior"</string>
     <string name="presentation_web_remove_slide_913ae394">"Remover slide"</string>
     <string name="presentation_web_request_failed_status_d5f9abf9">"Falha na solicitação ({status})"</string>
@@ -612,10 +612,10 @@
     <string name="settings_restore_from_download">"Restaurar de Download/%1$s"</string>
     <string name="settings_restore_from_folder">"Restaurar desta pasta (%1$s)"</string>
     <string name="settings_restored_from_path">"Configurações restauradas com sucesso de:\\n%1$s"</string>
-    <string name="setup_adb_close_steps">"1. Abra Configurações da TV → Sistema → Sobre e clique 7 vezes em Número da versão para desbloquear as Opções do desenvolvedor.\\n2. Abra Configurações → Sistema → Opções do desenvolvedor e ative Depuração USB / Depuração de rede.\\n3. Volte aqui e selecione Conceder permissões agora (a porta ADB 5555 será fechada automaticamente logo após a configuração)."</string>
-    <string name="setup_adb_keep_steps">"1. Abra Configurações da TV → Sistema → Sobre e clique 7 vezes em Número da versão para desbloquear as Opções do desenvolvedor.\\n2. Abra Configurações → Sistema → Opções do desenvolvedor e ative Depuração USB / Depuração de rede.\\n3. Volte aqui e selecione Conceder permissões agora (o ADB permanecerá ativado para o CleanYourTV)."</string>
+
+
     <string name="text_12_hour">"12 horas"</string>
-    <string name="text_1_set_tvos_launcher_as_default_via_local">"1. Definir tvOS Launcher como padrão via ADB local"</string>
+
     <string name="text_24_hour">"24 horas"</string>
     <string name="text_2_disable_system_launchers_google_tv_and">"2. Desativar launchers do sistema (Google TV / Android TV / OEM)"</string>
     <string name="text_3_days">"3 dias"</string>
@@ -771,9 +771,9 @@
     <string name="text_channels">"Canais"</string>
     <string name="text_check_now">"Verificar agora ›"</string>
     <string name="text_check_permissions">"Verificar permissões"</string>
-    <string name="text_checked_items_are_currently_disabled_dis">"Os itens marcados estão DESATIVADOS no momento. Desativar o launcher padrão do sistema (ex.: Google TV Home / LauncherX + setupwraith, Android TV Home ou tela inicial OEM da TCL/Philips) força o Android a usar o tvOS Launcher ao pressionar o botão Início."</string>
+    <string name="text_checked_items_are_currently_disabled_dis">"Os itens marcados estão DESATIVADOS no momento. Desativar o launcher padrão do sistema (ex.: Google TV Home / LauncherX + setupwraith, Android TV Home ou tela inicial OEM da TCL/Philips) força o Android a usar o TV Bela ao pressionar o botão Início."</string>
     <string name="text_checking">"Verificando…"</string>
-    <string name="text_checks_github_releases_techgenius1_tvos">"Verifica o GitHub Releases (techgenius1/tvOS-Launcher) em busca do APK mais recente e instala atualizações diretamente na sua TV."</string>
+    <string name="text_checks_github_releases_techgenius1_tvos">"Verifica o GitHub Releases em busca do APK mais recente e instala atualizações diretamente na sua TV."</string>
     <string name="text_choose_a_background">"Escolher um Plano de Fundo"</string>
     <string name="text_choose_a_city">"Escolher uma Cidade…"</string>
     <string name="text_choose_a_photo_or_ambient_colour_theme_b">"Escolha uma foto ou um tema de cor ambiente atrás dos seus aplicativos."</string>
@@ -794,7 +794,7 @@
     <string name="text_choose_tv_model_6fead7">"Escolher modelo da TV…"</string>
     <string name="text_choose_tv_model_eb4b40">"Escolher modelo da TV"</string>
     <string name="text_choose_tv_model_fcb2e7">"Escolher Modelo da TV…"</string>
-    <string name="text_choose_tvos_launcher_when_asked">"Escolha tvOS Launcher quando solicitado"</string>
+    <string name="text_choose_tvos_launcher_when_asked">"Escolha TV Bela quando solicitado"</string>
     <string name="text_choose_wallpaper_folder_to_shuffle">"Escolher pasta de papéis de parede para alternar"</string>
     <string name="text_choose_which_scenes_take_turns_behind_th">"Escolha quais cenas se alternam atrás do relógio de vidro."</string>
     <string name="text_choose_your_scenes">"Escolha Suas Cenas"</string>
@@ -913,7 +913,7 @@
     <string name="text_disable">"Desativar"</string>
     <string name="text_disable_all">"Desativar tudo ›"</string>
     <string name="text_disable_all_stock_launchers">"Desativar todos os launchers originais"</string>
-    <string name="text_disable_all_stock_launchers_set_tvos_lau">"Desativar todos os launchers originais e definir o tvOS Launcher como início"</string>
+    <string name="text_disable_all_stock_launchers_set_tvos_lau">"Desativar todos os launchers originais e definir o TV Bela como início"</string>
     <string name="text_disable_anyway">"Desativar mesmo assim"</string>
     <string name="text_disable_selected">"Desativar selecionados"</string>
     <string name="text_disable_stock_tv_launchers_tcl_philips_g">"Desativar launchers originais da TV (TCL / Philips / Google TV)"</string>
@@ -955,7 +955,7 @@
     <string name="text_each_wallpaper_stays">"Cada papel de parede permanece"</string>
     <string name="text_emoji">"Emoji"</string>
     <string name="text_enable_accessibility_service_in_settings">"Ative o Serviço de Acessibilidade em Configurações para abrir o Menu de Energia do Android"</string>
-    <string name="text_enable_adb_debugging">"Ativar depuração ADB"</string>
+
     <string name="text_enable_adb_for_persistent_mode">"Ativar ADB para o Modo Persistente?"</string>
     <string name="text_enable_adb_now">"Ativar ADB agora"</string>
     <string name="text_enable_adb_switch">"Ativar ADB e alternar"</string>
@@ -968,7 +968,7 @@
     <string name="text_enable_keep_alive_348093">"Ativar Manter Ativo"</string>
     <string name="text_enable_keep_alive_5ae818">"Ativar Manter Ativo?"</string>
     <string name="text_enable_usb_network_debugging_in_develope">"Ative a Depuração USB / de Rede nas Opções do Desenvolvedor"</string>
-    <string name="text_enable_via_adb">"Ativar via ADB"</string>
+
     <string name="text_enabled">" [Ativado]"</string>
     <string name="text_enabled_in_shuffle">"Ativado no modo aleatório"</string>
     <string name="text_enabled_tap_to_disable_046b6f">" [Ativado — Toque para desativar]"</string>
@@ -992,7 +992,7 @@
     <string name="text_filter_system_apps_f2c530">"Filtrar aplicativos do sistema"</string>
     <string name="text_filter_tv_models">"Filtrar modelos de TV"</string>
     <string name="text_finish_setting_up">"Concluir configuração"</string>
-    <string name="text_fix_home_button_launch_tvos_launcher">"Corrigir botão Início (Abrir tvOS Launcher)"</string>
+    <string name="text_fix_home_button_launch_tvos_launcher">"Corrigir botão Início (Abrir TV Bela)"</string>
     <string name="text_folder_shuffle">"Aleatório de pasta"</string>
     <string name="text_football_fav_teams">"Times favoritos"</string>
     <string name="text_football_no_matches">"Nenhuma partida agendada no momento"</string>
@@ -1020,13 +1020,13 @@
     <string name="text_grant_all">"Conceder tudo ›"</string>
     <string name="text_grant_all_files_access">"Conceder acesso a todos os arquivos…"</string>
     <string name="text_grant_all_permissions_via_local_adb">"Conceder todas as permissões via ADB local"</string>
-    <string name="text_grant_permissions_close_adb_now">"Conceder permissões e fechar ADB agora"</string>
+
     <string name="text_grant_permissions_now_keep_adb_open">"Conceder permissões agora (Manter ADB aberto)"</string>
     <string name="text_grant_permissions_one_by_one_manually_th">"Conceda as permissões uma a uma manualmente nas Configurações do Android TV"</string>
     <string name="text_grant_storage_access">"Conceder acesso ao armazenamento…"</string>
     <string name="text_granting_permissions_via_local_adb_if_an">"Concedendo permissões via ADB local…\n\nSe aparecer “Permitir depuração USB?” na tela, marque “Sempre permitir” e pressione Permitir."</string>
-    <string name="text_grants_write_secure_settings_closes_port">"Concede WRITE_SECURE_SETTINGS e fecha a porta 5555 ao concluir"</string>
-    <string name="text_grants_write_secure_settings_once_to_sel">"Concede WRITE_SECURE_SETTINGS uma vez para autorreparar a Acessibilidade e fecha a porta 5555"</string>
+
+
     <string name="text_gray">"Cinza"</string>
     <string name="text_green">"Verde"</string>
     <string name="text_green_button">"Botão Verde"</string>
@@ -1043,7 +1043,7 @@
     <string name="text_home_button_fix_enabled_5232e5">"Correção do botão Início ativada."</string>
     <string name="text_home_button_fix_enabled_d7a9be">"Correção do Botão Início ativada!"</string>
     <string name="text_home_button_fix_enabled_please_also_enab">"Correção do botão Início ativada — ative também o serviço de Acessibilidade acima para interceptar a tecla Início."</string>
-    <string name="text_home_button_fix_enabled_pressing_home_wi">"Correção do botão Início ativada — pressionar Início abrirá o tvOS Launcher."</string>
+    <string name="text_home_button_fix_enabled_pressing_home_wi">"Correção do botão Início ativada — pressionar Início abrirá o TV Bela."</string>
     <string name="text_home_permissions">"INÍCIO E PERMISSÕES"</string>
     <string name="text_home_screen">"Tela inicial"</string>
     <string name="text_home_screen_search_shortcut">"Atalho de busca na tela inicial"</string>
@@ -1083,7 +1083,7 @@
     <string name="text_last_channel">"Último canal"</string>
     <string name="text_launch_automatically_on_system_boot">"Iniciar automaticamente ao ligar o sistema"</string>
     <string name="text_left">"Esquerda"</string>
-    <string name="text_let_s_set_up_tvos_launcher">"Vamos configurar o tvOS Launcher."</string>
+    <string name="text_let_s_set_up_tvos_launcher">"Vamos configurar o TV Bela."</string>
     <string name="text_link_nuvio_forks_like_nuvio_native_legac">"Vincule forks do Nuvio (como o Nuvio Native Legacy) conectados à mesma conta Nuvio. O bloco no dock exibirá Continuar Assistindo do Nuvio e a Busca abrirá os títulos neles."</string>
     <string name="text_listening">"Ouvindo…"</string>
     <string name="text_live_news_headlines">"Manchetes de notícias ao vivo"</string>
@@ -1107,9 +1107,9 @@
     <string name="text_looks_like">"Parece "</string>
     <string name="text_m">"m"</string>
     <string name="text_make_home_screen">"Definir como tela inicial"</string>
-    <string name="text_make_tvos_launcher_default_home">"Tornar o tvOS Launcher a tela inicial padrão"</string>
-    <string name="text_make_tvos_launcher_the_home_screen">"Definir o tvOS Launcher como tela inicial"</string>
-    <string name="text_make_tvos_launcher_your_home_screen">"Definir o tvOS Launcher como sua tela inicial?"</string>
+    <string name="text_make_tvos_launcher_default_home">"Tornar o TV Bela a tela inicial padrão"</string>
+    <string name="text_make_tvos_launcher_the_home_screen">"Definir o TV Bela como tela inicial"</string>
+    <string name="text_make_tvos_launcher_your_home_screen">"Definir o TV Bela como sua tela inicial?"</string>
     <string name="text_manage_system_apps_in_tv_settings">"Gerenciar aplicativos do sistema nas configurações da TV…"</string>
     <string name="text_manual_debloat_all_system_apps_22aced">"Debloat manual (Todos os apps do sistema)"</string>
     <string name="text_manual_debloat_all_system_apps_99b35c">"Debloat manual (Todos os apps do sistema)…"</string>
@@ -1131,9 +1131,9 @@
     <string name="text_mode_2_hy320_projector">"Modo 2 (HY320 / Projetor)"</string>
     <string name="text_mode_2_hy320_projector_audioservice_ir_p">"Modo 2 — HY320 / Projetor (Modo AudioService e rajada de pulso IR)"</string>
     <string name="text_mode_3_onn_tv_box_fast_release_stop_0_ex">"Modo 3 — Onn TV Box (Parada rápida ao soltar, 0 passos extras ao soltar, modo ADB e Seguro)"</string>
-    <string name="text_mode_manual_setup_without_adb">"Modo: Configuração manual (Sem ADB)"</string>
+
     <string name="text_mode_persistent_adb_setup_keep_adb_open">"Modo: Configuração ADB persistente (Manter ADB aberto)"</string>
-    <string name="text_mode_secure_auto_setup_close_adb_recomme">"Modo: Configuração automática segura e fechar ADB (Recomendado)"</string>
+
     <string name="text_models_by_system_app_similarity">"Modelos por similaridade de apps do sistema"</string>
     <string name="text_move">"Mover"</string>
     <string name="text_move_icon">"Mover ícone"</string>
@@ -1205,9 +1205,9 @@
     <string name="text_ok_to_switch_or_edit">"OK para alternar ou editar"</string>
     <string name="text_on_default">"Ativado (Padrão)"</string>
     <string name="text_on_google_tv_if_you_disable_setupwraith">"No Google TV, se você desativar o setupwraith, certifique-se de que sua rede Wi-Fi foi adicionada novamente nas Configurações de Wi-Fi."</string>
-    <string name="text_on_pressing_home_launches_tvos_launcher">"Ativado — Pressionar Início abre o tvOS Launcher"</string>
-    <string name="text_on_tcl_and_philips_android_11_12_tvs_the">"Em TVs TCL e Philips com Android 11/12, o firmware do fabricante frequentemente oculta a interface de Tela Inicial padrão do Android e força o launcher original ao pressionar Início. Desativar o launcher original (Opção 2) ou ativar a Correção do Botão Início (Opção 3) garante que pressionar Início sempre abra o tvOS Launcher."</string>
-    <string name="text_on_tcl_philips_and_google_tvs_oem_firmwa">"Em TVs TCL, Philips e Google TVs, o firmware do fabricante frequentemente força o launcher original ao pressionar Início. Siga os passos abaixo para que pressionar Início sempre abra o tvOS Launcher e clique em Continuar."</string>
+    <string name="text_on_pressing_home_launches_tvos_launcher">"Ativado — Pressionar Início abre o TV Bela"</string>
+    <string name="text_on_tcl_and_philips_android_11_12_tvs_the">"Em TVs TCL e Philips com Android 11/12, o firmware do fabricante frequentemente oculta a interface de Tela Inicial padrão do Android e força o launcher original ao pressionar Início. Desativar o launcher original (Opção 2) ou ativar a Correção do Botão Início (Opção 3) garante que pressionar Início sempre abra o TV Bela."</string>
+    <string name="text_on_tcl_philips_and_google_tvs_oem_firmwa">"Em TVs TCL, Philips e Google TVs, o firmware do fabricante frequentemente força o launcher original ao pressionar Início. Siga os passos abaixo para que pressionar Início sempre abra o TV Bela e clique em Continuar."</string>
     <string name="text_on_the_lock_screen_only_clock_date_and_g">"Na Tela de Bloqueio, apenas Relógio, Data e Saudação são exibidos sobre os planos de fundo selecionados. Pressionar qualquer botão do controle retorna para onde você estava antes."</string>
     <string name="text_on_this_tv">"Nesta TV"</string>
     <string name="text_one_scene_has_to_stay_on">"Uma cena precisa permanecer ativada."</string>
@@ -1257,7 +1257,7 @@
     <string name="text_play_as_soon_as_the_tv_turns_on_signage">"Reproduzir assim que a TV ligar (sinalização)"</string>
     <string name="text_play_pause">"Reproduzir / Pausar"</string>
     <string name="text_playing">"Reproduzindo"</string>
-    <string name="text_please_allow_install_unknown_apps_for_tv">"Permita \'Instalar apps desconhecidos\' para o tvOS Launcher."</string>
+    <string name="text_please_allow_install_unknown_apps_for_tv">"Permita \'Instalar apps desconhecidos\' para o TV Bela."</string>
     <string name="text_please_download_cleanyourtv_first_it_wil">"Baixe o CleanYourTV primeiro. Ele baixará a versão mais recente na pasta Download e extrairá os perfis de TV."</string>
     <string name="text_please_enable_usb_debugging_network_debu">"Ative a Depuração USB / Depuração de rede nas Opções do desenvolvedor e volte aqui para executar esta etapa."</string>
     <string name="text_popular_cities">"CIDADES POPULARES"</string>
@@ -1380,8 +1380,8 @@
     <string name="text_right">"Direita"</string>
     <string name="text_rotating_nature_scenes_with_a_glass_cloc">"Cenas da natureza alternadas com relógio de vidro e dock inferior"</string>
     <string name="text_run_first_time_setup_again">"Executar configuração inicial novamente…"</string>
-    <string name="text_run_role_home_set_home_activity">"Executar ROLE_HOME e set-home-activity ›"</string>
-    <string name="text_run_role_home_set_home_activity_over_loc">"Executar ROLE_HOME e set-home-activity via ADB local ›"</string>
+
+
     <string name="text_run_via_adb">"Executar via ADB ›"</string>
     <string name="text_running_settings_put_global_adb_enabled">"Executando settings put global adb_enabled 0 e verificando a porta 5555…"</string>
     <string name="text_s_active_s_found" formatted="false">"%s ativos / %s encontrados ›"</string>
@@ -1419,7 +1419,7 @@
     <string name="text_secure_mode_selected_adb_will_grant_writ">"Modo Seguro selecionado — O ADB concederá WRITE_SECURE_SETTINGS e fechará a porta 5555 após o pareamento."</string>
     <string name="text_secure_mode_write_secure_settings_close">"Modo Seguro — WRITE_SECURE_SETTINGS e fechar ADB (Recomendado)"</string>
     <string name="text_secure_setup_adb">"Configuração Segura (ADB)"</string>
-    <string name="text_security_note_keep_alive_is_enabled_by_d">"Nota de segurança: Manter Ativo é ativado por padrão. No Modo Seguro, o tvOS Launcher usa WRITE_SECURE_SETTINGS para restaurar a Acessibilidade diretamente no processo sem usar o ADB (mesmo se o ADB estiver ativado na TV). No Modo ADB Persistente, o Manter Ativo também pode usar o ADB local na porta 5555."</string>
+    <string name="text_security_note_keep_alive_is_enabled_by_d">"Nota de segurança: Manter Ativo é ativado por padrão. No Modo Seguro, o TV Bela usa WRITE_SECURE_SETTINGS para restaurar a Acessibilidade diretamente no processo sem usar o ADB (mesmo se o ADB estiver ativado na TV). No Modo ADB Persistente, o Manter Ativo também pode usar o ADB local na porta 5555."</string>
     <string name="text_select_a_folder_and_enable_or_disable_in">"Selecione uma pasta e ative ou desative papéis de parede individuais dentro dela"</string>
     <string name="text_select_a_usage_mode_for_permissions_butt">"Selecione um modo de uso para permissões (Acessibilidade do Mapeador de Botões, Continuar Assistindo e Wi-Fi). Escolha UM modo de uso abaixo:"</string>
     <string name="text_select_all_none">"Selecionar tudo / nenhum"</string>
@@ -1445,7 +1445,7 @@
     <string name="text_set_manually">"Definir manualmente"</string>
     <string name="text_set_png_cutout">"Definir (recorte PNG) ›"</string>
     <string name="text_setting_default_launcher">"Definindo launcher padrão…"</string>
-    <string name="text_setting_role_home_and_default_home_activ">"Definindo ROLE_HOME e atividade inicial padrão via ADB local…"</string>
+
     <string name="text_settings_602_scan_641">"Configurações (#602 · Scan 641)"</string>
     <string name="text_settings_backed_up">"Backup das Configurações realizado"</string>
     <string name="text_settings_button">"Botão Configurações"</string>
@@ -1479,12 +1479,12 @@
     <string name="text_smaller_more_compact_dock">"Dock menor e mais compacto"</string>
     <string name="text_sound">"Som"</string>
     <string name="text_sources_input_602_scan_757">"Fontes / Entrada (#602 · Scan 757)"</string>
-    <string name="text_standard_apple_tvos_dock_size">"Tamanho padrão do dock Apple tvOS"</string>
+    <string name="text_standard_apple_tvos_dock_size">"Tamanho padrão do dock"</string>
     <string name="text_start">"Iniciar ›"</string>
     <string name="text_start_with_the_tv">"Iniciar com a TV"</string>
     <string name="text_startup_keep_alive">"INICIALIZAÇÃO E MANTER ATIVO"</string>
     <string name="text_step_1_complete_default_home_launcher_se">"Etapa 1 concluída: launcher inicial padrão definido via ADB!"</string>
-    <string name="text_step_1_set_tvos_launcher_as_default_via">"Etapa 1: Definir tvOS Launcher como padrão via ADB local"</string>
+
     <string name="text_step_2_disable_system_launchers_google_t">"Etapa 2: Desativar launchers do sistema (Google TV / Android TV / OEM)"</string>
     <string name="text_step_3_fix_home_button_via_accessibility">"Etapa 3: Corrigir botão Início via Acessibilidade (Button Mapper)"</string>
     <string name="text_step_4_open_android_system_home_settings">"Etapa 4: Abrir configurações de início do sistema Android"</string>
@@ -1515,8 +1515,8 @@
     <string name="text_teal">"Azul-petróleo"</string>
     <string name="text_temperature">"Temperatura"</string>
     <string name="text_that_pin_doesn_t_match_the_one_on_the_tv">"Esse PIN não corresponde ao da TV."</string>
-    <string name="text_the_home_button_on_the_remote_will_open">"O botão Início no controle remoto abrirá o tvOS Launcher."</string>
-    <string name="text_the_home_button_opens_tvos_launcher">"O botão Início abre o tvOS Launcher"</string>
+    <string name="text_the_home_button_on_the_remote_will_open">"O botão Início no controle remoto abrirá o TV Bela."</string>
+    <string name="text_the_home_button_opens_tvos_launcher">"O botão Início abre o TV Bela"</string>
     <string name="text_this_resets_look_scenes_clock_and_langua">"Isso redefine as configurações de visual, cenas, relógio e idioma para os padrões."</string>
     <string name="text_this_tv_does_not_have_a_built_in_accessi">"Esta TV não possui uma tela integrada de Configurações de Acessibilidade. Você pode ativar o serviço Button Mapper e Painel de Controle automaticamente via ADB local."</string>
     <string name="text_this_tv_s_settings_have_no_switch_for_th">"As configurações desta TV não têm um botão para essa permissão. Quem configurou a TV pode ativá-la uma vez de um computador na mesma rede:\\n\\n"</string>
@@ -1552,12 +1552,12 @@
     <string name="text_tv_input_source">"Entrada / Fonte da TV"</string>
     <string name="text_tv_model_matched">"Modelo de TV correspondido"</string>
     <string name="text_tv_speakers">"Alto-falantes da TV"</string>
-    <string name="text_tvos_launcher_will_launch_immediately_on">"O tvOS Launcher será iniciado imediatamente ao ligar o sistema."</string>
-    <string name="text_tvos_launcher_works_best_as_the_home_scr">"O tvOS Launcher funciona melhor como tela inicial. Permita isso uma vez; o que esta TV não suportar será ignorado."</string>
+    <string name="text_tvos_launcher_will_launch_immediately_on">"O TV Bela será iniciado imediatamente ao ligar o sistema."</string>
+    <string name="text_tvos_launcher_works_best_as_the_home_scr">"O TV Bela funciona melhor como tela inicial. Permita isso uma vez; o que esta TV não suportar será ignorado."</string>
     <string name="text_unexpected_server_error">"Erro inesperado do servidor"</string>
     <string name="text_uninstall_3fd78c">"Desinstalar"</string>
     <string name="text_uninstall_f2f89e">"DESINSTALAR"</string>
-    <string name="text_uninstall_tvos_launcher">"Desinstalar tvOS Launcher"</string>
+    <string name="text_uninstall_tvos_launcher">"Desinstalar TV Bela"</string>
     <string name="text_universal_shortcut_actions">"AÇÕES DE ATALHO UNIVERSAIS"</string>
     <string name="text_unsupported_playback_command">"Comando de reprodução não suportado"</string>
     <string name="text_up">"Cima"</string>
@@ -1636,7 +1636,7 @@
     <string name="text_zoom">"Zoom"</string>
     <string name="text_zoom_in">"Aumentar zoom"</string>
     <string name="text_zoom_out">"Diminuir zoom"</string>
-    <string name="uninstall_restore_permissions_explanation">"Antes de desinstalar o tvOS Launcher:\n\n1. Recarregar / reativar todos os aplicativos removidos e launchers do sistema desativados para que sua TV tenha uma tela inicial padrão funcional.\n2. Revogar automaticamente todas as permissões especiais do tvOS Launcher (Acessibilidade, Manter Ativo, função de Início Padrão) para que o Android possa desinstalar corretamente.\n3. Abrir a tela de desinstalação de aplicativos do Android para o tvOS Launcher.\n\nComo deseja prosseguir?"</string>
+    <string name="uninstall_restore_permissions_explanation">"Antes de desinstalar o TV Bela:\n\n1. Recarregar / reativar todos os aplicativos removidos e launchers do sistema desativados para que sua TV tenha uma tela inicial padrão funcional.\n2. Revogar automaticamente todas as permissões especiais do TV Bela (Acessibilidade, Manter Ativo, função de Início Padrão) para que o Android possa desinstalar corretamente.\n3. Abrir a tela de desinstalação de aplicativos do Android para o TV Bela.\n\nComo deseja prosseguir?"</string>
     <string name="unit_hour_one">"hora"</string>
     <string name="unit_hour_other">"horas"</string>
     <string name="unit_minute_one">"minuto"</string>

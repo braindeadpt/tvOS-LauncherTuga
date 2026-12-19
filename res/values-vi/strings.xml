@@ -7,7 +7,7 @@
     <string name="cinema_failed_detail">Không thể tải lịch chiếu phim. Vui lòng thử lại.</string>
     <string name="cinema_trailer">Đoạn giới thiệu</string>
     <string name="cinema_trailer_error">Không thể phát đoạn giới thiệu.</string>
-    <string name="power_service_desc">Cho phép tvOS Launcher của techgenius gán lại nút remote, mở Bảng điều khiển nổi trên ứng dụng khác, đưa TV vào chế độ ngủ (Tắt nguồn, Hẹn giờ ngủ) và đóng ứng dụng chạy nền.</string>
+    <string name="power_service_desc">Cho phép TV Bela gán lại nút remote, mở Bảng điều khiển nổi trên ứng dụng khác, đưa TV vào chế độ ngủ (Tắt nguồn, Hẹn giờ ngủ) và đóng ứng dụng chạy nền.</string>
     <string name="button_remap_removed" formatted="false">"Đã xóa gán nút cho %1$s."</string>
     <string name="control_item_ambient" formatted="false">"Chế độ không gian / Màn hình khóa"</string>
     <string name="control_item_audio" formatted="false">"Đầu ra âm thanh"</string>
@@ -66,7 +66,7 @@
     <string name="folder_select_shuffle_count" formatted="false">"Chọn thư mục này và phát ngẫu nhiên (%1$s ảnh)"</string>
     <string name="folder_shuffle_enabled" formatted="false">"Đã bật hình nền ngẫu nhiên từ thư mục: %1$s"</string>
     <string name="football_favorite_team_added" formatted="false">"Đã thêm đội yêu thích: %1$s"</string>
-    <string name="language_option_description" formatted="false">"Sử dụng tvOS Launcher bằng tiếng Việt"</string>
+    <string name="language_option_description" formatted="false">"Sử dụng TV Bela bằng tiếng Việt"</string>
     <string name="language_option_title" formatted="false">"Tiếng Việt"</string>
     <string name="launcher_desc_amazon_fire_os_home_button_interceptor" formatted="false">"Bộ chặn nút Home của Amazon Fire OS"</string>
     <string name="launcher_desc_amazon_oem_tv_home_screen" formatted="false">"Màn hình chính TV OEM Amazon"</string>
@@ -127,8 +127,8 @@
     <string name="message_security_warning_keep_alive_monitors_and_restore" formatted="false">"⚠️ Cảnh báo bảo mật:\n\nDuy trì hoạt động theo dõi và khôi phục các quyền nếu TV tắt chúng ở chế độ nền.\n\nNếu không có WRITE_SECURE_SETTINGS, Duy trì hoạt động yêu cầu Gỡ lỗi qua mạng (ADB trên cổng 5555) luôn bật trên mạng gia đình. Để bảo mật hơn, trước tiên hãy chạy Ghép nối / Sửa chữa ADB trong Chế độ an toàn để cấp WRITE_SECURE_SETTINGS và có thể đóng cổng 5555.\n\nVẫn bật Duy trì hoạt động?"</string>
     <string name="message_selected_tv_files_missing_1_s_download_cleanyour" formatted="false">"⚠️ Thiếu file của TV đã chọn (%1$s) — Hãy tải lại CleanYourTV"</string>
     <string name="message_sleep_off_in_minutes" formatted="false">"Tắt sau %1$s phút"</string>
-    <string name="message_this_runs_settings_put_global_adb_enabled_0_over" formatted="false">"Thao tác này chạy 'settings put global adb_enabled 0' qua ADB cục bộ và xác minh cổng 5555 đã đóng trên mạng gia đình.\n\nNếu đã được cấp WRITE_SECURE_SETTINGS, tvOS Launcher sẽ tiếp tục sửa quyền Trợ năng ngay trong tiến trình mà không cần ADB!\n\nMẹo: Để bảo mật tối đa, bạn cũng có thể mở Tùy chọn nhà phát triển và chọn 'Thu hồi ủy quyền gỡ lỗi USB'."</string>
-    <string name="message_update_available_details" formatted="false">"Đã có phiên bản tvOS Launcher mới trên GitHub.\nPhiên bản hiện tại: v%1$s  →  Phiên bản mới: v%2$s\n\n%3$s"</string>
+    <string name="message_this_runs_settings_put_global_adb_enabled_0_over" formatted="false">"Thao tác này chạy 'settings put global adb_enabled 0' qua ADB cục bộ và xác minh cổng 5555 đã đóng trên mạng gia đình.\n\nNếu đã được cấp WRITE_SECURE_SETTINGS, TV Bela sẽ tiếp tục sửa quyền Trợ năng ngay trong tiến trình mà không cần ADB!\n\nMẹo: Để bảo mật tối đa, bạn cũng có thể mở Tùy chọn nhà phát triển và chọn 'Thu hồi ủy quyền gỡ lỗi USB'."</string>
+    <string name="message_update_available_details" formatted="false">"Đã có phiên bản TV Bela mới trên GitHub.\nPhiên bản hiện tại: v%1$s → Phiên bản mới: v%2$s\n\n%3$s"</string>
     <string name="message_update_changelog" formatted="false">"Các thay đổi — v%1$s"</string>
     <string name="message_update_current" formatted="false">"Bạn đang dùng phiên bản mới nhất (v%1$s)"</string>
     <string name="message_update_downloading" formatted="false">"Đang tải bản cập nhật v%1$s…"</string>
@@ -136,7 +136,7 @@
     <string name="message_use_arrows_to_move" formatted="false">"Dùng phím mũi tên để di chuyển · OK khi xong"</string>
     <string name="message_warning_manual_debloat_lists_all_system_apps_ins" formatted="false">"CẢNH BÁO: Tinh gọn thủ công liệt kê TẤT CẢ ứng dụng hệ thống đã cài trên TV.\n\n• Chỉ vô hiệu hóa gói khi bạn biết rõ mình đang làm gì.\n• Vô hiệu hóa dịch vụ hệ thống cốt lõi của Android, dịch vụ đầu vào/bộ thu TV hoặc các gói Cài đặt có thể làm hỏng đầu vào HDMI, Wi-Fi, điều khiển từ xa hoặc gây vòng lặp khởi động.\n\nBạn có muốn tiếp tục và tự chịu rủi ro?"</string>
     <string name="message_write_secure_settings_and_all_launcher_permissio" formatted="false">"WRITE_SECURE_SETTINGS và mọi quyền của launcher đã có hiệu lực; ADB (cổng 5555) đã được đóng để bảo vệ bạn.\n\nMẹo: Để bảo mật tối đa, bạn cũng có thể chọn “Thu hồi ủy quyền gỡ lỗi USB” trong Tùy chọn nhà phát triển."</string>
-    <string name="message_your_current_tvos_launcher_settings_have_been_sa" formatted="false">"Đã lưu cài đặt tvOS Launcher hiện tại vào:\n\n%1$s"</string>
+    <string name="message_your_current_tvos_launcher_settings_have_been_sa" formatted="false">"Đã lưu cài đặt TV Bela hiện tại vào:\n\n%1$s"</string>
     <string name="network_no_internet" formatted="false">"Không có Internet"</string>
     <string name="network_offline" formatted="false">"Ngoại tuyến"</string>
     <string name="network_online" formatted="false">"Trực tuyến"</string>
@@ -229,12 +229,12 @@
     <string name="settings_restore_from_download" formatted="false">"Khôi phục từ Download/%1$s"</string>
     <string name="settings_restore_from_folder" formatted="false">"Khôi phục từ thư mục này (%1$s)"</string>
     <string name="settings_restored_from_path" formatted="false">"Đã khôi phục cài đặt thành công từ:\n%1$s"</string>
-    <string name="setup_adb_close_steps" formatted="false">"1. Mở Cài đặt TV → Hệ thống → Giới thiệu và nhấn Số bản dựng 7 lần để mở Tùy chọn nhà phát triển.\n2. Mở Cài đặt → Hệ thống → Tùy chọn nhà phát triển và bật Gỡ lỗi USB / Gỡ lỗi mạng.\n3. Quay lại đây và chọn Cấp quyền ngay (cổng ADB 5555 sẽ tự đóng ngay sau khi thiết lập)."</string>
-    <string name="setup_adb_keep_steps" formatted="false">"1. Mở Cài đặt TV → Hệ thống → Giới thiệu và nhấn Số bản dựng 7 lần để mở Tùy chọn nhà phát triển.\n2. Mở Cài đặt → Hệ thống → Tùy chọn nhà phát triển và bật Gỡ lỗi USB / Gỡ lỗi mạng.\n3. Quay lại đây và chọn Cấp quyền ngay (ADB sẽ tiếp tục được bật cho CleanYourTV)."</string>
+
+
     <string name="status_off" formatted="false">"Tắt"</string>
     <string name="status_on" formatted="false">"Bật"</string>
     <string name="text_12_hour" formatted="false">"12 giờ"</string>
-    <string name="text_1_set_tvos_launcher_as_default_via_local" formatted="false">"1. Đặt tvOS Launcher làm launcher mặc định qua ADB cục bộ"</string>
+
     <string name="text_24_hour" formatted="false">"24 giờ"</string>
     <string name="text_2_disable_system_launchers_google_tv_and" formatted="false">"2. Vô hiệu hóa launcher hệ thống (Google TV / Android TV / OEM)"</string>
     <string name="text_3_days" formatted="false">"3 ngày"</string>
@@ -393,9 +393,9 @@
     <string name="text_check_for_updates" formatted="false">"Kiểm tra cập nhật"</string>
     <string name="text_check_now" formatted="false">"Kiểm tra ngay ›"</string>
     <string name="text_check_permissions" formatted="false">"Kiểm tra quyền"</string>
-    <string name="text_checked_items_are_currently_disabled_dis" formatted="false">"Các mục được đánh dấu hiện đã bị VÔ HIỆU HÓA. Vô hiệu hóa launcher gốc của hệ thống (ví dụ: Google TV Home / LauncherX + setupwraith, Android TV Home hoặc TCL/Philips OEM Home) buộc Android dùng tvOS Launcher khi nhấn phím Home."</string>
+    <string name="text_checked_items_are_currently_disabled_dis" formatted="false">"Các mục được đánh dấu hiện đã bị VÔ HIỆU HÓA. Vô hiệu hóa launcher gốc của hệ thống (ví dụ: Google TV Home / LauncherX + setupwraith, Android TV Home hoặc TCL/Philips OEM Home) buộc Android dùng TV Bela khi nhấn phím Home."</string>
     <string name="text_checking" formatted="false">"Đang kiểm tra…"</string>
-    <string name="text_checks_github_releases_techgenius1_tvos" formatted="false">"Kiểm tra GitHub Releases (techgenius1/tvOS-Launcher) để tìm APK mới nhất và cài đặt bản cập nhật trực tiếp trên TV."</string>
+    <string name="text_checks_github_releases_techgenius1_tvos" formatted="false">"Kiểm tra GitHub Releases để tìm APK mới nhất và cài đặt bản cập nhật trực tiếp trên TV."</string>
     <string name="text_choose_a_background" formatted="false">"Chọn nền"</string>
     <string name="text_choose_a_city" formatted="false">"Chọn thành phố…"</string>
     <string name="text_choose_a_photo_or_ambient_colour_theme_b" formatted="false">"Chọn ảnh hoặc chủ đề màu không gian làm nền sau các ứng dụng."</string>
@@ -416,7 +416,7 @@
     <string name="text_choose_tv_model_6fead7" formatted="false">"Chọn mẫu TV…"</string>
     <string name="text_choose_tv_model_eb4b40" formatted="false">"Chọn mẫu TV"</string>
     <string name="text_choose_tv_model_fcb2e7" formatted="false">"Chọn mẫu TV…"</string>
-    <string name="text_choose_tvos_launcher_when_asked" formatted="false">"Chọn tvOS Launcher khi được hỏi"</string>
+    <string name="text_choose_tvos_launcher_when_asked" formatted="false">"Chọn TV Bela khi được hỏi"</string>
     <string name="text_choose_wallpaper_folder_to_shuffle" formatted="false">"Chọn thư mục để xáo trộn hình nền"</string>
     <string name="text_choose_which_scenes_take_turns_behind_th" formatted="false">"Chọn các cảnh luân phiên phía sau đồng hồ kính."</string>
     <string name="text_choose_your_scenes" formatted="false">"Chọn cảnh của bạn"</string>
@@ -542,7 +542,7 @@
     <string name="text_disable" formatted="false">"Vô hiệu hóa"</string>
     <string name="text_disable_all" formatted="false">"Vô hiệu hóa tất cả ›"</string>
     <string name="text_disable_all_stock_launchers" formatted="false">"Vô hiệu hóa tất cả launcher gốc"</string>
-    <string name="text_disable_all_stock_launchers_set_tvos_lau" formatted="false">"Vô hiệu hóa tất cả launcher gốc &amp; Đặt tvOS Launcher làm Màn hình chính"</string>
+    <string name="text_disable_all_stock_launchers_set_tvos_lau" formatted="false">"Vô hiệu hóa tất cả launcher gốc &amp; Đặt TV Bela làm Màn hình chính"</string>
     <string name="text_disable_anyway" formatted="false">"Vẫn vô hiệu hóa"</string>
     <string name="text_disable_selected" formatted="false">"Vô hiệu hóa mục đã chọn"</string>
     <string name="text_disable_stock_tv_launchers_tcl_philips_g" formatted="false">"Vô hiệu hóa launcher TV gốc (TCL / Philips / Google TV)"</string>
@@ -581,7 +581,7 @@
     <string name="text_each_wallpaper_stays" formatted="false">"Thời gian mỗi hình nền"</string>
     <string name="text_emoji" formatted="false">"Emoji"</string>
     <string name="text_enable_accessibility_service_in_settings" formatted="false">"Bật Dịch vụ trợ năng trong Cài đặt để mở Menu nguồn Android"</string>
-    <string name="text_enable_adb_debugging" formatted="false">"Bật gỡ lỗi ADB"</string>
+
     <string name="text_enable_adb_for_persistent_mode" formatted="false">"Bật ADB cho Chế độ ADB thường trực?"</string>
     <string name="text_enable_adb_now" formatted="false">"Bật ADB ngay"</string>
     <string name="text_enable_adb_switch" formatted="false">"Bật ADB &amp; Chuyển chế độ"</string>
@@ -594,7 +594,7 @@
     <string name="text_enable_keep_alive_348093" formatted="false">"Bật duy trì hoạt động"</string>
     <string name="text_enable_keep_alive_5ae818" formatted="false">"Bật duy trì hoạt động?"</string>
     <string name="text_enable_usb_network_debugging_in_develope" formatted="false">"Bật Gỡ lỗi USB / Mạng trong Tùy chọn nhà phát triển"</string>
-    <string name="text_enable_via_adb" formatted="false">"Bật qua ADB"</string>
+
     <string name="text_enabled" formatted="false">" [Đã bật]"</string>
     <string name="text_enabled_in_shuffle" formatted="false">"Đã bật khi xáo trộn"</string>
     <string name="text_enabled_tap_to_disable_046b6f" formatted="false">" [Đã bật — Nhấn để vô hiệu hóa]"</string>
@@ -618,7 +618,7 @@
     <string name="text_filter_system_apps_f2c530" formatted="false">"Lọc ứng dụng hệ thống"</string>
     <string name="text_filter_tv_models" formatted="false">"Lọc mẫu TV"</string>
     <string name="text_finish_setting_up" formatted="false">"Hoàn tất thiết lập"</string>
-    <string name="text_fix_home_button_launch_tvos_launcher" formatted="false">"Sửa nút Home (Mở tvOS Launcher)"</string>
+    <string name="text_fix_home_button_launch_tvos_launcher" formatted="false">"Sửa nút Home (Mở TV Bela)"</string>
     <string name="text_folder_shuffle" formatted="false">"Xáo trộn ảnh trong thư mục"</string>
     <string name="text_football_fav_teams" formatted="false">"Đội bóng yêu thích"</string>
     <string name="text_football_loading" formatted="false">"Đang tải các trận đấu…"</string>
@@ -647,13 +647,13 @@
     <string name="text_grant_all" formatted="false">"Cấp mọi quyền ›"</string>
     <string name="text_grant_all_files_access" formatted="false">"Cấp quyền truy cập mọi tệp…"</string>
     <string name="text_grant_all_permissions_via_local_adb" formatted="false">"Cấp mọi quyền qua ADB cục bộ"</string>
-    <string name="text_grant_permissions_close_adb_now" formatted="false">"Cấp quyền &amp; đóng ADB ngay"</string>
+
     <string name="text_grant_permissions_now_keep_adb_open" formatted="false">"Cấp quyền ngay (giữ ADB mở)"</string>
     <string name="text_grant_permissions_one_by_one_manually_th" formatted="false">"Cấp thủ công từng quyền qua Cài đặt Android TV"</string>
     <string name="text_grant_storage_access" formatted="false">"Cấp quyền truy cập bộ nhớ…"</string>
     <string name="text_granting_permissions_via_local_adb_if_an" formatted="false">"Đang cấp quyền qua ADB cục bộ…\n\nNếu màn hình hiện yêu cầu “Cho phép gỡ lỗi USB?”, hãy chọn “Luôn cho phép” rồi nhấn Cho phép."</string>
-    <string name="text_grants_write_secure_settings_closes_port" formatted="false">"Cấp WRITE_SECURE_SETTINGS &amp; đóng cổng 5555 khi hoàn tất"</string>
-    <string name="text_grants_write_secure_settings_once_to_sel" formatted="false">"Cấp WRITE_SECURE_SETTINGS một lần để tự khôi phục Trợ năng, rồi đóng cổng 5555"</string>
+
+
     <string name="text_gray" formatted="false">"Xám"</string>
     <string name="text_green" formatted="false">"Xanh lá"</string>
     <string name="text_green_button" formatted="false">"Nút xanh lá"</string>
@@ -670,7 +670,7 @@
     <string name="text_home_button_fix_enabled_5232e5" formatted="false">"Đã bật sửa lỗi nút Home."</string>
     <string name="text_home_button_fix_enabled_d7a9be" formatted="false">"Đã bật sửa lỗi nút Home!"</string>
     <string name="text_home_button_fix_enabled_please_also_enab" formatted="false">"Đã bật sửa lỗi nút Home — hãy bật thêm dịch vụ Trợ năng ở trên để ứng dụng có thể xử lý phím Home."</string>
-    <string name="text_home_button_fix_enabled_pressing_home_wi" formatted="false">"Đã bật sửa lỗi nút Home — nhấn Home sẽ mở tvOS Launcher."</string>
+    <string name="text_home_button_fix_enabled_pressing_home_wi" formatted="false">"Đã bật sửa lỗi nút Home — nhấn Home sẽ mở TV Bela."</string>
     <string name="text_home_permissions" formatted="false">"MÀN HÌNH CHÍNH &amp; QUYỀN"</string>
     <string name="text_home_screen" formatted="false">"Màn hình chính"</string>
     <string name="text_home_screen_search_shortcut" formatted="false">"Lối tắt tìm kiếm trên màn hình chính"</string>
@@ -713,7 +713,7 @@
     <string name="text_last_channel" formatted="false">"Quay lại kênh vừa xem"</string>
     <string name="text_launch_automatically_on_system_boot" formatted="false">"Tự mở khi hệ thống khởi động"</string>
     <string name="text_left" formatted="false">"Trái"</string>
-    <string name="text_let_s_set_up_tvos_launcher" formatted="false">"Hãy thiết lập tvOS Launcher."</string>
+    <string name="text_let_s_set_up_tvos_launcher" formatted="false">"Hãy thiết lập TV Bela."</string>
     <string name="text_link_nuvio_forks_like_nuvio_native_legac" formatted="false">"Liên kết các bản fork của Nuvio (như Nuvio Native Legacy) đăng nhập cùng tài khoản Nuvio. Ô ứng dụng trên Dock sẽ hiển thị danh sách Tiếp tục xem của Nuvio, và Tìm kiếm sẽ mở phim, chương trình trong các ứng dụng đó."</string>
     <string name="text_listening" formatted="false">"Đang nghe…"</string>
     <string name="text_live_cricket_scores" formatted="false">"Tỷ số cricket trực tiếp"</string>
@@ -737,9 +737,9 @@
     <string name="text_looks_like" formatted="false">"Vị trí ước tính: "</string>
     <string name="text_m" formatted="false">"ph"</string>
     <string name="text_make_home_screen" formatted="false">"Đặt làm màn hình chính"</string>
-    <string name="text_make_tvos_launcher_default_home" formatted="false">"Đặt tvOS Launcher làm launcher mặc định"</string>
-    <string name="text_make_tvos_launcher_the_home_screen" formatted="false">"Đặt tvOS Launcher làm màn hình chính"</string>
-    <string name="text_make_tvos_launcher_your_home_screen" formatted="false">"Đặt tvOS Launcher làm màn hình chính?"</string>
+    <string name="text_make_tvos_launcher_default_home" formatted="false">"Đặt TV Bela làm launcher mặc định"</string>
+    <string name="text_make_tvos_launcher_the_home_screen" formatted="false">"Đặt TV Bela làm màn hình chính"</string>
+    <string name="text_make_tvos_launcher_your_home_screen" formatted="false">"Đặt TV Bela làm màn hình chính?"</string>
     <string name="text_manage_system_apps_in_tv_settings" formatted="false">"Quản lý ứng dụng hệ thống trong cài đặt TV…"</string>
     <string name="text_manual_debloat_all_system_apps_22aced" formatted="false">"Dọn ứng dụng thủ công (mọi ứng dụng hệ thống)"</string>
     <string name="text_manual_debloat_all_system_apps_99b35c" formatted="false">"Dọn ứng dụng thủ công (mọi ứng dụng hệ thống)…"</string>
@@ -761,9 +761,9 @@
     <string name="text_mode_2_hy320_projector" formatted="false">"Chế độ 2 (HY320 / Máy chiếu)"</string>
     <string name="text_mode_2_hy320_projector_audioservice_ir_p" formatted="false">"Chế độ 2 — HY320 / Máy chiếu (AudioService &amp; chế độ chùm xung hồng ngoại)"</string>
     <string name="text_mode_3_onn_tv_box_fast_release_stop_0_ex" formatted="false">"Chế độ 3 — Onn TV Box (dừng nhanh khi nhả nút, không tăng/giảm thêm khi nhả, chế độ ADB &amp; an toàn)"</string>
-    <string name="text_mode_manual_setup_without_adb" formatted="false">"Chế độ: Thiết lập thủ công (không dùng ADB)"</string>
+
     <string name="text_mode_persistent_adb_setup_keep_adb_open" formatted="false">"Chế độ: Thiết lập ADB thường trực (giữ ADB mở)"</string>
-    <string name="text_mode_secure_auto_setup_close_adb_recomme" formatted="false">"Chế độ: Tự thiết lập an toàn &amp; đóng ADB (khuyên dùng)"</string>
+
     <string name="text_models_by_system_app_similarity" formatted="false">"Mẫu TV theo độ tương đồng ứng dụng hệ thống"</string>
     <string name="text_move" formatted="false">"Di chuyển"</string>
     <string name="text_move_icon" formatted="false">"Di chuyển biểu tượng"</string>
@@ -838,9 +838,9 @@
     <string name="text_ok_to_switch_or_edit" formatted="false">"Nhấn OK để chuyển hoặc chỉnh sửa"</string>
     <string name="text_on_default" formatted="false">"Bật (mặc định)"</string>
     <string name="text_on_google_tv_if_you_disable_setupwraith" formatted="false">"Trên Google TV, nếu vô hiệu hóa setupwraith, hãy bảo đảm bạn đã thêm lại mạng Wi-Fi trong Cài đặt Wi-Fi."</string>
-    <string name="text_on_pressing_home_launches_tvos_launcher" formatted="false">"Bật — Nhấn Home sẽ mở tvOS Launcher"</string>
-    <string name="text_on_tcl_and_philips_android_11_12_tvs_the" formatted="false">"Trên TV TCL và Philips chạy Android 11/12, firmware OEM thường ẩn giao diện chọn launcher mặc định của Android và buộc mở launcher gốc khi nhấn Home. Vô hiệu hóa launcher gốc (Lựa chọn 2) hoặc bật sửa lỗi nút Home (Lựa chọn 3) bảo đảm nhấn Home luôn mở tvOS Launcher."</string>
-    <string name="text_on_tcl_philips_and_google_tvs_oem_firmwa" formatted="false">"Trên TV TCL, Philips và Google TV, firmware OEM thường buộc mở launcher gốc khi nhấn Home. Làm theo các bước bên dưới để nhấn Home luôn mở tvOS Launcher, rồi nhấn Tiếp tục."</string>
+    <string name="text_on_pressing_home_launches_tvos_launcher" formatted="false">"Bật — Nhấn Home sẽ mở TV Bela"</string>
+    <string name="text_on_tcl_and_philips_android_11_12_tvs_the" formatted="false">"Trên TV TCL và Philips chạy Android 11/12, firmware OEM thường ẩn giao diện chọn launcher mặc định của Android và buộc mở launcher gốc khi nhấn Home. Vô hiệu hóa launcher gốc (Lựa chọn 2) hoặc bật sửa lỗi nút Home (Lựa chọn 3) bảo đảm nhấn Home luôn mở TV Bela."</string>
+    <string name="text_on_tcl_philips_and_google_tvs_oem_firmwa" formatted="false">"Trên TV TCL, Philips và Google TV, firmware OEM thường buộc mở launcher gốc khi nhấn Home. Làm theo các bước bên dưới để nhấn Home luôn mở TV Bela, rồi nhấn Tiếp tục."</string>
     <string name="text_on_the_lock_screen_only_clock_date_and_g" formatted="false">"Màn hình khóa chỉ hiển thị đồng hồ, ngày và lời chào trên các hình nền bạn đã chọn. Nhấn bất kỳ nút nào trên điều khiển để quay lại màn hình trước đó."</string>
     <string name="text_on_this_tv" formatted="false">"Trên TV này"</string>
     <string name="text_one_photo_and_a_grid_of_app_banners" formatted="false">"Một ảnh và lưới banner ứng dụng"</string>
@@ -892,7 +892,7 @@
     <string name="text_play_as_soon_as_the_tv_turns_on_signage" formatted="false">"Phát ngay khi TV bật (biển thông tin)"</string>
     <string name="text_play_pause" formatted="false">"Phát / Tạm dừng"</string>
     <string name="text_playing" formatted="false">"Đang phát"</string>
-    <string name="text_please_allow_install_unknown_apps_for_tv" formatted="false">"Hãy cho phép 'Cài đặt ứng dụng không rõ nguồn gốc' đối với tvOS Launcher."</string>
+    <string name="text_please_allow_install_unknown_apps_for_tv" formatted="false">"Hãy cho phép 'Cài đặt ứng dụng không rõ nguồn gốc' đối với TV Bela."</string>
     <string name="text_please_enable_usb_debugging_network_debu" formatted="false">"Hãy bật Gỡ lỗi USB / Gỡ lỗi qua mạng trong Tùy chọn nhà phát triển, rồi quay lại đây để thực hiện bước này."</string>
     <string name="text_popular_cities" formatted="false">"THÀNH PHỐ PHỔ BIẾN"</string>
     <string name="text_popular_movies_and_series_on_your_stream" formatted="false">"Phim và phim bộ phổ biến trên các dịch vụ phát trực tuyến của bạn"</string>
@@ -1020,8 +1020,8 @@
     <string name="text_right" formatted="false">"Phải"</string>
     <string name="text_rotating_nature_scenes_with_a_glass_cloc" formatted="false">"Luân phiên cảnh thiên nhiên với đồng hồ kính và Dock phía dưới"</string>
     <string name="text_run_first_time_setup_again" formatted="false">"Chạy lại thiết lập ban đầu…"</string>
-    <string name="text_run_role_home_set_home_activity" formatted="false">"Chạy ROLE_HOME và set-home-activity ›"</string>
-    <string name="text_run_role_home_set_home_activity_over_loc" formatted="false">"Chạy ROLE_HOME và set-home-activity qua ADB cục bộ ›"</string>
+
+
     <string name="text_run_via_adb" formatted="false">"Chạy qua ADB ›"</string>
     <string name="text_running_settings_put_global_adb_enabled" formatted="false">"Đang chạy settings put global adb_enabled 0 và kiểm tra cổng 5555…"</string>
     <string name="text_save" formatted="false">"Lưu"</string>
@@ -1059,7 +1059,7 @@
     <string name="text_secure_mode_selected_adb_will_grant_writ" formatted="false">"Đã chọn Chế độ an toàn — ADB sẽ cấp WRITE_SECURE_SETTINGS và đóng cổng 5555 sau khi ghép nối."</string>
     <string name="text_secure_mode_write_secure_settings_close" formatted="false">"Chế độ an toàn — WRITE_SECURE_SETTINGS và đóng ADB (Khuyên dùng)"</string>
     <string name="text_secure_setup_adb" formatted="false">"Thiết lập an toàn (ADB)"</string>
-    <string name="text_security_note_keep_alive_is_enabled_by_d" formatted="false">"Lưu ý bảo mật: Duy trì hoạt động được bật mặc định. Trong Chế độ an toàn, tvOS Launcher dùng WRITE_SECURE_SETTINGS để khôi phục quyền Trợ năng ngay trong tiến trình, không dùng đến ADB (kể cả khi ADB đang bật trên TV). Trong Chế độ ADB thường trực, Duy trì hoạt động cũng có thể dùng ADB cục bộ qua cổng 5555."</string>
+    <string name="text_security_note_keep_alive_is_enabled_by_d" formatted="false">"Lưu ý bảo mật: Duy trì hoạt động được bật mặc định. Trong Chế độ an toàn, TV Bela dùng WRITE_SECURE_SETTINGS để khôi phục quyền Trợ năng ngay trong tiến trình, không dùng đến ADB (kể cả khi ADB đang bật trên TV). Trong Chế độ ADB thường trực, Duy trì hoạt động cũng có thể dùng ADB cục bộ qua cổng 5555."</string>
     <string name="text_select_a_folder_and_enable_or_disable_in" formatted="false">"Chọn thư mục rồi bật hoặc tắt từng hình nền bên trong"</string>
     <string name="text_select_a_usage_mode_for_permissions_butt" formatted="false">"Chọn chế độ sử dụng quyền (Trợ năng cho Gán nút, Tiếp tục xem và Wi-Fi). Chọn MỘT chế độ bên dưới:"</string>
     <string name="text_select_all_none" formatted="false">"Chọn tất cả / Bỏ chọn"</string>
@@ -1086,7 +1086,7 @@
     <string name="text_set_manually" formatted="false">"Đặt thủ công"</string>
     <string name="text_set_png_cutout" formatted="false">"Đặt (Ảnh PNG tách nền) ›"</string>
     <string name="text_setting_default_launcher" formatted="false">"Đang đặt launcher mặc định…"</string>
-    <string name="text_setting_role_home_and_default_home_activ" formatted="false">"Đang đặt ROLE_HOME và activity màn hình chính mặc định qua ADB cục bộ…"</string>
+
     <string name="text_settings" formatted="false">"Cài đặt"</string>
     <string name="text_settings_602_scan_641" formatted="false">"Cài đặt (#602 · Mã quét 641)"</string>
     <string name="text_settings_backed_up" formatted="false">"Đã sao lưu cài đặt"</string>
@@ -1124,12 +1124,12 @@
     <string name="text_smaller_more_compact_dock" formatted="false">"Dock nhỏ gọn hơn"</string>
     <string name="text_sound" formatted="false">"Âm thanh"</string>
     <string name="text_sources_input_602_scan_757" formatted="false">"Nguồn / Đầu vào (#602 · Mã quét 757)"</string>
-    <string name="text_standard_apple_tvos_dock_size" formatted="false">"Kích thước Dock chuẩn Apple tvOS"</string>
+    <string name="text_standard_apple_tvos_dock_size" formatted="false">"Kích thước Dock chuẩn"</string>
     <string name="text_start" formatted="false">"Bắt đầu ›"</string>
     <string name="text_start_with_the_tv" formatted="false">"Khởi động cùng TV"</string>
     <string name="text_startup_keep_alive" formatted="false">"KHỞI ĐỘNG VÀ DUY TRÌ HOẠT ĐỘNG"</string>
     <string name="text_step_1_complete_default_home_launcher_se" formatted="false">"Hoàn tất bước 1: Đã đặt launcher mặc định qua ADB!"</string>
-    <string name="text_step_1_set_tvos_launcher_as_default_via" formatted="false">"Bước 1: Đặt tvOS Launcher làm mặc định qua ADB cục bộ"</string>
+
     <string name="text_step_2_disable_system_launchers_google_t" formatted="false">"Bước 2: Vô hiệu hóa launcher hệ thống (Google TV / Android TV / OEM)"</string>
     <string name="text_step_3_fix_home_button_via_accessibility" formatted="false">"Bước 3: Sửa nút Home qua Trợ năng (Gán nút)"</string>
     <string name="text_step_4_open_android_system_home_settings" formatted="false">"Bước 4: Mở cài đặt màn hình chính của hệ thống Android"</string>
@@ -1160,8 +1160,8 @@
     <string name="text_teal" formatted="false">"Xanh mòng két"</string>
     <string name="text_temperature" formatted="false">"Nhiệt độ"</string>
     <string name="text_that_pin_doesn_t_match_the_one_on_the_tv" formatted="false">"Mã PIN đó không khớp với mã trên TV."</string>
-    <string name="text_the_home_button_on_the_remote_will_open" formatted="false">"Nút Home trên điều khiển sẽ mở tvOS Launcher."</string>
-    <string name="text_the_home_button_opens_tvos_launcher" formatted="false">"Nút Home mở tvOS Launcher"</string>
+    <string name="text_the_home_button_on_the_remote_will_open" formatted="false">"Nút Home trên điều khiển sẽ mở TV Bela."</string>
+    <string name="text_the_home_button_opens_tvos_launcher" formatted="false">"Nút Home mở TV Bela"</string>
     <string name="text_this_resets_look_scenes_clock_and_langua" formatted="false">"Thao tác này đặt lại giao diện, cảnh, đồng hồ và ngôn ngữ về mặc định."</string>
     <string name="text_this_tv_does_not_have_a_built_in_accessi" formatted="false">"TV này không có sẵn màn hình Cài đặt trợ năng. Bạn có thể tự động bật dịch vụ Gán nút và Bảng điều khiển qua ADB cục bộ."</string>
     <string name="text_this_tv_s_settings_have_no_switch_for_th" formatted="false">"Cài đặt của TV này không có công tắc cho quyền này. Người thiết lập TV có thể bật quyền một lần từ máy tính cùng mạng:\n\n"</string>
@@ -1199,12 +1199,12 @@
     <string name="text_tv_settings_32ce87" formatted="false">"Cài đặt TV"</string>
     <string name="text_tv_settings_95b137" formatted="false">"Cài đặt TV"</string>
     <string name="text_tv_speakers" formatted="false">"Loa TV"</string>
-    <string name="text_tvos_launcher_will_launch_immediately_on" formatted="false">"tvOS Launcher sẽ mở ngay khi hệ thống khởi động."</string>
-    <string name="text_tvos_launcher_works_best_as_the_home_scr" formatted="false">"tvOS Launcher hoạt động tốt nhất khi làm màn hình chính. Hãy cấp các quyền này một lần; mục nào TV không hỗ trợ sẽ được bỏ qua."</string>
+    <string name="text_tvos_launcher_will_launch_immediately_on" formatted="false">"TV Bela sẽ mở ngay khi hệ thống khởi động."</string>
+    <string name="text_tvos_launcher_works_best_as_the_home_scr" formatted="false">"TV Bela hoạt động tốt nhất khi làm màn hình chính. Hãy cấp các quyền này một lần; mục nào TV không hỗ trợ sẽ được bỏ qua."</string>
     <string name="text_unexpected_server_error" formatted="false">"Lỗi máy chủ không mong đợi"</string>
     <string name="text_uninstall_3fd78c" formatted="false">"Gỡ cài đặt"</string>
     <string name="text_uninstall_f2f89e" formatted="false">"GỠ CÀI ĐẶT"</string>
-    <string name="text_uninstall_tvos_launcher" formatted="false">"Gỡ cài đặt tvOS Launcher"</string>
+    <string name="text_uninstall_tvos_launcher" formatted="false">"Gỡ cài đặt TV Bela"</string>
     <string name="text_universal_shortcut_actions" formatted="false">"THAO TÁC LỐI TẮT CHUNG"</string>
     <string name="text_unsupported_playback_command" formatted="false">"Lệnh phát không được hỗ trợ"</string>
     <string name="text_up" formatted="false">"Lên"</string>
@@ -1354,14 +1354,14 @@
     <string name="adb_wifi_hint_connect_port">"Cổng kết nối (tự phát hiện)"</string>
     <string name="adb_wifi_hint_ip">"Địa chỉ IP (mặc định: 127.0.0.1)"</string>
     <string name="adb_wifi_hint_pair_port">"Cổng ghép nối (nhập thủ công)"</string>
-    <string name="adb_wifi_instructions">"Cách hoạt động của Tự động ghép nối ADB WiFi (Chromecast Google TV Android 14 / Android 11+):\n1. Bật Tùy chọn nhà phát triển (Cài đặt → Hệ thống → Giới thiệu → nhấn 7 lần vào Bản dựng hệ điều hành).\n2. Nhấn “Bắt đầu lớp phủ tự ghép nối →” bên dưới (mở Tùy chọn nhà phát triển cùng cửa sổ hỗ trợ nổi ở trên).\n3. BẬT Gỡ lỗi không dây → mở “Ghép nối thiết bị bằng mã ghép nối”.\n4. Giữ nguyên màn hình đó! tvOS Launcher tự phát hiện Cổng ghép nối, đọc Mã 6 chữ số ngay trên màn hình và tự động ghép nối."</string>
+    <string name="adb_wifi_instructions">"Cách hoạt động của Tự động ghép nối ADB WiFi (Chromecast Google TV Android 14 / Android 11+):\n1. Bật Tùy chọn nhà phát triển (Cài đặt → Hệ thống → Giới thiệu → nhấn 7 lần vào Bản dựng hệ điều hành).\n2. Nhấn “Bắt đầu lớp phủ tự ghép nối →” bên dưới (mở Tùy chọn nhà phát triển cùng cửa sổ hỗ trợ nổi ở trên).\n3. BẬT Gỡ lỗi không dây → mở “Ghép nối thiết bị bằng mã ghép nối”.\n4. Giữ nguyên màn hình đó! TV Bela tự phát hiện Cổng ghép nối, đọc Mã 6 chữ số ngay trên màn hình và tự động ghép nối."</string>
     <string name="adb_wifi_invalid_pair_port">"Số cổng ghép nối không hợp lệ."</string>
     <string name="adb_wifi_keypad_prompt">"Nhập mã 6 chữ số hiển thị bên phải (Nhấn Quay lại để ẩn bàn phím):"</string>
     <string name="adb_wifi_listening">"🔍 Đang dò dịch vụ ghép nối Gỡ lỗi không dây…"</string>
     <string name="adb_wifi_overlay_failed">"Không thể hiển thị lớp phủ. Vui lòng bật Trợ năng hoặc Hiển thị trên ứng dụng khác."</string>
     <string name="adb_wifi_overlay_instr_a11y">"Mở Gỡ lỗi không dây → “Ghép nối thiết bị bằng mã ghép nối”. Cổng và mã sẽ được tự động đọc."</string>
     <string name="adb_wifi_overlay_instr_keypad">"Mở Gỡ lỗi không dây → “Ghép nối thiết bị bằng mã ghép nối”. Cổng sẽ tự điền và bàn phím sẽ hiện ra."</string>
-    <string name="adb_wifi_overlay_perm_msg">"Vì Android TV đóng mã ghép nối Gỡ lỗi không dây ngay khi bạn rời Cài đặt, tvOS Launcher cần hiển thị nổi phía trên màn hình ghép nối.\n\n• Bật Dịch vụ trợ năng tvOS Launcher (Khuyên dùng): tự động đọc cổng ghép nối &amp; mã 6 chữ số mà không cần nhập.\n• Hoặc cho phép “Hiển thị trên ứng dụng khác”: phát hiện cổng ghép nối qua mDNS và hiện bàn phím nhanh ngay trên màn hình mã ghép nối."</string>
+    <string name="adb_wifi_overlay_perm_msg">"Vì Android TV đóng mã ghép nối Gỡ lỗi không dây ngay khi bạn rời Cài đặt, TV Bela cần hiển thị nổi phía trên màn hình ghép nối.\n\n• Bật Dịch vụ trợ năng TV Bela (Khuyên dùng): tự động đọc cổng ghép nối &amp; mã 6 chữ số mà không cần nhập.\n• Hoặc cho phép “Hiển thị trên ứng dụng khác”: phát hiện cổng ghép nối qua mDNS và hiện bàn phím nhanh ngay trên màn hình mã ghép nối."</string>
     <string name="adb_wifi_overlay_perm_title">"Cần quyền lớp phủ để ghép nối ADB WiFi"</string>
     <string name="adb_wifi_pair_failed_banner">"Ghép nối thất bại — hãy giữ mở “Ghép nối bằng mã” hoặc thử lại."</string>
     <string name="adb_wifi_pair_failed_msg">"Không thể ghép nối với Gỡ lỗi không dây (%1$s).\n\nHãy dùng “Bắt đầu lớp phủ tự ghép nối →” để mã ghép nối vẫn mở trên màn hình trong khi ghép nối."</string>
@@ -1471,7 +1471,7 @@
     <string name="update_manual_btn_install">"Cài đặt thủ công"</string>
     <string name="update_manual_file_hint">"Nếu TV chặn trình cài đặt trong ứng dụng, hãy mở tệp APK đã lưu ở trên bằng bất kỳ ứng dụng Quản lý tệp nào."</string>
     <string name="update_manual_installer_failed">"Lỗi trình cài đặt: %1$s"</string>
-    <string name="update_manual_perm_needed">"Bật \'Cài đặt ứng dụng không rõ nguồn gốc\' cho tvOS Launcher, sau đó quay lại đây để cài đặt."</string>
+    <string name="update_manual_perm_needed">"Bật \'Cài đặt ứng dụng không rõ nguồn gốc\' cho TV Bela, sau đó quay lại đây để cài đặt."</string>
     <string name="update_manual_saved_apk">"Tệp APK cập nhật đã được tải xuống và sẵn sàng cài đặt:\n%1$s"</string>
     <string name="update_manual_title">"Cài đặt thủ công — v%1$s"</string>
 
@@ -1586,7 +1586,7 @@
     <string name="presentation_web_playback_2db1db07">"Phát lại"</string>
     <string name="presentation_web_playlist_7af36c50">"Danh sách phát"</string>
     <string name="presentation_web_plays_to_the_end_194589fa">"Phát đến hết"</string>
-    <string name="presentation_web_presentation_tvos_launcher_c959811f">"Trình chiếu · tvOS Launcher"</string>
+    <string name="presentation_web_presentation_tvos_launcher_c959811f">"Trình chiếu · TV Bela"</string>
     <string name="presentation_web_previous_slide_bfb54922">"Trang chiếu trước"</string>
     <string name="presentation_web_remove_slide_913ae394">"Gỡ trang chiếu"</string>
     <string name="presentation_web_request_failed_status_d5f9abf9">"Yêu cầu thất bại ({status})"</string>
@@ -1669,7 +1669,7 @@
     <string name="text_s_active_s_found" formatted="false">"%s đang bật / tìm thấy %s ›"</string>
     <string name="text_yes_delete_unnecessary_files">"Có, xóa tệp không cần thiết"</string>
     <string name="text_your_selected_tv_model_s_files_in_the_do">"Các tệp của mẫu TV bạn đã chọn trong thư mục Download đã bị xóa.\\n\\nBạn có muốn tải lại CleanYourTV để tiếp tục không?"</string>
-    <string name="uninstall_restore_permissions_explanation">"Trước khi gỡ cài đặt tvOS Launcher:\\n\\n1. Tải lại / bật lại các ứng dụng đã gỡ bỏ và trình khởi chạy hệ thống đã tắt để TV có màn hình chính gốc hoạt động bình thường.\\n2. Tự động thu hồi tất cả quyền đặc biệt của tvOS Launcher (Trợ năng, Duy trì hoạt động, Màn hình chính mặc định) để Android có thể gỡ cài đặt hoàn toàn.\\n3. Mở màn hình gỡ cài đặt ứng dụng Android cho tvOS Launcher.\\n\\nBạn muốn tiếp tục như thế nào?"</string>
+    <string name="uninstall_restore_permissions_explanation">"Trước khi gỡ cài đặt TV Bela:\\n\\n1. Tải lại / bật lại các ứng dụng đã gỡ bỏ và trình khởi chạy hệ thống đã tắt để TV có màn hình chính gốc hoạt động bình thường.\\n2. Tự động thu hồi tất cả quyền đặc biệt của TV Bela (Trợ năng, Duy trì hoạt động, Màn hình chính mặc định) để Android có thể gỡ cài đặt hoàn toàn.\\n3. Mở màn hình gỡ cài đặt ứng dụng Android cho TV Bela.\\n\\nBạn muốn tiếp tục như thế nào?"</string>
     <string name="unit_row_one">"hàng"</string>
     <string name="unit_row_other">"hàng"</string>
     <string name="widget_cleanup_cleaning">"Đang dọn…"</string>
