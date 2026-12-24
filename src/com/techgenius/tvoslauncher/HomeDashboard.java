@@ -61,23 +61,19 @@ import java.util.concurrent.Executors;
  * non-app elements (Settings, More, top bar), or when the focused app has no Continue Watching items.
  *
  * Displays 4 customizable Liquid Glass widgets in one horizontal row:
- *  1. Prayer Times: Daily prayer schedule and live countdown to the next prayer.
  *  2. Football Matches: Upcoming matches, live scores, and favorite teams.
  *  3. Latest Releases: Recently released movies and TV series from streaming platforms.
  *  4. Weather: Current conditions and forecast.
- * Further optional cards: cricket, news, top media and Now in Cinemas (films in cinemas, with trailers).
+ * Further optional cards: news, top media and Now in Cinemas (films in cinemas, with trailers).
  */
 public final class HomeDashboard {
 
     private static final String PREF = "home_dashboard_prefs";
     private static final String KEY_ENABLED = "dashboard_enabled";
     private static final String KEY_SHOW_WHEN_NO_CW = "show_when_no_cw";
-    private static final String KEY_W_BIBLE = "widget_bible";
-    private static final String KEY_W_PRAYER = "widget_prayer";
     private static final String KEY_W_FOOTBALL = "widget_football";
     private static final String KEY_W_RELEASES = "widget_releases";
     private static final String KEY_W_WEATHER = "widget_weather";
-    private static final String KEY_W_CRICKET = "widget_cricket";
     private static final String KEY_W_NEWS = "widget_news";
     private static final String KEY_W_TOP_MEDIA = "widget_top_media";
     private static final String KEY_W_CINEMAS = "widget_now_in_cinemas";
@@ -85,15 +81,10 @@ public final class HomeDashboard {
     private static final String KEY_W_CALENDAR = "widget_calendar";
     private static final String KEY_W_CLEANUP = "widget_cleanup";
     private static final String KEY_WIDGET_ORDER = "widget_order";
-    private static final String KEY_ALL_DEFAULT_V2 = "widgets_all_default_v2";
-    private static final String KEY_ALL_DEFAULT_V3 = "widgets_all_default_v3";
 
-    public static final String WIDGET_BIBLE = "bible";
-    public static final String WIDGET_PRAYER = "prayer";
     public static final String WIDGET_FOOTBALL = "football";
     public static final String WIDGET_RELEASES = "releases";
     public static final String WIDGET_WEATHER = "weather";
-    public static final String WIDGET_CRICKET = "cricket";
     public static final String WIDGET_NEWS = "news";
     public static final String WIDGET_TOP_MEDIA = "top_media";
     public static final String WIDGET_CINEMAS = "now_in_cinemas";
@@ -102,8 +93,8 @@ public final class HomeDashboard {
     public static final String WIDGET_CLEANUP = "cleanup";
 
     public static final String[] DEFAULT_WIDGET_IDS = {
-        WIDGET_PRAYER, WIDGET_FOOTBALL, WIDGET_RELEASES, WIDGET_WEATHER,
-        WIDGET_CRICKET, WIDGET_NEWS, WIDGET_TOP_MEDIA, WIDGET_CINEMAS,
+        WIDGET_FOOTBALL, WIDGET_RELEASES, WIDGET_WEATHER,
+        WIDGET_NEWS, WIDGET_TOP_MEDIA, WIDGET_CINEMAS,
         WIDGET_NOTES, WIDGET_CALENDAR, WIDGET_CLEANUP
     };
 
@@ -126,41 +117,7 @@ public final class HomeDashboard {
         });
     }
 
-    private static final String KEY_PRAYER_METHOD = "prayer_method"; // Default 3 (Muslim World League)
-    private static final String KEY_PRAYER_LOC_AUTO = "prayer_loc_auto";
-    private static final String KEY_PRAYER_LOC_NAME = "prayer_loc_name";
-    private static final String KEY_PRAYER_LOC_LAT = "prayer_loc_lat";
-    private static final String KEY_PRAYER_LOC_LON = "prayer_loc_lon";
-    private static final String KEY_PRAYER_CACHE_JSON = "prayer_cache_json";
-    private static final String KEY_PRAYER_CACHE_DAY = "prayer_cache_day";
-    private static final String KEY_PRAYER_CACHE_CITY = "prayer_cache_city";
-    private static final String KEY_PRAYER_CACHE_METHOD = "prayer_cache_method";
 
-    /** Popular quick-pick cities for Prayer Times: { "City, Country", "lat", "lon" }. */
-    public static final String[][] PRAYER_POPULAR_CITIES = {
-        {"Lisboa, Portugal", "38.7223", "-9.1393"},
-        {"Porto, Portugal", "41.1579", "-8.6291"},
-        {"Istanbul, Turkey", "41.0082", "28.9784"},
-        {"Ankara, Turkey", "39.9334", "32.8597"},
-        {"Izmir, Turkey", "38.4237", "27.1428"},
-        {"Baku, Azerbaijan", "40.4093", "49.8671"},
-        {"Mecca, Saudi Arabia", "21.3891", "39.8579"},
-        {"Medina, Saudi Arabia", "24.5247", "39.5692"},
-        {"Riyadh, Saudi Arabia", "24.7136", "46.6753"},
-        {"Dubai, UAE", "25.2048", "55.2708"},
-        {"Cairo, Egypt", "30.0444", "31.2357"},
-        {"London, United Kingdom", "51.5074", "-0.1278"},
-        {"Berlin, Germany", "52.5200", "13.4050"},
-        {"Paris, France", "48.8566", "2.3522"},
-        {"New York, United States", "40.7128", "-74.0060"},
-        {"Toronto, Canada", "43.6532", "-79.3832"},
-        {"Jakarta, Indonesia", "-6.2088", "106.8456"},
-        {"Kuala Lumpur, Malaysia", "3.1390", "101.6869"},
-        {"Karachi, Pakistan", "24.8607", "67.0011"},
-        {"Dhaka, Bangladesh", "23.8103", "90.4125"},
-        {"Sarajevo, Bosnia", "43.8563", "18.4131"},
-        {"S\u00e3o Paulo, Brazil", "-23.5505", "-46.6333"}
-    };
 
     private static final String KEY_FAV_TEAMS = "football_fav_teams";
     private static final String KEY_FOOTBALL_LEAGUE = "football_league";
@@ -239,22 +196,6 @@ public final class HomeDashboard {
 
     private static SharedPreferences prefs(Context c) {
         SharedPreferences sp = c.getSharedPreferences(PREF, Context.MODE_PRIVATE);
-        if (!sp.getBoolean(KEY_ALL_DEFAULT_V2, false)) {
-            sp.edit()
-                    .putBoolean(KEY_ALL_DEFAULT_V2, true)
-                    .putBoolean(KEY_W_NEWS, true)
-                    .putBoolean(KEY_W_TOP_MEDIA, true)
-                    .apply();
-        }
-        if (!sp.getBoolean(KEY_ALL_DEFAULT_V3, false)) {
-            // Tuga fork: cricket and prayer times are irrelevant defaults for Portugal.
-            sp.edit()
-                    .putBoolean(KEY_ALL_DEFAULT_V3, true)
-                    .putBoolean(KEY_W_CRICKET, false)
-                    .putBoolean(KEY_W_PRAYER, false)
-                    .putBoolean(KEY_W_BIBLE, false)
-                    .apply();
-        }
         return sp;
     }
 
@@ -274,21 +215,9 @@ public final class HomeDashboard {
         prefs(c).edit().putBoolean(KEY_SHOW_WHEN_NO_CW, en).apply();
     }
 
-    public static boolean isWidgetBibleEnabled(Context c) {
-        return false;
-    }
 
-    public static void setWidgetBibleEnabled(Context c, boolean en) {
-        prefs(c).edit().putBoolean(KEY_W_BIBLE, false).apply();
-    }
 
-    public static boolean isWidgetPrayerEnabled(Context c) {
-        return prefs(c).getBoolean(KEY_W_PRAYER, false);
-    }
 
-    public static void setWidgetPrayerEnabled(Context c, boolean en) {
-        prefs(c).edit().putBoolean(KEY_W_PRAYER, en).apply();
-    }
 
     public static boolean isWidgetFootballEnabled(Context c) {
         return prefs(c).getBoolean(KEY_W_FOOTBALL, true);
@@ -314,13 +243,7 @@ public final class HomeDashboard {
         prefs(c).edit().putBoolean(KEY_W_WEATHER, en).apply();
     }
 
-    public static boolean isWidgetCricketEnabled(Context c) {
-        return prefs(c).getBoolean(KEY_W_CRICKET, false);
-    }
 
-    public static void setWidgetCricketEnabled(Context c, boolean en) {
-        prefs(c).edit().putBoolean(KEY_W_CRICKET, en).apply();
-    }
 
     public static boolean isWidgetNewsEnabled(Context c) {
         return prefs(c).getBoolean(KEY_W_NEWS, false);
@@ -411,12 +334,9 @@ public final class HomeDashboard {
     }
 
     public static boolean isWidgetEnabledById(Context c, String id) {
-        if (WIDGET_BIBLE.equals(id)) return isWidgetBibleEnabled(c);
-        if (WIDGET_PRAYER.equals(id)) return isWidgetPrayerEnabled(c);
         if (WIDGET_FOOTBALL.equals(id)) return isWidgetFootballEnabled(c);
         if (WIDGET_RELEASES.equals(id)) return isWidgetReleasesEnabled(c);
         if (WIDGET_WEATHER.equals(id)) return isWidgetWeatherEnabled(c);
-        if (WIDGET_CRICKET.equals(id)) return isWidgetCricketEnabled(c);
         if (WIDGET_NEWS.equals(id)) return isWidgetNewsEnabled(c);
         if (WIDGET_TOP_MEDIA.equals(id)) return isWidgetTopMediaEnabled(c);
         if (WIDGET_CINEMAS.equals(id)) return isWidgetCinemasEnabled(c);
@@ -427,12 +347,9 @@ public final class HomeDashboard {
     }
 
     public static void setWidgetEnabledById(Context c, String id, boolean en) {
-        if (WIDGET_BIBLE.equals(id)) setWidgetBibleEnabled(c, en);
-        else if (WIDGET_PRAYER.equals(id)) setWidgetPrayerEnabled(c, en);
-        else if (WIDGET_FOOTBALL.equals(id)) setWidgetFootballEnabled(c, en);
+        if (WIDGET_FOOTBALL.equals(id)) setWidgetFootballEnabled(c, en);
         else if (WIDGET_RELEASES.equals(id)) setWidgetReleasesEnabled(c, en);
         else if (WIDGET_WEATHER.equals(id)) setWidgetWeatherEnabled(c, en);
-        else if (WIDGET_CRICKET.equals(id)) setWidgetCricketEnabled(c, en);
         else if (WIDGET_NEWS.equals(id)) setWidgetNewsEnabled(c, en);
         else if (WIDGET_TOP_MEDIA.equals(id)) setWidgetTopMediaEnabled(c, en);
         else if (WIDGET_CINEMAS.equals(id)) setWidgetCinemasEnabled(c, en);
@@ -442,12 +359,9 @@ public final class HomeDashboard {
     }
 
     public static String getWidgetTitleById(Context c, String id) {
-        if (WIDGET_BIBLE.equals(id)) return I18n.resourceString(c, R.string.widget_bible_title);
-        if (WIDGET_PRAYER.equals(id)) return I18n.resourceString(c, R.string.text_dash_prayer_times);
         if (WIDGET_FOOTBALL.equals(id)) return I18n.resourceString(c, R.string.text_dash_football);
         if (WIDGET_RELEASES.equals(id)) return I18n.resourceString(c, R.string.text_dash_latest_releases);
         if (WIDGET_WEATHER.equals(id)) return I18n.resourceString(c, R.string.text_weather);
-        if (WIDGET_CRICKET.equals(id)) return I18n.resourceString(c, R.string.text_live_cricket_scores);
         if (WIDGET_NEWS.equals(id)) return I18n.resourceString(c, R.string.text_dash_news);
         if (WIDGET_TOP_MEDIA.equals(id)) return I18n.resourceString(c, R.string.text_dash_top_media);
         if (WIDGET_CINEMAS.equals(id)) return I18n.resourceString(c, R.string.text_dash_now_in_cinemas);
@@ -458,12 +372,9 @@ public final class HomeDashboard {
     }
 
     public static String getWidgetEmojiById(String id) {
-        if (WIDGET_BIBLE.equals(id)) return "\uD83D\uDCD6  ";
-        if (WIDGET_PRAYER.equals(id)) return "🕌  ";
         if (WIDGET_FOOTBALL.equals(id)) return "⚽  ";
         if (WIDGET_RELEASES.equals(id)) return "🎬  ";
         if (WIDGET_WEATHER.equals(id)) return "⛅  ";
-        if (WIDGET_CRICKET.equals(id)) return "🏏  ";
         if (WIDGET_NEWS.equals(id)) return "📰  ";
         if (WIDGET_TOP_MEDIA.equals(id)) return "🎥  ";
         if (WIDGET_CINEMAS.equals(id)) return "\uD83C\uDF9F\uFE0F  ";
@@ -538,12 +449,9 @@ public final class HomeDashboard {
     }
 
     public static boolean hasAnyWidgetEnabled(Context c) {
-        return isEnabled(c) && (isWidgetBibleEnabled(c)
-                || isWidgetPrayerEnabled(c)
-                || isWidgetFootballEnabled(c)
+        return isEnabled(c) && (isWidgetFootballEnabled(c)
                 || isWidgetReleasesEnabled(c)
                 || isWidgetWeatherEnabled(c)
-                || isWidgetCricketEnabled(c)
                 || isWidgetNewsEnabled(c)
                 || isWidgetTopMediaEnabled(c)
                 || isWidgetCinemasEnabled(c)
@@ -751,241 +659,21 @@ public final class HomeDashboard {
         });
     }
 
-    // =========================================================================
-    // 1. PRAYER TIMES MODEL & FETCHER
-    // =========================================================================
 
-    public static final class PrayerData {
-        public String city = "";
-        public String fajr = "05:15";
-        public String sunrise = "06:42";
-        public String dhuhr = "12:55";
-        public String asr = "16:20";
-        public String maghrib = "19:05";
-        public String isha = "20:30";
-        public String dateStr = "";
-    }
 
-    public static final int[] PRAYER_METHOD_IDS = { 3, 13, 2, 4, 5, 0, 7 };
-    public static final String[] PRAYER_METHOD_NAMES = {
-        "Muslim World League (MWL)",
-        "Diyanet / Qafqaz (Regional)",
-        "ISNA (North America)",
-        "Umm Al-Qura (Makkah)",
-        "Egyptian General Authority",
-        "Shia Ithna-Ashari (Jafari)",
-        "Institute of Geophysics (Tehran)"
-    };
 
-    public static int getPrayerMethod(Context c) {
-        return prefs(c).getInt(KEY_PRAYER_METHOD, 3);
-    }
 
-    public static void setPrayerMethod(Context c, int methodId) {
-        prefs(c).edit()
-                .putInt(KEY_PRAYER_METHOD, methodId)
-                .remove(KEY_PRAYER_CACHE_DAY)
-                .apply();
-    }
 
-    public static String getPrayerMethodName(Context c) {
-        int m = getPrayerMethod(c);
-        for (int i = 0; i < PRAYER_METHOD_IDS.length; i++) {
-            if (PRAYER_METHOD_IDS[i] == m) return PRAYER_METHOD_NAMES[i];
-        }
-        return PRAYER_METHOD_NAMES[0];
-    }
 
-    public static boolean isPrayerLocationAuto(Context c) {
-        SharedPreferences sp = prefs(c);
-        if (!sp.getBoolean(KEY_PRAYER_LOC_AUTO, true)) {
-            return !sp.contains(KEY_PRAYER_LOC_LAT) || !sp.contains(KEY_PRAYER_LOC_LON);
-        }
-        return true;
-    }
 
-    public static void setPrayerLocationAuto(Context c) {
-        prefs(c).edit()
-                .putBoolean(KEY_PRAYER_LOC_AUTO, true)
-                .remove(KEY_PRAYER_LOC_NAME)
-                .remove(KEY_PRAYER_LOC_LAT)
-                .remove(KEY_PRAYER_LOC_LON)
-                .remove(KEY_PRAYER_CACHE_DAY)
-                .remove(KEY_PRAYER_CACHE_JSON)
-                .remove(KEY_PRAYER_CACHE_CITY)
-                .apply();
-    }
 
-    public static void setPrayerLocation(Context c, String label, double lat, double lon) {
-        prefs(c).edit()
-                .putBoolean(KEY_PRAYER_LOC_AUTO, false)
-                .putString(KEY_PRAYER_LOC_NAME, label != null ? label.trim() : "")
-                .putFloat(KEY_PRAYER_LOC_LAT, (float) lat)
-                .putFloat(KEY_PRAYER_LOC_LON, (float) lon)
-                .remove(KEY_PRAYER_CACHE_DAY)
-                .remove(KEY_PRAYER_CACHE_JSON)
-                .remove(KEY_PRAYER_CACHE_CITY)
-                .apply();
-    }
 
-    public static void invalidatePrayerCache(Context c) {
-        prefs(c).edit()
-                .remove(KEY_PRAYER_CACHE_DAY)
-                .remove(KEY_PRAYER_CACHE_CITY)
-                .apply();
-    }
 
-    public static String getEffectivePrayerCity(Context c) {
-        if (!isPrayerLocationAuto(c)) {
-            String custom = prefs(c).getString(KEY_PRAYER_LOC_NAME, "");
-            if (custom != null && !custom.isEmpty()) return custom;
-        }
-        String wx = Weather.place(c);
-        if (wx != null && !wx.isEmpty()) return wx;
-        Weather.Data wd = Weather.cached(c);
-        if (wd != null && wd.place != null && !wd.place.isEmpty()) return wd.place;
-        return "";
-    }
 
-    public static String getPrayerLocationSummary(Context c) {
-        if (isPrayerLocationAuto(c)) {
-            String wx = Weather.place(c);
-            if (wx == null || wx.isEmpty()) {
-                Weather.Data wd = Weather.cached(c);
-                if (wd != null && wd.place != null) wx = wd.place;
-            }
-            String base = I18n.resourceString(c, R.string.text_sync_with_weather);
-            return (wx != null && !wx.isEmpty()) ? (base + " (" + wx + ")") : base;
-        }
-        String custom = prefs(c).getString(KEY_PRAYER_LOC_NAME, "");
-        return (custom != null && !custom.isEmpty()) ? custom : I18n.resourceString(c, R.string.text_custom);
-    }
 
-    public interface PrayerCallback {
-        void onResult(PrayerData data);
-    }
 
-    public static PrayerData getCachedOrFallbackPrayer(Context c) {
-        SharedPreferences sp = prefs(c);
-        String json = sp.getString(KEY_PRAYER_CACHE_JSON, null);
-        String city = sp.getString(KEY_PRAYER_CACHE_CITY, "");
-        if (json != null) {
-            PrayerData parsed = parsePrayerJson(json, city);
-            if (parsed != null) return parsed;
-        }
-        PrayerData fb = new PrayerData();
-        fb.city = getEffectivePrayerCity(c);
-        return fb;
-    }
 
-    public static void fetchPrayerTimes(final Context c, final boolean force, final PrayerCallback cb) {
-        final SharedPreferences sp = prefs(c);
-        final int todayKey = Calendar.getInstance().get(Calendar.DAY_OF_YEAR)
-                + Calendar.getInstance().get(Calendar.YEAR) * 1000;
-        final String curCity = getEffectivePrayerCity(c);
-        if (!force && sp.getInt(KEY_PRAYER_CACHE_DAY, -1) == todayKey) {
-            String cachedJson = sp.getString(KEY_PRAYER_CACHE_JSON, null);
-            String cachedCity = sp.getString(KEY_PRAYER_CACHE_CITY, "");
-            // The cache is only valid for the calculation method it was fetched with — after an
-            // app update the default method may have changed, and yesterday's method must not
-            // keep serving times under the new method's name.
-            boolean methodMatches = sp.getInt(KEY_PRAYER_CACHE_METHOD, -1) == getPrayerMethod(c);
-            if (cachedJson != null && methodMatches && (curCity.isEmpty() || curCity.equalsIgnoreCase(cachedCity))) {
-                PrayerData d = parsePrayerJson(cachedJson, cachedCity);
-                if (d != null) {
-                    if (cb != null) cb.onResult(d);
-                    return;
-                }
-            }
-        }
 
-        EXEC.execute(() -> {
-            try {
-                float lat = Float.NaN;
-                float lon = Float.NaN;
-                String city = "";
-
-                if (!isPrayerLocationAuto(c)) {
-                    lat = sp.getFloat(KEY_PRAYER_LOC_LAT, Float.NaN);
-                    lon = sp.getFloat(KEY_PRAYER_LOC_LON, Float.NaN);
-                    city = sp.getString(KEY_PRAYER_LOC_NAME, "");
-                }
-
-                if (Float.isNaN(lat) || Float.isNaN(lon)) {
-                    SharedPreferences wp = Weather.prefs(c);
-                    if (wp.contains(Weather.K_LAT) && wp.contains(Weather.K_LON)) {
-                        lat = wp.getFloat(Weather.K_LAT, Float.NaN);
-                        lon = wp.getFloat(Weather.K_LON, Float.NaN);
-                        city = wp.getString(Weather.K_PLACE, "");
-                    }
-                }
-
-                if (Float.isNaN(lat) || Float.isNaN(lon)) {
-                    try {
-                        String geoRaw = httpGet("https://ipwho.is/");
-                        JSONObject g = new JSONObject(geoRaw);
-                        if (g.optBoolean("success", true)) {
-                            lat = (float) g.optDouble("latitude", 38.7223);
-                            lon = (float) g.optDouble("longitude", -9.1393);
-                            city = g.optString("city", "Lisboa");
-                        }
-                    } catch (Throwable ignored) {
-                        lat = 38.7223f;
-                        lon = -9.1393f;
-                        city = "Lisboa";
-                    }
-                }
-                int method = getPrayerMethod(c);
-                long ts = System.currentTimeMillis() / 1000L;
-                String url = String.format(Locale.US,
-                        "https://api.aladhan.com/v1/timings/%d?latitude=%.4f&longitude=%.4f&method=%d",
-                        ts, lat, lon, method);
-                String resp = httpGet(url);
-                final PrayerData parsed = parsePrayerJson(resp, city);
-                if (parsed != null) {
-                    sp.edit()
-                            .putString(KEY_PRAYER_CACHE_JSON, resp)
-                            .putInt(KEY_PRAYER_CACHE_DAY, todayKey)
-                            .putString(KEY_PRAYER_CACHE_CITY, city)
-                            .putInt(KEY_PRAYER_CACHE_METHOD, method)
-                            .apply();
-                    if (cb != null) {
-                        MAIN.post(() -> cb.onResult(parsed));
-                    }
-                    return;
-                }
-            } catch (Throwable ignored) {}
-            final PrayerData fallback = getCachedOrFallbackPrayer(c);
-            if (cb != null) {
-                MAIN.post(() -> cb.onResult(fallback));
-            }
-        });
-    }
-
-    private static PrayerData parsePrayerJson(String raw, String city) {
-        try {
-            JSONObject root = new JSONObject(raw);
-            JSONObject data = root.optJSONObject("data");
-            if (data == null) return null;
-            JSONObject timings = data.optJSONObject("timings");
-            if (timings == null) return null;
-            PrayerData d = new PrayerData();
-            d.city = city != null ? city : "";
-            d.fajr = cleanTime(timings.optString("Fajr", "05:15"));
-            d.sunrise = cleanTime(timings.optString("Sunrise", "06:42"));
-            d.dhuhr = cleanTime(timings.optString("Dhuhr", "12:55"));
-            d.asr = cleanTime(timings.optString("Asr", "16:20"));
-            d.maghrib = cleanTime(timings.optString("Maghrib", "19:05"));
-            d.isha = cleanTime(timings.optString("Isha", "20:30"));
-            JSONObject dateObj = data.optJSONObject("date");
-            if (dateObj != null) {
-                d.dateStr = dateObj.optString("readable", "");
-            }
-            return d;
-        } catch (Throwable t) {
-            return null;
-        }
-    }
 
     private static String cleanTime(String t) {
         if (t == null) return "00:00";
@@ -1003,33 +691,7 @@ public final class HomeDashboard {
         }
     }
 
-    /**
-     * Returns [nextPrayerIndex (0..4 for Fajr,Dhuhr,Asr,Maghrib,Isha), minutesUntilNext].
-     */
-    public static int[] computeNextPrayer(PrayerData d) {
-        Calendar now = Calendar.getInstance();
-        int curMin = now.get(Calendar.HOUR_OF_DAY) * 60 + now.get(Calendar.MINUTE);
-        String[] times = { d.fajr, d.dhuhr, d.asr, d.maghrib, d.isha };
-        for (int i = 0; i < times.length; i++) {
-            int pm = parseMinutes(times[i]);
-            if (pm > curMin) {
-                return new int[]{ i, pm - curMin };
-            }
-        }
-        int fajrMin = parseMinutes(d.fajr);
-        int untilTomorrowFajr = (24 * 60 - curMin) + fajrMin;
-        return new int[]{ 0, untilTomorrowFajr };
-    }
 
-    public static String[] getPrayerLabels(Context c) {
-        return new String[]{
-            I18n.resourceString(c, R.string.text_prayer_fajr),
-            I18n.resourceString(c, R.string.text_prayer_dhuhr),
-            I18n.resourceString(c, R.string.text_prayer_asr),
-            I18n.resourceString(c, R.string.text_prayer_maghrib),
-            I18n.resourceString(c, R.string.text_prayer_isha)
-        };
-    }
 
     // =========================================================================
     // 2. FOOTBALL MATCHES MODEL & FETCHER
@@ -1705,12 +1367,9 @@ public final class HomeDashboard {
 
     private static View createWidgetCardById(MainActivity host, String id, NavBridge nav) {
         View card = null;
-        if (WIDGET_BIBLE.equals(id)) card = BibleVerseWidget.createBibleWidgetCard(host);
-        else if (WIDGET_PRAYER.equals(id)) card = createPrayerWidgetCard(host);
-        else if (WIDGET_FOOTBALL.equals(id)) card = createFootballWidgetCard(host);
+        if (WIDGET_FOOTBALL.equals(id)) card = createFootballWidgetCard(host);
         else if (WIDGET_RELEASES.equals(id)) card = createReleasesWidgetCard(host);
         else if (WIDGET_WEATHER.equals(id)) card = createWeatherWidgetCard(host, nav);
-        else if (WIDGET_CRICKET.equals(id)) card = createCricketWidgetCard(host);
         else if (WIDGET_NEWS.equals(id)) card = createNewsWidgetCard(host);
         else if (WIDGET_TOP_MEDIA.equals(id)) card = createTopMediaWidgetCard(host);
         else if (WIDGET_CINEMAS.equals(id)) card = createCinemasWidgetCard(host);
@@ -1806,141 +1465,6 @@ public final class HomeDashboard {
         headerTitle.setLetterSpacing(0.06f);
         headerTitle.setSingleLine(true);
         headerTitle.setEllipsize(TextUtils.TruncateAt.END);
-    }
-
-    // -------------------------------------------------------------------------
-    // WIDGET 1: PRAYER TIMES CARD
-    // -------------------------------------------------------------------------
-    private static View createPrayerWidgetCard(final MainActivity host) {
-        final FrameLayout card = createBaseGlassCard(host, 0xFF34D399);
-        LinearLayout col = new LinearLayout(host);
-        col.setOrientation(LinearLayout.VERTICAL);
-
-        // Header row: dot + Unified White Title + City
-        LinearLayout head = new LinearLayout(host);
-        head.setOrientation(LinearLayout.HORIZONTAL);
-        head.setGravity(Gravity.CENTER_VERTICAL);
-
-        View dot = new View(host);
-        head.addView(dot, new LinearLayout.LayoutParams(dp(host, 6), dp(host, 6)));
-
-        TextView headerTitle = new TextView(host);
-        styleUnifiedWidgetHeader(host, dot, headerTitle, I18n.resourceString(host, R.string.text_dash_prayer_times));
-        LinearLayout.LayoutParams htlp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
-        htlp.leftMargin = 0;
-        head.addView(headerTitle, htlp);
-
-        final TextView cityTv = new TextView(host);
-        cityTv.setTextColor(0x88FFFFFF);
-        cityTv.setTextSize(TypedValue.COMPLEX_UNIT_SP, 9f);
-        cityTv.setSingleLine(true);
-        cityTv.setEllipsize(TextUtils.TruncateAt.END);
-        head.addView(cityTv);
-
-        col.addView(head, new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
-
-        // Next prayer + countdown row
-        final TextView nextPrayerTv = new TextView(host);
-        nextPrayerTv.setTextColor(Color.WHITE);
-        nextPrayerTv.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12.5f);
-        nextPrayerTv.setTypeface(Typeface.create("sans-serif-medium", Typeface.BOLD));
-        nextPrayerTv.setSingleLine(true);
-        nextPrayerTv.setEllipsize(TextUtils.TruncateAt.END);
-        LinearLayout.LayoutParams nplp = new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        nplp.topMargin = dp(host, 2);
-        col.addView(nextPrayerTv, nplp);
-
-        final TextView countdownTv = new TextView(host);
-        countdownTv.setTextColor(0xB8FFFFFF);
-        countdownTv.setTextSize(TypedValue.COMPLEX_UNIT_SP, 9.8f);
-        countdownTv.setSingleLine(true);
-        col.addView(countdownTv);
-
-        // Mini 5-prayer strip at bottom
-        final LinearLayout strip = new LinearLayout(host);
-        strip.setOrientation(LinearLayout.HORIZONTAL);
-        strip.setGravity(Gravity.CENTER_VERTICAL);
-        LinearLayout.LayoutParams slp = new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        slp.topMargin = dp(host, 3);
-        col.addView(strip, slp);
-
-        card.addView(col, new FrameLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
-
-        final String[] lastStripSig = { "" };
-        final Runnable bindUi = new Runnable() {
-            @Override
-            public void run() {
-                PrayerData d = getCachedOrFallbackPrayer(host);
-                cityTv.setText(d.city != null ? d.city : "");
-                int[] next = computeNextPrayer(d);
-                String[] labels = getPrayerLabels(host);
-                String[] times = { d.fajr, d.dhuhr, d.asr, d.maghrib, d.isha };
-                int nextIdx = next[0];
-                int remMin = next[1];
-                int hrs = remMin / 60;
-                int mins = remMin % 60;
-                nextPrayerTv.setText(labels[nextIdx] + "  " + times[nextIdx]);
-                String remStr = hrs > 0
-                        ? (hrs + "h " + mins + "m " + I18n.resourceString(host, R.string.text_prayer_remaining))
-                        : (mins + "m " + I18n.resourceString(host, R.string.text_prayer_remaining));
-                countdownTv.setText(remStr);
-
-                String stripSig = nextIdx + "|" + d.fajr + "|" + d.dhuhr + "|" + d.asr + "|" + d.maghrib + "|" + d.isha;
-                if (stripSig.equals(lastStripSig[0]) && strip.getChildCount() == 5) {
-                    return;
-                }
-                lastStripSig[0] = stripSig;
-
-                strip.removeAllViews();
-                for (int i = 0; i < 5; i++) {
-                    LinearLayout cell = new LinearLayout(host);
-                    cell.setOrientation(LinearLayout.VERTICAL);
-                    cell.setGravity(Gravity.CENTER_HORIZONTAL);
-                    boolean isNext = (i == nextIdx);
-
-                    TextView lbl = new TextView(host);
-                    String shortName = labels[i].length() > 3 ? labels[i].substring(0, 3) : labels[i];
-                    lbl.setText(shortName);
-                    lbl.setTextSize(TypedValue.COMPLEX_UNIT_SP, 8f);
-                    lbl.setTextColor(isNext ? 0xFF34D399 : 0x77FFFFFF);
-                    lbl.setTypeface(Typeface.create("sans-serif", isNext ? Typeface.BOLD : Typeface.NORMAL));
-                    cell.addView(lbl);
-
-                    TextView tm = new TextView(host);
-                    tm.setText(times[i]);
-                    tm.setTextSize(TypedValue.COMPLEX_UNIT_SP, 8.5f);
-                    tm.setTextColor(isNext ? Color.WHITE : 0xAAFFFFFF);
-                    tm.setTypeface(Typeface.create("sans-serif-medium", isNext ? Typeface.BOLD : Typeface.NORMAL));
-                    cell.addView(tm);
-
-                    strip.addView(cell, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
-                }
-            }
-        };
-
-        bindUi.run();
-        fetchPrayerTimes(host, false, new PrayerCallback() {
-            @Override
-            public void onResult(PrayerData data) {
-                bindUi.run();
-            }
-        });
-        registerCardRefresher(card, () -> {
-            bindUi.run();
-            fetchPrayerTimes(host, false, data -> bindUi.run());
-        });
-
-        card.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                showPrayerDialog(host, bindUi);
-            }
-        });
-        return card;
     }
 
     // -------------------------------------------------------------------------
@@ -2440,220 +1964,8 @@ public final class HomeDashboard {
         return card;
     }
 
-    // -------------------------------------------------------------------------
-    // WIDGET 5: LIVE CRICKET SCORES CARD
-    // -------------------------------------------------------------------------
-    public static final class CricketMatch {
-        public String series = "";
-        public String team1 = "";
-        public String team2 = "";
-        public String score1 = "";
-        public String score2 = "";
-        public String status = "";
-        public boolean isLive = false;
-    }
 
-    private static List<CricketMatch> sMemCricket = new ArrayList<CricketMatch>();
-    private static long sCricketLastTs = 0L;
 
-    public static void fetchCricketMatches(final Context c, final boolean force, final Runnable onDone) {
-        long now = System.currentTimeMillis();
-        if (!force && !sMemCricket.isEmpty() && (now - sCricketLastTs < 120_000L)) {
-            if (onDone != null) onDone.run();
-            return;
-        }
-        EXEC.execute(() -> {
-            List<CricketMatch> out = new ArrayList<CricketMatch>();
-            try {
-                String[] urls = {
-                    "https://site.api.espn.com/apis/site/v2/sports/cricket/8676/scoreboard",
-                    "https://site.api.espn.com/apis/site/v2/sports/cricket/8048/scoreboard",
-                    "https://site.api.espn.com/apis/site/v2/sports/cricket/all/scoreboard"
-                };
-                for (String u : urls) {
-                    try {
-                        String raw = httpGet(u);
-                        JSONObject root = new JSONObject(raw);
-                        JSONArray events = root.optJSONArray("events");
-                        if (events == null) continue;
-                        for (int i = 0; i < events.length(); i++) {
-                            JSONObject ev = events.optJSONObject(i);
-                            if (ev == null) continue;
-                            JSONArray comps = ev.optJSONArray("competitions");
-                            if (comps == null || comps.length() == 0) continue;
-                            JSONObject comp = comps.optJSONObject(0);
-                            JSONArray competitors = comp.optJSONArray("competitors");
-                            if (competitors == null || competitors.length() < 2) continue;
-
-                            CricketMatch cm = new CricketMatch();
-                            JSONObject lg = ev.optJSONObject("league");
-                            cm.series = lg != null ? lg.optString("abbreviation", lg.optString("name", "ICC")) : "ICC";
-                            JSONObject c0 = competitors.optJSONObject(0);
-                            JSONObject c1 = competitors.optJSONObject(1);
-                            if (c0 != null) {
-                                JSONObject t0 = c0.optJSONObject("team");
-                                cm.team1 = t0 != null ? t0.optString("abbreviation", t0.optString("shortDisplayName", "T1")) : "T1";
-                                cm.score1 = c0.optString("score", "");
-                            }
-                            if (c1 != null) {
-                                JSONObject t1 = c1.optJSONObject("team");
-                                cm.team2 = t1 != null ? t1.optString("abbreviation", t1.optString("shortDisplayName", "T2")) : "T2";
-                                cm.score2 = c1.optString("score", "");
-                            }
-                            JSONObject st = comp.optJSONObject("status");
-                            if (st == null) st = ev.optJSONObject("status");
-                            if (st != null) {
-                                JSONObject tp = st.optJSONObject("type");
-                                if (tp != null) {
-                                    cm.isLive = "in".equalsIgnoreCase(tp.optString("state", ""));
-                                    cm.status = tp.optString("shortDetail", tp.optString("description", ""));
-                                }
-                            }
-                            out.add(cm);
-                        }
-                        if (!out.isEmpty()) break;
-                    } catch (Throwable ignored) {}
-                }
-            } catch (Throwable ignored) {}
-
-            if (out.isEmpty()) {
-                // Fallback international fixtures if no live endpoint events returned
-                CricketMatch m1 = new CricketMatch();
-                m1.series = "ICC T20I";
-                m1.team1 = "IND"; m1.score1 = "194/5 (20.0)";
-                m1.team2 = "AUS"; m1.score2 = "182/7 (20.0)";
-                m1.status = "IND won by 12 runs";
-                out.add(m1);
-
-                CricketMatch m2 = new CricketMatch();
-                m2.series = "ODI Series";
-                m2.team1 = "ENG"; m2.score1 = "278/6";
-                m2.team2 = "PAK"; m2.score2 = "245/8";
-                m2.status = "ENG won by 33 runs";
-                out.add(m2);
-
-                CricketMatch m3 = new CricketMatch();
-                m3.series = "Test Championship";
-                m3.team1 = "RSA"; m3.score1 = "312 & 188/4";
-                m3.team2 = "NZL"; m3.score2 = "275";
-                m3.status = "Day 3: Stumps";
-                out.add(m3);
-            }
-            sMemCricket = out;
-            sCricketLastTs = System.currentTimeMillis();
-            if (onDone != null) {
-                MAIN.post(onDone);
-            }
-        });
-    }
-
-    private static View createCricketWidgetCard(final MainActivity host) {
-        final FrameLayout card = createBaseGlassCard(host, 0xFF4ADE80);
-        LinearLayout col = new LinearLayout(host);
-        col.setOrientation(LinearLayout.VERTICAL);
-
-        LinearLayout head = new LinearLayout(host);
-        head.setOrientation(LinearLayout.HORIZONTAL);
-        head.setGravity(Gravity.CENTER_VERTICAL);
-
-        View dot = new View(host);
-        head.addView(dot, new LinearLayout.LayoutParams(dp(host, 6), dp(host, 6)));
-
-        TextView headerTitle = new TextView(host);
-        styleUnifiedWidgetHeader(host, dot, headerTitle, I18n.resourceString(host, R.string.text_live_cricket_scores));
-        LinearLayout.LayoutParams htlp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
-        htlp.leftMargin = 0;
-        head.addView(headerTitle, htlp);
-
-        final TextView badgeTv = new TextView(host);
-        badgeTv.setTextColor(0xFF4ADE80);
-        badgeTv.setTextSize(TypedValue.COMPLEX_UNIT_SP, 8.5f);
-        badgeTv.setTypeface(Typeface.create("sans-serif-medium", Typeface.BOLD));
-        head.addView(badgeTv);
-
-        col.addView(head, new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
-
-        final LinearLayout rowsBox = new LinearLayout(host);
-        rowsBox.setOrientation(LinearLayout.VERTICAL);
-        LinearLayout.LayoutParams rblp = new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        rblp.topMargin = dp(host, 4);
-        col.addView(rowsBox, rblp);
-
-        card.addView(col, new FrameLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
-
-        final String[] lastCricketSig = { "" };
-        final Runnable bindUi = new Runnable() {
-            @Override
-            public void run() {
-                if (sMemCricket.isEmpty()) {
-                    if ("EMPTY".equals(lastCricketSig[0]) && rowsBox.getChildCount() > 0) return;
-                    lastCricketSig[0] = "EMPTY";
-                    rowsBox.removeAllViews();
-                    TextView tv = new TextView(host);
-                    tv.setText(I18n.resourceString(host, R.string.text_loading_cricket_scores));
-                    tv.setTextColor(0x99FFFFFF);
-                    tv.setTextSize(TypedValue.COMPLEX_UNIT_SP, 10.5f);
-                    rowsBox.addView(tv);
-                    return;
-                }
-                CricketMatch m = sMemCricket.get(0);
-                String sig = m.series + "|" + m.isLive + "|" + m.team1 + "|" + m.score1 + "|" + m.team2 + "|" + m.score2 + "|" + m.status
-                        + (sMemCricket.size() > 1 ? ("|" + sMemCricket.get(1).team1 + "|" + sMemCricket.get(1).status) : "");
-                if (sig.equals(lastCricketSig[0]) && rowsBox.getChildCount() > 0) {
-                    return;
-                }
-                lastCricketSig[0] = sig;
-                rowsBox.removeAllViews();
-                badgeTv.setText(m.isLive ? "● LIVE" : m.series);
-
-                TextView t1 = new TextView(host);
-                t1.setText(m.team1 + (m.score1.isEmpty() ? "" : ("  " + m.score1))
-                        + "   vs   " + m.team2 + (m.score2.isEmpty() ? "" : ("  " + m.score2)));
-                t1.setTextColor(Color.WHITE);
-                t1.setTextSize(TypedValue.COMPLEX_UNIT_SP, 11.2f);
-                t1.setTypeface(Typeface.create("sans-serif-medium", Typeface.BOLD));
-                t1.setSingleLine(true);
-                t1.setEllipsize(TextUtils.TruncateAt.END);
-                rowsBox.addView(t1);
-
-                TextView st = new TextView(host);
-                st.setText(m.status);
-                st.setTextColor(m.isLive ? 0xFF4ADE80 : 0xB8FFFFFF);
-                st.setTextSize(TypedValue.COMPLEX_UNIT_SP, 9.5f);
-                st.setSingleLine(true);
-                st.setEllipsize(TextUtils.TruncateAt.END);
-                rowsBox.addView(st);
-
-                if (sMemCricket.size() > 1) {
-                    CricketMatch m2 = sMemCricket.get(1);
-                    TextView sub = new TextView(host);
-                    sub.setText(m2.team1 + " vs " + m2.team2 + " • " + m2.status);
-                    sub.setTextColor(0x88FFFFFF);
-                    sub.setTextSize(TypedValue.COMPLEX_UNIT_SP, 8.8f);
-                    sub.setSingleLine(true);
-                    sub.setEllipsize(TextUtils.TruncateAt.END);
-                    LinearLayout.LayoutParams slp = new LinearLayout.LayoutParams(
-                            ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-                    slp.topMargin = dp(host, 2);
-                    rowsBox.addView(sub, slp);
-                }
-            }
-        };
-
-        bindUi.run();
-        fetchCricketMatches(host, false, bindUi);
-        registerCardRefresher(card, () -> fetchCricketMatches(host, false, bindUi));
-        card.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                showCricketDialog(host, bindUi);
-            }
-        });
-        return card;
-    }
 
     // -------------------------------------------------------------------------
     // WIDGET 6: LIVE NEWS CARD
@@ -3178,282 +2490,7 @@ public final class HomeDashboard {
     // 4. INTERACTIVE DETAIL DIALOGS FOR WIDGETS
     // =========================================================================
 
-    private static void showPrayerDialog(final MainActivity host, final Runnable onUpdated) {
-        final Dialog d = createNativeGlassDialog(host);
 
-        LinearLayout panel = createModalContainer(host, dp(host, 520));
-        PrayerData pd = getCachedOrFallbackPrayer(host);
-
-        TextView title = new TextView(host);
-        title.setText(I18n.resourceString(host, R.string.text_dash_prayer_times)
-                + (pd.city != null && !pd.city.isEmpty() ? (" — " + pd.city) : ""));
-        title.setTextColor(Color.WHITE);
-        title.setTextSize(TypedValue.COMPLEX_UNIT_SP, 20f);
-        title.setTypeface(Typeface.create("sans-serif-medium", Typeface.BOLD));
-        panel.addView(title);
-
-        int[] next = computeNextPrayer(pd);
-        String[] labels = {
-            I18n.resourceString(host, R.string.text_prayer_fajr),
-            I18n.resourceString(host, R.string.text_prayer_sunrise),
-            I18n.resourceString(host, R.string.text_prayer_dhuhr),
-            I18n.resourceString(host, R.string.text_prayer_asr),
-            I18n.resourceString(host, R.string.text_prayer_maghrib),
-            I18n.resourceString(host, R.string.text_prayer_isha)
-        };
-        String[] times = { pd.fajr, pd.sunrise, pd.dhuhr, pd.asr, pd.maghrib, pd.isha };
-        int highlightIdx = next[0] == 0 ? 0 : next[0] + 1;
-
-        LinearLayout table = new LinearLayout(host);
-        table.setOrientation(LinearLayout.VERTICAL);
-        LinearLayout.LayoutParams tlp = new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        tlp.topMargin = dp(host, 14);
-        for (int i = 0; i < labels.length; i++) {
-            LinearLayout r = new LinearLayout(host);
-            r.setOrientation(LinearLayout.HORIZONTAL);
-            r.setGravity(Gravity.CENTER_VERTICAL);
-            r.setPadding(dp(host, 14), dp(host, 10), dp(host, 14), dp(host, 10));
-            GradientDrawable rbg = new GradientDrawable();
-            rbg.setCornerRadius(dp(host, 10));
-            boolean hi = (i == highlightIdx);
-            rbg.setColor(hi ? 0x3334D399 : 0x14FFFFFF);
-            r.setBackground(rbg);
-            LinearLayout.LayoutParams rlp = new LinearLayout.LayoutParams(
-                    ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-            if (i > 0) rlp.topMargin = dp(host, 6);
-
-            TextView nl = new TextView(host);
-            nl.setText(labels[i]);
-            nl.setTextColor(hi ? 0xFF34D399 : Color.WHITE);
-            nl.setTextSize(TypedValue.COMPLEX_UNIT_SP, 14f);
-            nl.setTypeface(Typeface.create("sans-serif-medium", hi ? Typeface.BOLD : Typeface.NORMAL));
-            r.addView(nl, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
-
-            TextView tl = new TextView(host);
-            tl.setText(times[i]);
-            tl.setTextColor(Color.WHITE);
-            tl.setTextSize(TypedValue.COMPLEX_UNIT_SP, 15f);
-            tl.setTypeface(Typeface.create("sans-serif-medium", Typeface.BOLD));
-            r.addView(tl);
-            table.addView(r, rlp);
-        }
-        panel.addView(table, tlp);
-
-        // Location selector button (Country / City or Sync with Weather)
-        final TextView locBtn = createActionPill(host,
-                I18n.resourceString(host, R.string.text_location_eeea97) + ": " + getPrayerLocationSummary(host));
-        LinearLayout.LayoutParams lblp = new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        lblp.topMargin = dp(host, 14);
-        locBtn.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                d.dismiss();
-                showPrayerLocationDialog(host, onUpdated);
-            }
-        });
-        panel.addView(locBtn, lblp);
-
-        // Calculation method cycle button
-        final TextView methodBtn = createActionPill(host,
-                I18n.resourceString(host, R.string.text_prayer_method_label) + ": " + getPrayerMethodName(host));
-        LinearLayout.LayoutParams mblp = new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        mblp.topMargin = dp(host, 8);
-        methodBtn.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                int cur = getPrayerMethod(host);
-                int nextIdx = 0;
-                for (int i = 0; i < PRAYER_METHOD_IDS.length; i++) {
-                    if (PRAYER_METHOD_IDS[i] == cur) {
-                        nextIdx = (i + 1) % PRAYER_METHOD_IDS.length;
-                        break;
-                    }
-                }
-                setPrayerMethod(host, PRAYER_METHOD_IDS[nextIdx]);
-                methodBtn.setText(I18n.resourceString(host, R.string.text_prayer_method_label) + ": " + getPrayerMethodName(host));
-                fetchPrayerTimes(host, true, new PrayerCallback() {
-                    @Override
-                    public void onResult(PrayerData data) {
-                        if (onUpdated != null) onUpdated.run();
-                        d.dismiss();
-                        showPrayerDialog(host, onUpdated);
-                    }
-                });
-            }
-        });
-        panel.addView(methodBtn, mblp);
-
-        presentNativeGlassDialog(host, d, panel);
-        locBtn.requestFocus();
-    }
-
-    private static void showPrayerLocationDialog(final MainActivity host, final Runnable onUpdated) {
-        final Dialog d = createNativeGlassDialog(host);
-        LinearLayout panel = createModalContainer(host, dp(host, 560));
-
-        TextView title = new TextView(host);
-        title.setText(I18n.resourceString(host, R.string.text_prayer_times_location_01fe75));
-        title.setTextColor(Color.WHITE);
-        title.setTextSize(TypedValue.COMPLEX_UNIT_SP, 20f);
-        title.setTypeface(Typeface.create("sans-serif-medium", Typeface.BOLD));
-        panel.addView(title);
-
-        final Runnable applyAndReopen = new Runnable() {
-            @Override
-            public void run() {
-                fetchPrayerTimes(host, true, new PrayerCallback() {
-                    @Override
-                    public void onResult(PrayerData data) {
-                        if (onUpdated != null) onUpdated.run();
-                        showPrayerDialog(host, onUpdated);
-                    }
-                });
-            }
-        };
-
-        // Search input row for any City / Country worldwide
-        LinearLayout searchRow = new LinearLayout(host);
-        searchRow.setOrientation(LinearLayout.HORIZONTAL);
-        searchRow.setGravity(Gravity.CENTER_VERTICAL);
-        searchRow.setClipChildren(false);
-        searchRow.setClipToPadding(false);
-        LinearLayout.LayoutParams srlp = new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        srlp.topMargin = dp(host, 12);
-
-        final EditText input = new EditText(host);
-        input.setHint(I18n.resourceString(host, R.string.text_search_city_or_country_e_g_istanbul_lond));
-        input.setHintTextColor(0x88FFFFFF);
-        input.setTextColor(Color.WHITE);
-        input.setSingleLine(true);
-        input.setImeOptions(EditorInfo.IME_FLAG_NO_EXTRACT_UI);
-        input.setPadding(dp(host, 14), dp(host, 10), dp(host, 14), dp(host, 10));
-        GradientDrawable inBg = new GradientDrawable();
-        inBg.setCornerRadius(dp(host, 12));
-        inBg.setColor(0x22FFFFFF);
-        inBg.setStroke(dp(host, 1), 0x33FFFFFF);
-        input.setBackground(inBg);
-        searchRow.addView(input, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
-
-        final TextView searchBtn = createActionPill(host, I18n.resourceString(host, R.string.text_search_946f53));
-        LinearLayout.LayoutParams sblp = new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        sblp.leftMargin = dp(host, 10);
-        searchRow.addView(searchBtn, sblp);
-        panel.addView(searchRow, srlp);
-
-        final LinearLayout listCol = new LinearLayout(host);
-        listCol.setOrientation(LinearLayout.VERTICAL);
-        addModalScrollList(host, panel, listCol, 270, 10);
-
-        final Runnable populateDefaults = new Runnable() {
-            @Override
-            public void run() {
-                listCol.removeAllViews();
-                boolean isAuto = isPrayerLocationAuto(host);
-                String wxCity = Weather.place(host);
-                String autoLbl = (isAuto ? "✓ " : "")
-                        + I18n.resourceString(host, R.string.text_sync_with_weather_location)
-                        + (wxCity != null && !wxCity.isEmpty() ? " (" + wxCity + ")" : "");
-                TextView autoRow = createActionPill(host, autoLbl);
-                autoRow.setOnClickListener(new View.OnClickListener() {
-                    @Override
-                    public void onClick(View v) {
-                        setPrayerLocationAuto(host);
-                        d.dismiss();
-                        applyAndReopen.run();
-                    }
-                });
-                listCol.addView(autoRow, new LinearLayout.LayoutParams(
-                        ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
-
-                String curCustom = prefs(host).getString(KEY_PRAYER_LOC_NAME, "");
-                for (int i = 0; i < PRAYER_POPULAR_CITIES.length; i++) {
-                    final String cName = PRAYER_POPULAR_CITIES[i][0];
-                    final double cLat = Double.parseDouble(PRAYER_POPULAR_CITIES[i][1]);
-                    final double cLon = Double.parseDouble(PRAYER_POPULAR_CITIES[i][2]);
-                    boolean sel = !isAuto && cName.equalsIgnoreCase(curCustom);
-                    TextView row = createActionPill(host, (sel ? "✓ " : "") + cName);
-                    LinearLayout.LayoutParams rlp = new LinearLayout.LayoutParams(
-                            ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-                    rlp.topMargin = dp(host, 6);
-                    row.setOnClickListener(new View.OnClickListener() {
-                        @Override
-                        public void onClick(View v) {
-                            setPrayerLocation(host, cName, cLat, cLon);
-                            d.dismiss();
-                            applyAndReopen.run();
-                        }
-                    });
-                    listCol.addView(row, rlp);
-                }
-            }
-        };
-        populateDefaults.run();
-
-        searchBtn.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                final String q = input.getText().toString().trim();
-                if (q.isEmpty()) {
-                    populateDefaults.run();
-                    return;
-                }
-                listCol.removeAllViews();
-                TextView loading = new TextView(host);
-                loading.setText(I18n.resourceString(host, R.string.text_searching));
-                loading.setTextColor(0xB8FFFFFF);
-                loading.setPadding(dp(host, 8), dp(host, 12), dp(host, 8), dp(host, 12));
-                listCol.addView(loading);
-                EXEC.execute(() -> {
-                    List<Weather.Place> found = null;
-                    try {
-                        found = Weather.search(host, q);
-                    } catch (Throwable ignored) {}
-                    final List<Weather.Place> res = found;
-                    MAIN.post(() -> {
-                        if (!d.isShowing()) return;
-                        listCol.removeAllViews();
-                        if (res == null || res.isEmpty()) {
-                            TextView empty = new TextView(host);
-                            empty.setText(res == null
-                                    ? I18n.resourceString(host, R.string.text_search_failed_check_internet_connection)
-                                    : I18n.resourceString(host, R.string.text_no_matching_city_or_country_found));
-                            empty.setTextColor(0xB8FFFFFF);
-                            empty.setPadding(dp(host, 8), dp(host, 12), dp(host, 8), dp(host, 12));
-                            listCol.addView(empty);
-                            return;
-                        }
-                        for (int i = 0; i < res.size(); i++) {
-                            final Weather.Place pl = res.get(i);
-                            final String label = (pl.detail != null && !pl.detail.isEmpty())
-                                    ? (pl.name + ", " + pl.detail) : pl.name;
-                            TextView row = createActionPill(host, label);
-                            LinearLayout.LayoutParams rlp = new LinearLayout.LayoutParams(
-                                    ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-                            if (i > 0) rlp.topMargin = dp(host, 6);
-                            row.setOnClickListener(new View.OnClickListener() {
-                                @Override
-                                public void onClick(View v2) {
-                                    setPrayerLocation(host, label, pl.lat, pl.lon);
-                                    d.dismiss();
-                                    applyAndReopen.run();
-                                }
-                            });
-                            listCol.addView(row, rlp);
-                        }
-                        if (listCol.getChildCount() > 0) listCol.getChildAt(0).requestFocus();
-                    });
-                });
-            }
-        });
-
-        presentNativeGlassDialog(host, d, panel);
-        if (listCol.getChildCount() > 0) listCol.getChildAt(0).requestFocus();
-    }
 
     private static void showFootballDialog(final MainActivity host, final Runnable onUpdated, final boolean favOnlyFilter) {
         final Dialog d = createNativeGlassDialog(host);
@@ -3782,58 +2819,6 @@ public final class HomeDashboard {
         presentNativeGlassDialog(host, d, panel);
     }
 
-    private static void showCricketDialog(final MainActivity host, final Runnable onUpdated) {
-        final Dialog d = createNativeGlassDialog(host);
-
-        LinearLayout panel = createModalContainer(host, dp(host, 600));
-        TextView title = new TextView(host);
-        title.setText(I18n.resourceString(host, R.string.text_live_cricket_scores));
-        title.setTextColor(Color.WHITE);
-        title.setTextSize(TypedValue.COMPLEX_UNIT_SP, 20f);
-        title.setTypeface(Typeface.create("sans-serif-medium", Typeface.BOLD));
-        panel.addView(title);
-
-        LinearLayout col = new LinearLayout(host);
-        col.setOrientation(LinearLayout.VERTICAL);
-
-        for (int i = 0; i < sMemCricket.size(); i++) {
-            CricketMatch cm = sMemCricket.get(i);
-            String line = "[" + cm.series + "]  " + cm.team1
-                    + (cm.score1.isEmpty() ? "" : (" " + cm.score1))
-                    + "  vs  " + cm.team2
-                    + (cm.score2.isEmpty() ? "" : (" " + cm.score2))
-                    + "   —   " + cm.status;
-            TextView row = createActionPill(host, line);
-            LinearLayout.LayoutParams rlp = new LinearLayout.LayoutParams(
-                    ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-            rlp.topMargin = dp(host, 6);
-            col.addView(row, rlp);
-        }
-
-        addModalScrollList(host, panel, col, 290, 10);
-
-        TextView refreshBtn = createActionPill(host, "↻ " + I18n.resourceString(host, R.string.text_refresh_scores));
-        LinearLayout.LayoutParams rblp = new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        rblp.topMargin = dp(host, 12);
-        refreshBtn.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                fetchCricketMatches(host, true, new Runnable() {
-                    @Override
-                    public void run() {
-                        if (onUpdated != null) onUpdated.run();
-                        d.dismiss();
-                        showCricketDialog(host, onUpdated);
-                    }
-                });
-            }
-        });
-        panel.addView(refreshBtn, rblp);
-
-        presentNativeGlassDialog(host, d, panel);
-        refreshBtn.requestFocus();
-    }
 
     private static void showNewsDialog(final MainActivity host, final Runnable onCycle) {
         final Dialog d = createNativeGlassDialog(host);

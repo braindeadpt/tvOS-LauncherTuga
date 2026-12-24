@@ -1573,7 +1573,6 @@
     <string name="scene_photo_tessellated">"@string/wallpaper_tessellated_pavement"</string>
     <string name="search_keywords_input">"קלט מקור כניסה hdmi av טלוויזיה"</string>
     <string name="search_keywords_tv_settings">"הגדרות מערכת מכשיר"</string>
-    <string name="text_a_small_weather_display_on_home_with_a_5">"תצוגת מזג אוויר קטנה במסך הבית עם תחזית ל-5 ימים (מסנכרנת גם את מיקום זמני התפילה)."</string>
     <string name="text_added_custom_wallpaper_s" formatted="false">"נוסף טפט מותאם אישית מס׳ %s."</string>
     <string name="text_all_disabled_s" formatted="false">"כל המושבתים (%s)"</string>
     <string name="text_all_s" formatted="false">"הכול (%s)"</string>

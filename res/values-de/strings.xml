@@ -843,7 +843,6 @@
     <string name="text_3_fix_home_button_via_accessibility_butt">"3. Home-Taste über Bedienungshilfen korrigieren (Button Mapper)"</string>
     <string name="text_4_open_android_system_home_settings">"4. Android-System-Startbildschirm-Einstellungen öffnen"</string>
     <string name="text_5_day_forecast">"5-TAGE-VORHERSAGE"</string>
-    <string name="text_a_small_weather_display_on_home_with_a_5">"Eine kleine Wetteranzeige auf dem Startbildschirm mit 5-Tage-Vorhersage (synchronisiert auch den Standort für Gebetszeiten)."</string>
     <string name="text_accessibility">"Bedienungshilfen"</string>
     <string name="text_accessibility_service_bb9182">"Bedienungshilfen-Dienst"</string>
     <string name="text_account">"Konto"</string>

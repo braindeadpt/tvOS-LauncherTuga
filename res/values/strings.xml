@@ -82,7 +82,7 @@
     <string name="text_4_open_android_system_home_settings" formatted="false">"4. Open Android System Home Settings"</string>
     <string name="text_5_day_forecast" formatted="false">"5-DAY FORECAST"</string>
     <string name="text_a_big_glass_clock_scenes_taking_turns" formatted="false">"A big glass clock, scenes taking turns"</string>
-    <string name="text_a_small_weather_display_on_home_with_a_5" formatted="false">"A small weather display on Home with a 5-day forecast (also syncs Prayer Times location)."</string>
+    <string name="text_a_small_weather_display_on_home_with_a_5" formatted="false">"A small weather display on Home with a 5-day forecast."</string>
     <string name="text_about" formatted="false">"About"</string>
     <string name="text_accessibility" formatted="false">"Accessibility"</string>
     <string name="text_accessibility_service_a268b7" formatted="false">"ACCESSIBILITY SERVICE"</string>
@@ -1842,8 +1842,7 @@ If a technician installed this launcher for you, their tooling normally does thi
     <string name="privacy_detail_topmedia" formatted="false">"Cinemeta (v3-cinemeta.strem.io) catalogues and poster images: IP address only."</string>
     <string name="privacy_detail_football" formatted="false">"ESPN football scoreboards: IP address and the chosen leagues."</string>
     <string name="privacy_detail_cinemas" formatted="false">"Cinema listing sites and poster images: IP address only."</string>
-    <string name="privacy_detail_bible" formatted="false">"bible.com verse of the day: IP address only."</string>
-    <string name="privacy_detail_prayer" formatted="false">"api.aladhan.com prayer times: the coordinates of your city."</string>
+    <string name="privacy_detail_releases" formatted="false">"JustWatch and TMDB (streaming release dates and posters): IP address only."</string>
     <string name="privacy_inv_search_title" formatted="false">"Search and suggestions"</string>
     <string name="privacy_inv_search_detail" formatted="false">"When you type in search or pick online suggestions, JustWatch, TMDB or Cinemeta are asked about what you typed. Off by default; only what you type leaves."</string>
     <string name="privacy_inv_updates_title" formatted="false">"Updates"</string>

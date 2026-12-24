@@ -763,7 +763,6 @@ public class SetupActivity extends Activity {
                 city.isEmpty() ? I18n.resourceString(SetupActivity.this, R.string.text_found_from_your_internet_connection) : I18n.resourceString(SetupActivity.this, R.string.text_looks_like) + city,
                 Weather.enabled(this) && !Weather.manual(this), () -> {
                     Weather.prefs(this).edit().putBoolean(Weather.K_ENABLED, true).apply();
-                    HomeDashboard.setPrayerLocationAuto(this);
                     Weather.setPlace(this, null);
                     next();
                 });
@@ -833,7 +832,6 @@ public class SetupActivity extends Activity {
                 .setItems(names, (d, w) -> {
                     Weather.Place picked = res.get(w);
                     Weather.prefs(this).edit().putBoolean(Weather.K_ENABLED, true).apply();
-                    HomeDashboard.setPrayerLocationAuto(this);
                     Weather.setPlace(this, picked);
                     Weather.refresh(this, true, null);
                     show(index, 0);

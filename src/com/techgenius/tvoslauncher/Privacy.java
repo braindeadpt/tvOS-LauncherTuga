@@ -15,8 +15,7 @@ import android.content.Context;
  *  topmedia  Cinemeta (v3-cinemeta.strem.io) catalogues and images: the IP address.
  *  football  ESPN scoreboard APIs: the IP address and the chosen leagues.
  *  cinemas   Cinema listings sites and images: the IP address.
- *  bible     bible.com verse of the day: the IP address.
- *  prayer    api.aladhan.com: the coordinates of the chosen/detected city.
+ *  releases  JustWatch/TMDB latest releases: the IP address.
  */
 final class Privacy {
     static final String WEATHER = "weather";
@@ -24,10 +23,9 @@ final class Privacy {
     static final String TOP_MEDIA = "topmedia";
     static final String FOOTBALL = "football";
     static final String CINEMAS = "cinemas";
-    static final String BIBLE = "bible";
-    static final String PRAYER = "prayer";
+    static final String RELEASES = "releases";
 
-    static final String[] ALL = {WEATHER, NEWS, TOP_MEDIA, FOOTBALL, CINEMAS, BIBLE, PRAYER};
+    static final String[] ALL = {WEATHER, NEWS, TOP_MEDIA, FOOTBALL, RELEASES, CINEMAS};
 
     private Privacy() {
     }
@@ -39,8 +37,7 @@ final class Privacy {
             case TOP_MEDIA: return HomeDashboard.isWidgetTopMediaEnabled(c);
             case FOOTBALL: return HomeDashboard.isWidgetFootballEnabled(c);
             case CINEMAS: return HomeDashboard.isWidgetCinemasEnabled(c);
-            case BIBLE: return HomeDashboard.isWidgetBibleEnabled(c);
-            case PRAYER: return HomeDashboard.isWidgetPrayerEnabled(c);
+            case RELEASES: return HomeDashboard.isWidgetReleasesEnabled(c);
             default: return false;
         }
     }
@@ -55,8 +52,7 @@ final class Privacy {
             case TOP_MEDIA: HomeDashboard.setWidgetTopMediaEnabled(c, en); break;
             case FOOTBALL: HomeDashboard.setWidgetFootballEnabled(c, en); break;
             case CINEMAS: HomeDashboard.setWidgetCinemasEnabled(c, en); break;
-            case BIBLE: HomeDashboard.setWidgetBibleEnabled(c, en); break;
-            case PRAYER: HomeDashboard.setWidgetPrayerEnabled(c, en); break;
+            case RELEASES: HomeDashboard.setWidgetReleasesEnabled(c, en); break;
             default: break;
         }
     }
@@ -68,8 +64,7 @@ final class Privacy {
             case TOP_MEDIA: return I18n.resourceString(c, R.string.text_dash_top_media);
             case FOOTBALL: return I18n.resourceString(c, R.string.text_dash_football);
             case CINEMAS: return I18n.resourceString(c, R.string.text_dash_now_in_cinemas);
-            case BIBLE: return I18n.resourceString(c, R.string.widget_bible_title);
-            case PRAYER: return I18n.resourceString(c, R.string.text_dash_prayer_times);
+            case RELEASES: return I18n.resourceString(c, R.string.text_dash_latest_releases);
             default: return id;
         }
     }
@@ -82,8 +77,7 @@ final class Privacy {
             case TOP_MEDIA: return I18n.resourceString(c, R.string.privacy_detail_topmedia);
             case FOOTBALL: return I18n.resourceString(c, R.string.privacy_detail_football);
             case CINEMAS: return I18n.resourceString(c, R.string.privacy_detail_cinemas);
-            case BIBLE: return I18n.resourceString(c, R.string.privacy_detail_bible);
-            case PRAYER: return I18n.resourceString(c, R.string.privacy_detail_prayer);
+            case RELEASES: return I18n.resourceString(c, R.string.privacy_detail_releases);
             default: return "";
         }
     }

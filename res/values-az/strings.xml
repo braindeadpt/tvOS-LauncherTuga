@@ -729,7 +729,6 @@
     <string name="text_3_fix_home_button_via_accessibility_butt">"3. Əlçatanlıq vasitəsilə Ana Ekran düyməsini düzəlt (Button Mapper)"</string>
     <string name="text_4_open_android_system_home_settings">"4. Android Sistem Ana Ekran Tənzimləmələrini aç"</string>
     <string name="text_5_day_forecast">"5 GÜNLÜK PROQNOZ"</string>
-    <string name="text_a_small_weather_display_on_home_with_a_5">"Ana ekranda 5 günlük proqnozlu kiçik hava göstəricisi (həmçinin Namaz Vaxtları məkanını sinxronlaşdırır)."</string>
     <string name="text_accessibility">"Əlçatanlıq"</string>
     <string name="text_accessibility_service_a268b7">"ƏLÇATANLIQ XİDMƏTİ"</string>
     <string name="text_accessibility_service_bb9182">"Əlçatanlıq Xidməti"</string>

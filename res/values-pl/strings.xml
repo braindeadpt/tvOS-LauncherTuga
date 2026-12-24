@@ -527,7 +527,6 @@
     <string name="language_option_title" formatted="false">"Polski"</string>
     <string name="language_option_description" formatted="false">"Użyj TV Bela w języku polskim"</string>
     <string name="power_service_desc">"Pozwala aplikacji TV Bela mapować przyciski pilota, otwierać panel sterowania nad dowolną aplikacją, usypiać telewizor (wyłączanie, wyłącznik czasowy) oraz zamykać aplikacje działające w tle."</string>
-    <string name="text_a_small_weather_display_on_home_with_a_5" formatted="false">"Niewielki widżet pogody na ekranie głównym z prognozą na 5 dni (synchronizuje także lokalizację godzin modlitwy)."</string>
     <string name="text_accessibility" formatted="false">"Ułatwienia dostępu"</string>
     <string name="text_accessibility_service_bb9182" formatted="false">"Usługa ułatwień dostępu"</string>
     <string name="text_active_in_accessibility" formatted="false">"Aktywna w ułatwieniach dostępu"</string>

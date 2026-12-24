@@ -827,7 +827,6 @@
     <string name="text_3_fix_home_button_via_accessibility_butt">"3. Åtgärda hemknappen via Tillgänglighet (Button Mapper)"</string>
     <string name="text_4_open_android_system_home_settings">"4. Öppna Android-systemets heminställningar"</string>
     <string name="text_5_day_forecast">"5-DYGNSPROGNOS"</string>
-    <string name="text_a_small_weather_display_on_home_with_a_5">"En liten vädervisning på hemskärmen med 5-dygnsprognos (synkroniserar även plats för bönetider)."</string>
     <string name="text_accessibility">"Tillgänglighet"</string>
     <string name="text_accessibility_service_bb9182">"Tillgänglighetstjänst"</string>
     <string name="text_account">"Konto"</string>

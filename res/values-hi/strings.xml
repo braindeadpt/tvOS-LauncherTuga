@@ -851,7 +851,6 @@
     <string name="text_3_fix_home_button_via_accessibility_butt">"3. एक्सेसिबिलिटी (Button Mapper) के ज़रिए होम बटन ठीक करें"</string>
     <string name="text_4_open_android_system_home_settings">"4. Android सिस्टम होम सेटिंग्स खोलें"</string>
     <string name="text_5_day_forecast">"5-दिन का पूर्वानुमान"</string>
-    <string name="text_a_small_weather_display_on_home_with_a_5">"होम पर 5-दिन के पूर्वानुमान के साथ मौसम का छोटा डिस्प्ले (नमाज़ के समय का स्थान भी सिंक करता है)।"</string>
     <string name="text_accessibility">"एक्सेसिबिलिटी"</string>
     <string name="text_accessibility_service_bb9182">"एक्सेसिबिलिटी सेवा"</string>
     <string name="text_account">"खाता"</string>

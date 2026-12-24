@@ -16,7 +16,7 @@
     <string name="text_4_open_android_system_home_settings" formatted="false">"4. Abrir definições de início do sistema Android"</string>
     <string name="text_5_day_forecast" formatted="false">"PREVISÃO DE 5 DIAS"</string>
     <string name="text_a_big_glass_clock_scenes_taking_turns" formatted="false">"Um grande relógio de vidro e cenas alternadas"</string>
-    <string name="text_a_small_weather_display_on_home_with_a_5" formatted="false">"Um pequeno mostrador de meteorologia no início com previsão de 5 dias (também sincroniza a localização das Horas de Oração)."</string>
+    <string name="text_a_small_weather_display_on_home_with_a_5" formatted="false">"Um pequeno mostrador de meteorologia no início com previsão de 5 dias."</string>
     <string name="text_about" formatted="false">"Sobre"</string>
     <string name="text_accessibility" formatted="false">"Acessibilidade"</string>
     <string name="text_accessibility_service_a268b7" formatted="false">"SERVIÇO DE ACESSIBILIDADE"</string>
@@ -1860,8 +1860,7 @@ Se foi um técnico a instalar este launcher, as ferramentas dele normalmente faz
     <string name="privacy_detail_topmedia" formatted="false">"Catálogos e cartazes da Cinemeta (v3-cinemeta.strem.io): apenas o endereço IP."</string>
     <string name="privacy_detail_football" formatted="false">"Resultados de futebol da ESPN: endereço IP e as ligas escolhidas."</string>
     <string name="privacy_detail_cinemas" formatted="false">"Sites de cinema e cartazes: apenas o endereço IP."</string>
-    <string name="privacy_detail_bible" formatted="false">"Versículo do dia de bible.com: apenas o endereço IP."</string>
-    <string name="privacy_detail_prayer" formatted="false">"Horas de oração de api.aladhan.com: as coordenadas da sua cidade."</string>
+    <string name="privacy_detail_releases" formatted="false">"JustWatch e TMDB (datas de estreia em streaming e cartazes): apenas o endereço IP."</string>
     <string name="privacy_inv_search_title" formatted="false">"Pesquisa e sugestões"</string>
     <string name="privacy_inv_search_detail" formatted="false">"Quando escreve na pesquisa ou escolhe sugestões online, o JustWatch, o TMDB ou a Cinemeta recebem o que escreveu. Desligado por omissão; só sai o que escrever."</string>
     <string name="privacy_inv_updates_title" formatted="false">"Atualizações"</string>

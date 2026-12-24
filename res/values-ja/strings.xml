@@ -851,7 +851,6 @@
     <string name="text_3_fix_home_button_via_accessibility_butt">"3. ユーザー補助でホームボタンを修正 (Button Mapper)"</string>
     <string name="text_4_open_android_system_home_settings">"4. Android システムのホーム設定を開く"</string>
     <string name="text_5_day_forecast">"5日間の天気予報"</string>
-    <string name="text_a_small_weather_display_on_home_with_a_5">"ホーム画面に5日間の天気予報付きの小さな天気ウィジェットを表示します（礼拝時間の位置情報も同期します）。"</string>
     <string name="text_accessibility">"ユーザー補助"</string>
     <string name="text_accessibility_service_bb9182">"ユーザー補助サービス"</string>
     <string name="text_account">"アカウント"</string>

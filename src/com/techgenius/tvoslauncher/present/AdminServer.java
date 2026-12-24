@@ -447,7 +447,7 @@ final class AdminServer {
         }
         long len = f.length();
         String head = "HTTP/1.1 200 OK\r\nContent-Type: " + m.mimeType + "\r\nContent-Length: " + len
-                + "\r\nCache-Control: private, max-age=3600\r\nAccess-Control-Allow-Origin: *\r\nConnection: close\r\n\r\n";
+                + "\r\nCache-Control: private, max-age=3600\r\nConnection: close\r\n\r\n";
         out.write(head.getBytes(StandardCharsets.ISO_8859_1));
         try (InputStream in = new FileInputStream(f)) {
             copy(in, out, len);
@@ -550,9 +550,6 @@ final class AdminServer {
         String head = "HTTP/1.1 " + status + " " + reason(status) + "\r\n"
                 + "Content-Type: " + type + "\r\n"
                 + "Content-Length: " + body.length + "\r\n"
-                + "Access-Control-Allow-Origin: *\r\n"
-                + "Access-Control-Allow-Headers: Authorization, Content-Type, X-File-Name, X-File-Type\r\n"
-                + "Access-Control-Allow-Methods: GET, POST, PUT, DELETE, OPTIONS\r\n"
                 + "Cache-Control: no-store\r\n"
                 + "Connection: close\r\n\r\n";
         out.write(head.getBytes(StandardCharsets.ISO_8859_1));
