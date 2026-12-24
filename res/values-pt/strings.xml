@@ -1845,6 +1845,7 @@ Se foi um técnico a instalar este launcher, as ferramentas dele normalmente faz
     <string name="setup_advanced_modes_desc" formatted="false">"Opções para técnicos: depuração persistente e emparelhamento sem fios"</string>
     <string name="setup_advanced_modes_subtitle" formatted="false">"Estes modos usam ADB (Android Debug Bridge). Escolha um apenas se souber para que serve."</string>
     <string name="text_update_not_newer_cannot_update" formatted="false">"A atualização não é mais recente do que a versão instalada: não é possível atualizar no lugar."</string>
+    <string name="text_upload_length_required" formatted="false">"Envio rejeitado: o pedido não indica o tamanho do ficheiro."</string>
     <string name="text_upload_too_large" formatted="false">"O ficheiro é demasiado grande. Os envios estão limitados a 256 MB."</string>
     <string name="text_pick_folder_again_saf" formatted="false">"Escolha a pasta novamente para a TV poder aceder"</string>
     <string name="text_choose_an_image" formatted="false">"Escolher uma imagem"</string>

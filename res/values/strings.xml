@@ -1827,6 +1827,7 @@ If a technician installed this launcher for you, their tooling normally does thi
     <string name="setup_advanced_modes_desc" formatted="false">"Technician options: persistent debugging and wireless pairing"</string>
     <string name="setup_advanced_modes_subtitle" formatted="false">"These modes use ADB (Android Debug Bridge). Pick one only if you know why you need it."</string>
     <string name="text_update_not_newer_cannot_update" formatted="false">"The update is not newer than the installed version: cannot update in-place."</string>
+    <string name="text_upload_length_required" formatted="false">"Upload rejected: the request does not state the file size."</string>
     <string name="text_upload_too_large" formatted="false">"The file is too large. Uploads are limited to 256 MB."</string>
     <string name="text_pick_folder_again_saf" formatted="false">"Choose the folder again so the TV can access it"</string>
     <string name="text_choose_an_image" formatted="false">"Choose an image"</string>

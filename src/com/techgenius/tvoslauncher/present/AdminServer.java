@@ -303,6 +303,14 @@ final class AdminServer {
     static final long MAX_JSON_BYTES = 1024 * 1024;
 
     private void upload(Req r, OutputStream out) throws Exception {
+        if (r.contentLength <= 0) {
+            // No Content-Length: the byte cap cannot be enforced in the safe direction
+            // (an unknown-length body would either copy nothing or read unbounded).
+            // Browser uploads always carry a length, so only odd clients ever see this.
+            drain(r);
+            json(out, 411, new JSONObject().put("error", I18n.resourceString(AdminServer.this.context, R.string.text_upload_length_required)));
+            return;
+        }
         if (r.contentLength > MAX_UPLOAD_BYTES + 1024 * 1024) {
             drain(r);
             json(out, 413, new JSONObject().put("error", I18n.resourceString(AdminServer.this.context, R.string.text_upload_too_large)));
@@ -566,6 +574,7 @@ final class AdminServer {
             case 403: return "Forbidden";
             case 404: return "Not Found";
             case 409: return "Conflict";
+            case 411: return "Length Required";
             case 413: return "Payload Too Large";
             default: return "Internal Server Error";
         }
