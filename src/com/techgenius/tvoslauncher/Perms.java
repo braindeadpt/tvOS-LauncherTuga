@@ -17,21 +17,11 @@ import android.provider.Settings;
  *   screen (Android 11+ opens tvOS Launcher's own switch directly).
  */
 final class Perms {
-    static final int REQ_LOCATION = 41;
-
     private Perms() {
     }
 
     static ComponentName listener(Activity a) {
         return new ComponentName(a, MediaWatchService.class);
-    }
-
-    static boolean hasLocation(Activity a) {
-        try {
-            return a != null && a.checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED;
-        } catch (Throwable t) {
-            return false;
-        }
     }
 
     static Intent accessibilityScreen(Activity a) {
@@ -63,10 +53,6 @@ final class Perms {
         } catch (Throwable t) {
             return false;
         }
-    }
-
-    static void requestLocation(Activity a) {
-        if (!hasLocation(a)) a.requestPermissions(new String[]{Manifest.permission.ACCESS_FINE_LOCATION}, REQ_LOCATION);
     }
 
     static void requestListener(Activity a) {

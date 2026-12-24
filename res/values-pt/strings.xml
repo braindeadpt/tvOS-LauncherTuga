@@ -16,7 +16,7 @@
     <string name="text_4_open_android_system_home_settings" formatted="false">"4. Abrir definições de início do sistema Android"</string>
     <string name="text_5_day_forecast" formatted="false">"PREVISÃO DE 5 DIAS"</string>
     <string name="text_a_big_glass_clock_scenes_taking_turns" formatted="false">"Um grande relógio de vidro e cenas alternadas"</string>
-    <string name="text_a_small_weather_display_on_home_with_a_5" formatted="false">"Um pequeno mostrador de meteorologia no início com previsão de 5 dias (também sincroniza a localização das Horas de Oração)."</string>
+    <string name="text_a_small_weather_display_on_home_with_a_5" formatted="false">"Um pequeno mostrador de meteorologia no início com previsão de 5 dias."</string>
     <string name="text_about" formatted="false">"Sobre"</string>
     <string name="text_accessibility" formatted="false">"Acessibilidade"</string>
     <string name="text_accessibility_service_a268b7" formatted="false">"SERVIÇO DE ACESSIBILIDADE"</string>
@@ -1844,4 +1844,28 @@ Se foi um técnico a instalar este launcher, as ferramentas dele normalmente faz
     <string name="app_name_continue_watching" formatted="false">"TV Bela – Continuar a ver"</string>
     <string name="setup_advanced_modes_desc" formatted="false">"Opções para técnicos: depuração persistente e emparelhamento sem fios"</string>
     <string name="setup_advanced_modes_subtitle" formatted="false">"Estes modos usam ADB (Android Debug Bridge). Escolha um apenas se souber para que serve."</string>
+    <string name="text_update_not_newer_cannot_update" formatted="false">"A atualização não é mais recente do que a versão instalada: não é possível atualizar no lugar."</string>
+    <string name="text_upload_length_required" formatted="false">"Envio rejeitado: o pedido não indica o tamanho do ficheiro."</string>
+    <string name="text_upload_too_large" formatted="false">"O ficheiro é demasiado grande. Os envios estão limitados a 256 MB."</string>
+    <string name="text_pick_folder_again_saf" formatted="false">"Escolha a pasta novamente para a TV poder aceder"</string>
+    <string name="text_choose_an_image" formatted="false">"Escolher uma imagem"</string>
+    <string name="settings_backup_saf_saved" formatted="false">"As suas definições foram guardadas no ficheiro escolhido."</string>
+    <string name="settings_backup_saf_restored" formatted="false">"As suas definições foram restauradas. A aplicação vai recarregar."</string>
+    <string name="text_privacy" formatted="false">"Privacidade"</string>
+    <string name="privacy_wizard_subtitle" formatted="false">"O que liga à internet a partir do seu ecrã inicial. Tudo é opcional e pode ser alterado mais tarde em Definições - Privacidade."</string>
+    <string name="privacy_switches_section" formatted="false">"O que pode ligar-se"</string>
+    <string name="privacy_switches_note" formatted="false">"Desligar uma função corta por completo o seu acesso à internet. Nada mais é enviado: não há estatísticas, nem rastreio, nem contas."</string>
+    <string name="privacy_inventory_section" formatted="false">"Para onde vão os seus dados"</string>
+    <string name="privacy_detail_weather" formatted="false">"Open-Meteo (previsão, pesquisa de cidades) e ipwho.is (localização aproximada pelo IP, só se não escolher cidade): endereço IP e coordenadas."</string>
+    <string name="privacy_detail_news" formatted="false">"Fontes de notícias RTP / Notícias ao Minuto / CNN Portugal: apenas o endereço IP, nada é pesquisado nem enviado."</string>
+    <string name="privacy_detail_topmedia" formatted="false">"Catálogos e cartazes da Cinemeta (v3-cinemeta.strem.io): apenas o endereço IP."</string>
+    <string name="privacy_detail_football" formatted="false">"Resultados de futebol da ESPN: endereço IP e as ligas escolhidas."</string>
+    <string name="privacy_detail_cinemas" formatted="false">"Sites de cinema e cartazes: apenas o endereço IP."</string>
+    <string name="privacy_detail_releases" formatted="false">"JustWatch e TMDB (datas de estreia em streaming e cartazes): apenas o endereço IP."</string>
+    <string name="privacy_inv_search_title" formatted="false">"Pesquisa e sugestões"</string>
+    <string name="privacy_inv_search_detail" formatted="false">"Quando escreve na pesquisa ou escolhe sugestões online, o JustWatch, o TMDB ou a Cinemeta recebem o que escreveu. Desligado por omissão; só sai o que escrever."</string>
+    <string name="privacy_inv_updates_title" formatted="false">"Atualizações"</string>
+    <string name="privacy_inv_updates_detail" formatted="false">"O GitHub (api.github.com) é consultado sobre novas versões da TV Bela: apenas o endereço IP. Nenhum dado seu é enviado."</string>
+    <string name="privacy_inv_reddit_title" formatted="false">"Fundos do Reddit"</string>
+    <string name="privacy_inv_reddit_detail" formatted="false">"Apenas se escolher uma cena do Reddit: as imagens vêm de reddit.com. Apenas o endereço IP."</string>
 </resources>

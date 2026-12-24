@@ -1,0 +1,7 @@
+candidate IPs resolved: 34 entries
+
+remote IPs observed on ports 80/443 during 240s:
+    0.2s  188.40.99.226    CANDIDATE: api.open-meteo.com
+    6.7s  95.95.254.56     CANDIDATE: site.api.espn.com
+
+note: IPs behind shared CDNs (Cloudflare/Fastly) are indicative, not proof; match with logcat.

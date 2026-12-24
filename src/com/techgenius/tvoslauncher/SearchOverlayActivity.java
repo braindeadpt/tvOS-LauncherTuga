@@ -217,10 +217,7 @@ public class SearchOverlayActivity extends Activity {
     @Override
     public void onRequestPermissionsResult(int req, String[] perms, int[] grants) {
         super.onRequestPermissionsResult(req, perms, grants);
-        if (req == SearchPanel.REQ_MIC && search != null) {
-            boolean granted = grants.length > 0 && grants[0] == PackageManager.PERMISSION_GRANTED;
-            search.onMicPermission(granted);
-        }
+
     }
 
     void finishOverlay() {

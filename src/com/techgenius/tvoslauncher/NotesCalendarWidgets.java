@@ -15,7 +15,6 @@ import android.graphics.drawable.GradientDrawable;
 import android.net.Uri;
 import android.os.Handler;
 import android.os.Looper;
-import android.provider.CalendarContract;
 import android.text.InputType;
 import android.text.TextUtils;
 import android.util.TypedValue;
@@ -55,7 +54,6 @@ import java.util.concurrent.Executors;
  */
 final class NotesCalendarWidgets {
 
-    static final int REQ_CALENDAR_PERM = 7305;
 
     private static final String PREF = "home_dashboard_prefs";
     private static final String KEY_NOTES_TITLE = "notes_title";
@@ -549,10 +547,7 @@ final class NotesCalendarWidgets {
         boolean allDay;
     }
 
-    static boolean hasCalendarPermission(Context c) {
-        return c != null && c.checkSelfPermission(Manifest.permission.READ_CALENDAR)
-                == PackageManager.PERMISSION_GRANTED;
-    }
+
 
     static String getIcalUrl(Context c) {
         return prefs(c).getString(KEY_CAL_ICAL_URL, "").trim();
@@ -644,53 +639,6 @@ final class NotesCalendarWidgets {
         for (CalEvent ev : getLocalEvents(c)) {
             if (ev.startMs >= startWin && ev.startMs <= endWin) {
                 merged.add(ev);
-            }
-        }
-
-        // 2) Android System / Google Calendar sync via CalendarContract.Instances
-        if (hasCalendarPermission(c)) {
-            Cursor cur = null;
-            try {
-                Uri.Builder builder = CalendarContract.Instances.CONTENT_URI.buildUpon();
-                ContentUris.appendId(builder, startWin);
-                ContentUris.appendId(builder, endWin);
-                String[] proj = {
-                    CalendarContract.Instances.EVENT_ID,
-                    CalendarContract.Instances.TITLE,
-                    CalendarContract.Instances.BEGIN,
-                    CalendarContract.Instances.ALL_DAY,
-                    CalendarContract.Instances.EVENT_LOCATION
-                };
-                cur = c.getContentResolver().query(
-                        builder.build(), proj, null, null, CalendarContract.Instances.BEGIN + " ASC");
-                if (cur != null) {
-                    int count = 0;
-                    while (cur.moveToNext() && count < 40) {
-                        String title = cur.isNull(1) ? "" : cur.getString(1);
-                        if (title == null || title.trim().isEmpty()) continue;
-                        long begin = cur.getLong(2);
-                        boolean allDay = cur.getInt(3) != 0;
-                        // All-day events in CalendarContract are stored in UTC midnight; adjust to local date start
-                        if (allDay) {
-                            begin = utcMidnightToLocalMidnight(begin);
-                        }
-                        if (begin < startWin || begin > endWin) continue;
-                        CalEvent ev = new CalEvent();
-                        ev.id = "dev_" + cur.getLong(0) + "_" + begin;
-                        ev.title = title.trim();
-                        ev.startMs = begin;
-                        ev.allDay = allDay;
-                        ev.location = cur.isNull(4) ? "" : (cur.getString(4) != null ? cur.getString(4).trim() : "");
-                        ev.source = "device";
-                        merged.add(ev);
-                        count++;
-                    }
-                }
-            } catch (Throwable ignored) {
-            } finally {
-                if (cur != null) {
-                    try { cur.close(); } catch (Throwable ignored) { }
-                }
             }
         }
 
@@ -1055,15 +1003,6 @@ final class NotesCalendarWidgets {
         p1.setMarginEnd(dp(host, 8));
         actionsRow.addView(addEvBtn, p1);
 
-        boolean permGranted = hasCalendarPermission(host);
-        TextView syncBtn = HomeDashboard.createActionPill(host, permGranted
-                ? I18n.resourceString(host, R.string.cal_google_synced)
-                : I18n.resourceString(host, R.string.cal_sync_google));
-        LinearLayout.LayoutParams p2 = new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        p2.setMarginEnd(dp(host, 8));
-        actionsRow.addView(syncBtn, p2);
-
         String icalUrl = getIcalUrl(host);
         TextView icalBtn = HomeDashboard.createActionPill(host, icalUrl.isEmpty()
                 ? I18n.resourceString(host, R.string.cal_ical_url_btn)
@@ -1198,16 +1137,6 @@ final class NotesCalendarWidgets {
             reload[0].run();
             HomeDashboard.refreshHostDashboardAndFocus(host, HomeDashboard.WIDGET_CALENDAR);
         }));
-
-        syncBtn.setOnClickListener(v -> {
-            if (!hasCalendarPermission(host)) {
-                d.dismiss();
-                host.requestPermissions(new String[]{Manifest.permission.READ_CALENDAR}, REQ_CALENDAR_PERM);
-            } else {
-                reload[0].run();
-                host.toast(I18n.resourceString(host, R.string.cal_synced_toast));
-            }
-        });
 
         icalBtn.setOnClickListener(v -> promptIcalUrlDialog(host, () -> {
             d.dismiss();

@@ -24,19 +24,17 @@ import java.util.Map;
 import java.util.TimeZone;
 
 /**
- * Current weather and a 5-day forecast from free services that need no key: Open-Meteo,
- * MET Norway (Yr) and wttr.in. The chosen source is tried first and the others are fallbacks.
- * The location comes from the internet address (ipapi.co, ipwho.is, geojs.io) unless a city is
- * chosen in Settings. Every source is stored in one format, cached, and refreshed on a schedule
- * (every 15 minutes by default).
+ * Current weather and a 5-day forecast from Open-Meteo (free, no key, open source; the same
+ * provider covers the city search, so fewer third parties see the device's requests).
+ * The location comes from the internet address (ipwho.is) unless a city is chosen in Settings.
+ * The forecast is cached and refreshed on a schedule (every 15 minutes by default).
  */
 final class Weather {
     static final String PREFS = "weather";
     static final String K_ENABLED = "enabled", K_UNITS = "units", K_PLACE = "place", K_LAT = "lat", K_LON = "lon",
             K_MANUAL = "manual", K_SOURCE = "source", K_REFRESH = "refresh_min",
             K_CACHE = "cache2", K_CACHE_AT = "cache_at", K_CACHE_KEY = "cache_key";
-    static final String SRC_OPEN_METEO = "openmeteo", SRC_MET = "met", SRC_WTTR = "wttr";
-    static final String[] SOURCES = {SRC_OPEN_METEO, SRC_MET, SRC_WTTR};
+    static final String SRC_OPEN_METEO = "openmeteo";
     static final int[] REFRESH_CHOICES = {10, 15, 30, 60};
     static final String UA = "tvOSLauncher/2.0 (Android TV launcher)";
 
@@ -68,11 +66,11 @@ final class Weather {
     }
 
     static String source(Context c) {
-        return prefs(c).getString(K_SOURCE, SRC_OPEN_METEO);
+        return SRC_OPEN_METEO;
     }
 
     static String sourceName(String s) {
-        return s.equals(SRC_MET) ? "MET Norway" : s.equals(SRC_WTTR) ? "wttr.in" : "Open-Meteo";
+        return "Open-Meteo";
     }
 
     /** Minutes between updates (15 by default). */
@@ -249,20 +247,12 @@ final class Weather {
                     lon = ll[1];
                 }
                 boolean f = units(c).equals("f");
-                // The chosen source first, then the others.
-                List<String> order = new ArrayList<>();
-                order.add(source(c));
-                for (String s : SOURCES) if (!order.contains(s)) order.add(s);
                 Data d = null;
-                for (String s : order) {
-                    try {
-                        d = s.equals(SRC_MET) ? fetchMet(lat, lon, f) : s.equals(SRC_WTTR) ? fetchWttr(lat, lon, f)
-                                : fetchOpenMeteo(lat, lon, f);
-                        d.source = s;
-                        break;
-                    } catch (Exception ignored) {
-                        // try the next source
-                    }
+                try {
+                    d = fetchOpenMeteo(lat, lon, f);
+                    d.source = SRC_OPEN_METEO;
+                } catch (Exception ignored) {
+                    // keep showing the last forecast
                 }
                 if (d != null) {
                     if (!place.isEmpty() || d.place.isEmpty()) d.place = place;
@@ -325,180 +315,6 @@ final class Weather {
         return d;
     }
 
-    /** MET Norway (Yr) Locationforecast: UTC time series in \u00b0C and m/s; days grouped locally. */
-    private static Data fetchMet(double lat, double lon, boolean f) throws Exception {
-        JSONObject j = new JSONObject(get(String.format(Locale.US,
-                "https://api.met.no/weatherapi/locationforecast/2.0/compact?lat=%.4f&lon=%.4f", lat, lon)));
-        JSONArray ts = j.getJSONObject("properties").getJSONArray("timeseries");
-        SimpleDateFormat iso = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss'Z'", Locale.US);
-        iso.setTimeZone(TimeZone.getTimeZone("UTC"));
-        SimpleDateFormat ymd = new SimpleDateFormat("yyyy-MM-dd", Locale.US);
-        Data d = new Data();
-        d.windUnit = f ? "mph" : "km/h";
-        long now = System.currentTimeMillis();
-        Map<String, Day> days = new LinkedHashMap<>();
-        Map<String, Long> noonGap = new LinkedHashMap<>();
-        boolean first = true;
-        for (int i = 0; i < ts.length(); i++) {
-            JSONObject e = ts.getJSONObject(i);
-            long t = iso.parse(e.getString("time")).getTime();
-            JSONObject data = e.getJSONObject("data");
-            JSONObject inst = data.getJSONObject("instant").getJSONObject("details");
-            double c = inst.getDouble("air_temperature");
-            String sym = symbol(data, "next_1_hours");
-            if (sym == null) sym = symbol(data, "next_6_hours");
-            if (first && t <= now + 3600000L) {
-                double ws = inst.optDouble("wind_speed", 0), rh = inst.optDouble("relative_humidity", 50);
-                d.temp = temp(c, f);
-                d.feels = temp(apparent(c, rh, ws), f);
-                d.humidity = (int) Math.round(rh);
-                d.wind = (int) Math.round(f ? ws * 2.237 : ws * 3.6);
-                d.code = metCode(sym);
-                d.day = sym == null || !sym.contains("night");
-                first = false;
-            }
-            if (t >= now - 3600000L && t <= now + 24 * 3600000L && data.has("next_1_hours")) {
-                Hour x = new Hour();
-                x.time = t;
-                x.temp = temp(c, f);
-                x.code = metCode(sym);
-                x.day = sym == null || !sym.contains("night");
-                d.hours.add(x);
-            }
-            String date = ymd.format(new Date(t));
-            Day day = days.get(date);
-            if (day == null) {
-                day = new Day();
-                day.date = date;
-                day.max = Integer.MIN_VALUE;
-                day.min = Integer.MAX_VALUE;
-                day.code = 3;
-                days.put(date, day);
-            }
-            day.max = Math.max(day.max, temp(c, f));
-            day.min = Math.min(day.min, temp(c, f));
-            // The day's weather: the symbol nearest midday.
-            Calendar cal = Calendar.getInstance();
-            cal.setTimeInMillis(t);
-            long gap = Math.abs(cal.get(Calendar.HOUR_OF_DAY) - 12);
-            Long best = noonGap.get(date);
-            String daySym = symbol(data, "next_6_hours");
-            if (daySym == null) daySym = sym;
-            if (daySym != null && (best == null || gap < best)) {
-                noonGap.put(date, gap);
-                day.code = metCode(daySym);
-            }
-        }
-        if (first) throw new Exception("No current data");
-        d.days.addAll(days.values());
-        return d;
-    }
-
-    /** wttr.in JSON: current conditions and 3 days in 3-hour steps, local time. */
-    private static Data fetchWttr(double lat, double lon, boolean f) throws Exception {
-        JSONObject j = new JSONObject(get(String.format(Locale.US, "https://wttr.in/%.4f,%.4f?format=j1", lat, lon)));
-        JSONObject cur = j.getJSONArray("current_condition").getJSONObject(0);
-        Data d = new Data();
-        d.windUnit = f ? "mph" : "km/h";
-        d.temp = cur.getInt(f ? "temp_F" : "temp_C");
-        d.feels = cur.optInt(f ? "FeelsLikeF" : "FeelsLikeC", d.temp);
-        d.humidity = cur.optInt("humidity");
-        d.wind = cur.optInt(f ? "windspeedMiles" : "windspeedKmph");
-        d.code = wwoCode(cur.optInt("weatherCode", 116));
-        int hourNow = Calendar.getInstance().get(Calendar.HOUR_OF_DAY);
-        d.day = hourNow >= 6 && hourNow < 18;
-        try {
-            d.place = j.getJSONArray("nearest_area").getJSONObject(0).getJSONArray("areaName").getJSONObject(0).getString("value");
-        } catch (Exception ignored) {
-            // no area name
-        }
-        SimpleDateFormat local = new SimpleDateFormat("yyyy-MM-dd HHmm", Locale.US);
-        JSONArray w = j.getJSONArray("weather");
-        for (int i = 0; i < w.length(); i++) {
-            JSONObject o = w.getJSONObject(i);
-            Day x = new Day();
-            x.date = o.getString("date");
-            x.max = o.getInt(f ? "maxtempF" : "maxtempC");
-            x.min = o.getInt(f ? "mintempF" : "mintempC");
-            JSONArray hr = o.getJSONArray("hourly");
-            x.code = 3;
-            x.rain = 0;
-            for (int k = 0; k < hr.length(); k++) {
-                JSONObject h = hr.getJSONObject(k);
-                int hhmm = h.getInt("time");
-                int code = wwoCode(h.optInt("weatherCode", 116));
-                if (hhmm == 1200) x.code = code;
-                x.rain = Math.max(x.rain, h.optInt("chanceofrain", 0));
-                Hour hour = new Hour();
-                hour.time = local.parse(x.date + " " + String.format(Locale.US, "%04d", hhmm)).getTime();
-                hour.temp = h.getInt(f ? "tempF" : "tempC");
-                hour.code = code;
-                hour.day = hhmm >= 600 && hhmm < 1800;
-                d.hours.add(hour);
-            }
-            d.days.add(x);
-        }
-        // 3-hour steps: keep the step containing now as the first hour.
-        long now = System.currentTimeMillis();
-        List<Hour> keep = new ArrayList<>();
-        for (Hour h : d.hours) if (h.time + 3 * 3600000L > now) keep.add(h);
-        if (!keep.isEmpty()) keep.get(0).time = Math.max(keep.get(0).time, localHourStart());
-        d.hours.clear();
-        d.hours.addAll(keep);
-        return d;
-    }
-
-    private static String symbol(JSONObject data, String period) {
-        JSONObject p = data.optJSONObject(period);
-        if (p == null || p.optJSONObject("summary") == null) return null;
-        return p.optJSONObject("summary").optString("symbol_code", null);
-    }
-
-    /** MET Norway symbol \u2192 WMO weather code. */
-    static int metCode(String sym) {
-        if (sym == null) return 3;
-        String s = sym.replace("_day", "").replace("_night", "").replace("_polartwilight", "");
-        if (s.contains("thunder")) return 95;
-        if (s.contains("snow")) return s.startsWith("heavy") ? 75 : s.startsWith("light") ? 71 : 73;
-        if (s.contains("sleet")) return 66;
-        if (s.contains("rain")) {
-            if (s.contains("showers")) return s.startsWith("heavy") ? 82 : 80;
-            return s.startsWith("heavy") ? 65 : s.startsWith("light") ? 61 : 63;
-        }
-        switch (s) {
-            case "clearsky": return 0;
-            case "fair": return 1;
-            case "partlycloudy": return 2;
-            case "fog": return 45;
-            default: return 3;
-        }
-    }
-
-    /** World Weather Online code (used by wttr.in) \u2192 WMO weather code. */
-    static int wwoCode(int c) {
-        switch (c) {
-            case 113: return 0;
-            case 116: return 2;
-            case 143: case 248: case 260: return 45;
-            case 176: case 263: case 266: case 293: case 296: case 353: return 61;
-            case 299: case 302: case 356: return 63;
-            case 305: case 308: case 359: return 65;
-            case 179: case 227: case 323: case 326: case 368: return 71;
-            case 329: case 332: case 335: case 371: return 73;
-            case 230: case 338: case 392: case 395: return 75;
-            case 182: case 185: case 281: case 284: case 311: case 314: case 317: case 320:
-            case 350: case 362: case 365: case 374: case 377: return 66;
-            case 200: case 386: case 389: return 95;
-            default: return 3;
-        }
-    }
-
-    /** Apparent temperature (Australian BoM formula), \u00b0C from \u00b0C, % humidity and m/s wind. */
-    static double apparent(double t, double rh, double ws) {
-        double e = rh / 100 * 6.105 * Math.exp(17.27 * t / (237.7 + t));
-        return t + 0.33 * e - 0.70 * ws - 4.00;
-    }
-
     /** Start of the current hour in local time (half-hour time zones such as India included). */
     static long localHourStart() {
         Calendar cal = Calendar.getInstance();
@@ -518,22 +334,17 @@ final class Weather {
 
     // ---------------------------------------------------------------- location
 
-    /** Approximate location from the internet address; returns the city name. */
+    /**
+     * Approximate location from the internet address; returns the city name.
+     * One service only (ipwho.is: free with no key or registration, HTTPS): the device's IP
+     * goes to a single third party instead of three.
+     */
     private static String locate(double[] out) throws Exception {
-        String[] services = {"https://ipapi.co/json/", "https://ipwho.is/", "https://get.geojs.io/v1/ip/geo.json"};
-        Exception last = null;
-        for (String url : services) {
-            try {
-                JSONObject j = new JSONObject(get(url));
-                if (!j.has("latitude") || j.optBoolean("error") || !j.optBoolean("success", true)) continue;
-                out[0] = Double.parseDouble(j.getString("latitude"));
-                out[1] = Double.parseDouble(j.getString("longitude"));
-                return j.optString("city", "");
-            } catch (Exception e) {
-                last = e;
-            }
-        }
-        throw last != null ? last : new Exception("No location");
+        JSONObject j = new JSONObject(get("https://ipwho.is/"));
+        if (!j.has("latitude") || !j.optBoolean("success", true)) throw new Exception("No location");
+        out[0] = Double.parseDouble(j.getString("latitude"));
+        out[1] = Double.parseDouble(j.getString("longitude"));
+        return j.optString("city", "");
     }
 
     static final class Place {
@@ -595,10 +406,6 @@ final class Weather {
         else e.putBoolean(K_MANUAL, true).putString(K_PLACE, pl.name)
                 .putFloat(K_LAT, (float) pl.lat).putFloat(K_LON, (float) pl.lon);
         e.remove(K_CACHE_AT).apply();
-        if (HomeDashboard.isPrayerLocationAuto(c)) {
-            HomeDashboard.invalidatePrayerCache(c);
-            HomeDashboard.fetchPrayerTimes(c, true, null);
-        }
     }
 
     /** WMO weather code -> short description, as Apple Weather words it. */

@@ -26,9 +26,23 @@ final class Pairing {
     /**
      * Returns a new token when the PIN matches, else null. Each paired browser keeps its own token
      * (phones, laptops...), up to the last 20; pairing one no longer signs out the others.
+     * Wrong guesses are rate-limited with a growing wait: the PIN has only a million combinations
+     * and the server answers on the local network, so each failure doubles the lockout
+     * (1 s, 2 s, 4 s… capped at 60 s). A successful pairing resets the counter.
      */
-    String pair(String candidate) {
-        if (candidate == null || !candidate.trim().equals(pin)) return null;
+    private int failures = 0;
+    private long blockedUntil = 0;
+
+    synchronized String pair(String candidate) {
+        long now = System.currentTimeMillis();
+        if (now < blockedUntil) return null;
+        if (candidate == null || !candidate.trim().equals(pin)) {
+            failures++;
+            blockedUntil = now + Math.min(1000L << Math.min(failures - 1, 6), 60_000L);
+            return null;
+        }
+        failures = 0;
+        blockedUntil = 0;
         String token = UUID.randomUUID().toString() + UUID.randomUUID().toString();
         java.util.List<String> list = tokens();
         list.add(token);

@@ -82,7 +82,7 @@
     <string name="text_4_open_android_system_home_settings" formatted="false">"4. Open Android System Home Settings"</string>
     <string name="text_5_day_forecast" formatted="false">"5-DAY FORECAST"</string>
     <string name="text_a_big_glass_clock_scenes_taking_turns" formatted="false">"A big glass clock, scenes taking turns"</string>
-    <string name="text_a_small_weather_display_on_home_with_a_5" formatted="false">"A small weather display on Home with a 5-day forecast (also syncs Prayer Times location)."</string>
+    <string name="text_a_small_weather_display_on_home_with_a_5" formatted="false">"A small weather display on Home with a 5-day forecast."</string>
     <string name="text_about" formatted="false">"About"</string>
     <string name="text_accessibility" formatted="false">"Accessibility"</string>
     <string name="text_accessibility_service_a268b7" formatted="false">"ACCESSIBILITY SERVICE"</string>
@@ -1826,4 +1826,28 @@ If a technician installed this launcher for you, their tooling normally does thi
     <string name="app_name_continue_watching" formatted="false">"TV Bela – Continue Watching"</string>
     <string name="setup_advanced_modes_desc" formatted="false">"Technician options: persistent debugging and wireless pairing"</string>
     <string name="setup_advanced_modes_subtitle" formatted="false">"These modes use ADB (Android Debug Bridge). Pick one only if you know why you need it."</string>
+    <string name="text_update_not_newer_cannot_update" formatted="false">"The update is not newer than the installed version: cannot update in-place."</string>
+    <string name="text_upload_length_required" formatted="false">"Upload rejected: the request does not state the file size."</string>
+    <string name="text_upload_too_large" formatted="false">"The file is too large. Uploads are limited to 256 MB."</string>
+    <string name="text_pick_folder_again_saf" formatted="false">"Choose the folder again so the TV can access it"</string>
+    <string name="text_choose_an_image" formatted="false">"Choose an image"</string>
+    <string name="settings_backup_saf_saved" formatted="false">"Your settings were saved to the file you chose."</string>
+    <string name="settings_backup_saf_restored" formatted="false">"Your settings were restored. The app will reload."</string>
+    <string name="text_privacy" formatted="false">"Privacy"</string>
+    <string name="privacy_wizard_subtitle" formatted="false">"What connects to the internet from your home screen. Everything is optional and can be changed later in Settings - Privacy."</string>
+    <string name="privacy_switches_section" formatted="false">"What may connect"</string>
+    <string name="privacy_switches_note" formatted="false">"Turning a function off stops its internet access completely. Nothing else is sent anywhere: there is no analytics, no tracking and no account."</string>
+    <string name="privacy_inventory_section" formatted="false">"Where your data goes"</string>
+    <string name="privacy_detail_weather" formatted="false">"Open-Meteo (forecast, city search) and ipwho.is (coarse location from the IP, only if no city is chosen): IP address and coordinates."</string>
+    <string name="privacy_detail_news" formatted="false">"RTP / Noticias ao Minuto / CNN Portugal news feeds: IP address only, nothing is searched or sent."</string>
+    <string name="privacy_detail_topmedia" formatted="false">"Cinemeta (v3-cinemeta.strem.io) catalogues and poster images: IP address only."</string>
+    <string name="privacy_detail_football" formatted="false">"ESPN football scoreboards: IP address and the chosen leagues."</string>
+    <string name="privacy_detail_cinemas" formatted="false">"Cinema listing sites and poster images: IP address only."</string>
+    <string name="privacy_detail_releases" formatted="false">"JustWatch and TMDB (streaming release dates and posters): IP address only."</string>
+    <string name="privacy_inv_search_title" formatted="false">"Search and suggestions"</string>
+    <string name="privacy_inv_search_detail" formatted="false">"When you type in search or pick online suggestions, JustWatch, TMDB or Cinemeta are asked about what you typed. Off by default; only what you type leaves."</string>
+    <string name="privacy_inv_updates_title" formatted="false">"Updates"</string>
+    <string name="privacy_inv_updates_detail" formatted="false">"GitHub (api.github.com) is asked about new versions of TV Bela: IP address only. No data about you is sent."</string>
+    <string name="privacy_inv_reddit_title" formatted="false">"Reddit wallpapers"</string>
+    <string name="privacy_inv_reddit_detail" formatted="false">"Only if you choose a Reddit scene: images are fetched from reddit.com. IP address only."</string>
 </resources>

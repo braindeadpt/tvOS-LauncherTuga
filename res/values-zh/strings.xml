@@ -851,7 +851,6 @@
     <string name="text_3_fix_home_button_via_accessibility_butt">"3. 通过无障碍服务修复主屏幕按钮 (Button Mapper)"</string>
     <string name="text_4_open_android_system_home_settings">"4. 打开 Android 系统主屏幕设置"</string>
     <string name="text_5_day_forecast">"5 天天气预报"</string>
-    <string name="text_a_small_weather_display_on_home_with_a_5">"在主屏幕上显示简明天气和 5 天预报（同时同步礼拜时间位置）。"</string>
     <string name="text_accessibility">"无障碍"</string>
     <string name="text_accessibility_service_bb9182">"无障碍服务"</string>
     <string name="text_account">"账户"</string>

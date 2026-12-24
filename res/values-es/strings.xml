@@ -849,7 +849,6 @@
     <string name="text_3_fix_home_button_via_accessibility_butt">"3. Corregir botón de inicio vía Accesibilidad (Button Mapper)"</string>
     <string name="text_4_open_android_system_home_settings">"4. Abrir ajustes de inicio del sistema Android"</string>
     <string name="text_5_day_forecast">"PRONÓSTICO DE 5 DÍAS"</string>
-    <string name="text_a_small_weather_display_on_home_with_a_5">"Un pequeño indicador del clima en Inicio con pronóstico de 5 días (también sincroniza la ubicación de Horarios de oración)."</string>
     <string name="text_accessibility">"Accesibilidad"</string>
     <string name="text_accessibility_service_bb9182">"Servicio de accesibilidad"</string>
     <string name="text_account">"Cuenta"</string>

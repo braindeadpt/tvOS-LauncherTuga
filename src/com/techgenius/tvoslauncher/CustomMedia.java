@@ -17,6 +17,7 @@ import android.graphics.drawable.GradientDrawable;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Environment;
+import android.provider.DocumentsContract;
 import android.provider.Settings;
 import android.view.Gravity;
 import android.view.View;
@@ -49,6 +50,8 @@ import java.util.Map;
  */
 public final class CustomMedia {
     public static final int REQ_SYSTEM_FILE_PICKER = 9401;
+    public static final int REQ_BACKUP_CREATE = 9403;
+    public static final int REQ_BACKUP_OPEN = 9404;
 
     private static final String PREF_NAME = "custom_media";
     private static final String KEY_SCENE_WALL_TS = "scene_wall_ts";
@@ -104,7 +107,7 @@ public final class CustomMedia {
     private static Bitmap cachedLockWall;
     private static long cachedLockWallTs = -1L;
 
-    private static final Map<String, List<File>> folderDeckMap = new HashMap<>();
+    private static final Map<String, List<DocEntry>> folderDeckMap = new HashMap<>();
     private static final Map<String, Integer> folderIndexMap = new HashMap<>();
     private static final Map<String, String> folderPathCacheMap = new HashMap<>();
     private static final Map<String, Bitmap> folderCurrentBmpMap = new HashMap<>();
@@ -1502,14 +1505,9 @@ public final class CustomMedia {
     }
 
     public static boolean hasWallpaperShuffleFolder(Context c, String scope) {
-        String path = getWallpaperShuffleFolder(c, scope);
-        if (path.isEmpty()) return false;
-        File dir = new File(path);
-        return dir.exists() && dir.isDirectory() && countImagesInFolder(dir) > 0;
-    }
-
-    public static int countImagesInFolder(File dir) {
-        return listFolderImages(dir).size();
+        String stored = getWallpaperShuffleFolder(c, scope);
+        if (!stored.startsWith("content://")) return false;
+        return !listEnabledFolderImageDocs(c, scope).isEmpty();
     }
 
     public static boolean isFolderImageDisabled(Context c, String scope, String absPath) {
@@ -1537,69 +1535,35 @@ public final class CustomMedia {
         }
     }
 
-    public static List<File> listEnabledFolderImages(Context c, String scope, File dir) {
-        List<File> all = listFolderImages(dir);
-        if (c == null || scope == null || all.isEmpty()) return all;
-        java.util.Set<String> disabled = prefs(c).getStringSet("disabled_folder_imgs_" + scope, null);
-        if (disabled == null || disabled.isEmpty()) return all;
-        List<File> enabled = new ArrayList<>();
-        for (File f : all) {
-            if (!disabled.contains(f.getAbsolutePath())) {
-                enabled.add(f);
-            }
-        }
-        return enabled.isEmpty() ? all : enabled;
-    }
-
-    public static List<File> listFolderImages(File dir) {
-        List<File> out = new ArrayList<>();
-        if (dir == null || !dir.exists() || !dir.isDirectory()) return out;
-        File[] children = dir.listFiles();
-        if (children == null) return out;
-        for (File f : children) {
-            if (f == null || f.getName().startsWith(".")) continue;
-            if (f.isFile() && matchesImageExtension(f.getName(), false)) {
-                out.add(f);
-            } else if (f.isDirectory()) {
-                // Also include images 1 level deep inside the selected folder
-                File[] sub = f.listFiles();
-                if (sub != null) {
-                    for (File sf : sub) {
-                        if (sf != null && !sf.getName().startsWith(".")
-                                && sf.isFile() && matchesImageExtension(sf.getName(), false)) {
-                            out.add(sf);
-                        }
-                    }
-                }
-            }
-            if (out.size() >= 500) break;
-        }
-        return out;
-    }
-
     public static String getWallpaperShuffleFolderSummary(Context c, String scope) {
-        String path = getWallpaperShuffleFolder(c, scope);
-        if (path.isEmpty()) {
+        String stored = getWallpaperShuffleFolder(c, scope);
+        if (stored.isEmpty()) {
             return I18n.resourceString(c, R.string.text_not_selected);
         }
-        File dir = new File(path);
-        List<File> all = listFolderImages(dir);
+        if (!stored.startsWith("content://")) {
+            // Legacy direct-path folders cannot be read without storage access: ask once for a re-pick.
+            return I18n.resourceString(c, R.string.text_pick_folder_again_saf);
+        }
+        String name = Uri.parse(stored).getLastPathSegment();
+        if (name == null) name = "";
+        int colon = name.indexOf(':');
+        if (colon >= 0 && colon + 1 < name.length()) name = name.substring(colon + 1);
+        if (name.isEmpty()) name = I18n.resourceString(c, R.string.text_shuffle_folder_dc8ec3);
+        List<DocEntry> all = listFolderImageDocs(c, scope);
         int count = all.size();
-        if (count <= 0) {
-            return dir.getName();
-        }
-        List<File> enabled = listEnabledFolderImages(c, scope, dir);
+        if (count <= 0) return name;
+        List<DocEntry> enabled = listEnabledFolderImageDocs(c, scope);
         if (enabled.size() < count) {
-            return dir.getName() + " (" + enabled.size() + "/" + count + " " + I18n.resourceString(c, R.string.text_images) + ")";
+            return name + " (" + enabled.size() + "/" + count + " " + I18n.resourceString(c, R.string.text_images) + ")";
         }
-        return dir.getName() + " (" + count + " " + I18n.resourceString(c, R.string.text_images) + ")";
+        return name + " (" + count + " " + I18n.resourceString(c, R.string.text_images) + ")";
     }
 
     public static Bitmap getNextShuffledFolderBitmap(Context c, String scope, int reqW, int reqH, boolean advance) {
         if (c == null || scope == null) return null;
-        String path = getWallpaperShuffleFolder(c, scope);
-        if (path.isEmpty()) return null;
-        File targetFile = null;
+        String stored = getWallpaperShuffleFolder(c, scope);
+        if (!stored.startsWith("content://")) return null;
+        DocEntry target = null;
         synchronized (folderDeckMap) {
             if (!advance) {
                 Bitmap cur = folderCurrentBmpMap.get(scope);
@@ -1607,14 +1571,14 @@ public final class CustomMedia {
                     return cur;
                 }
             }
-            List<File> deck = folderDeckMap.get(scope);
+            List<DocEntry> deck = folderDeckMap.get(scope);
             String cachedPath = folderPathCacheMap.get(scope);
-            if (deck == null || deck.isEmpty() || !path.equals(cachedPath)) {
-                deck = listEnabledFolderImages(c, scope, new File(path));
+            if (deck == null || deck.isEmpty() || !stored.equals(cachedPath)) {
+                deck = listEnabledFolderImageDocs(c, scope);
                 if (deck.isEmpty()) return null;
                 Collections.shuffle(deck);
                 folderDeckMap.put(scope, deck);
-                folderPathCacheMap.put(scope, path);
+                folderPathCacheMap.put(scope, stored);
                 folderIndexMap.put(scope, 0);
             }
             int idx = folderIndexMap.containsKey(scope) ? folderIndexMap.get(scope) : 0;
@@ -1623,7 +1587,7 @@ public final class CustomMedia {
                 if (idx >= deck.size()) {
                     String lastFile = folderCurrentFileMap.get(scope);
                     Collections.shuffle(deck);
-                    if (deck.size() > 1 && lastFile != null && deck.get(0).getAbsolutePath().equals(lastFile)) {
+                    if (deck.size() > 1 && lastFile != null && deck.get(0).uri.equals(lastFile)) {
                         Collections.swap(deck, 0, deck.size() - 1);
                     }
                     idx = 0;
@@ -1631,15 +1595,15 @@ public final class CustomMedia {
                 folderIndexMap.put(scope, idx);
             }
             if (idx >= 0 && idx < deck.size()) {
-                targetFile = deck.get(idx);
+                target = deck.get(idx);
             }
         }
-        if (targetFile == null || !targetFile.exists()) return null;
+        if (target == null) return null;
         boolean maxRes = isMaxResolutionWallpaperEnabled(c);
         int[] bounds = getPreferredWallpaperBounds(c);
         int decW = maxRes ? Math.max(bounds[0], reqW) : Math.max(1280, reqW);
         int decH = maxRes ? Math.max(bounds[1], reqH) : Math.max(720, reqH);
-        Bitmap raw = decodeBitmapFromFile(targetFile, decW, decH);
+        Bitmap raw = decodeBitmapFromUri(c, Uri.parse(target.uri), decW, decH);
         if (raw == null) return null;
         Bitmap result;
         if (maxRes) {
@@ -1650,9 +1614,37 @@ public final class CustomMedia {
         }
         synchronized (folderDeckMap) {
             folderCurrentBmpMap.put(scope, result);
-            folderCurrentFileMap.put(scope, targetFile.getAbsolutePath());
+            folderCurrentFileMap.put(scope, target.uri);
         }
         return result;
+    }
+
+    private static Bitmap decodeBitmapFromUri(Context c, Uri uri, int maxW, int maxH) {
+        try {
+            BitmapFactory.Options bounds = new BitmapFactory.Options();
+            bounds.inJustDecodeBounds = true;
+            try (java.io.InputStream is = c.getContentResolver().openInputStream(uri)) {
+                if (is == null) return null;
+                BitmapFactory.decodeStream(is, null, bounds);
+            }
+            if (bounds.outWidth <= 0 || bounds.outHeight <= 0) return null;
+            int sample = 1;
+            while (bounds.outWidth / (sample * 2) >= maxW && bounds.outHeight / (sample * 2) >= maxH) {
+                sample *= 2;
+            }
+            while (bounds.outWidth / sample > 4096 || bounds.outHeight / sample > 4096) {
+                sample *= 2;
+            }
+            BitmapFactory.Options opts = new BitmapFactory.Options();
+            opts.inSampleSize = sample;
+            opts.inPreferredConfig = Bitmap.Config.ARGB_8888;
+            try (java.io.InputStream is = c.getContentResolver().openInputStream(uri)) {
+                if (is == null) return null;
+                return BitmapFactory.decodeStream(is, null, opts);
+            }
+        } catch (Throwable t) {
+            return null;
+        }
     }
 
     // ---------------------------------------------------------------- Reddit Wallpapers Engine
@@ -2434,47 +2426,31 @@ public final class CustomMedia {
         return Bitmap.createBitmap(pixels, width, height, Bitmap.Config.ARGB_8888);
     }
 
-    // ---------------------------------------------------------------- File Selector Dialog
-
-    public static void ensureStoragePermissions(Activity a) {
-        if (a == null) return;
-        // Also grant silently via LocalAdb if paired and in Persistent ADB Mode or ADB WiFi Mode
-        if (LocalAdb.isPaired(a)
-                && (LocalAdb.getAdbMode(a) == LocalAdb.ADB_MODE_PERSISTENT
-                    || LocalAdb.getAdbMode(a) == LocalAdb.ADB_MODE_WIFI)) {
-            new Thread(() -> {
-                try {
-                    String pkg = a.getPackageName();
-                    LocalAdb.execShellOutput(a,
-                            "pm grant " + pkg + " android.permission.READ_EXTERNAL_STORAGE 2>/dev/null; "
-                            + "pm grant " + pkg + " android.permission.WRITE_EXTERNAL_STORAGE 2>/dev/null; "
-                            + "pm grant " + pkg + " android.permission.READ_MEDIA_IMAGES 2>/dev/null; "
-                            + "appops set " + pkg + " MANAGE_EXTERNAL_STORAGE allow 2>/dev/null; "
-                            + "appops set " + pkg + " READ_EXTERNAL_STORAGE allow 2>/dev/null; "
-                            + "appops set " + pkg + " READ_MEDIA_IMAGES allow 2>/dev/null");
-                } catch (Throwable ignored) {
-                }
-            }).start();
-        }
-        try {
-            if (Build.VERSION.SDK_INT >= 33) {
-                if (a.checkSelfPermission("android.permission.READ_MEDIA_IMAGES") != PackageManager.PERMISSION_GRANTED) {
-                    a.requestPermissions(new String[]{"android.permission.READ_MEDIA_IMAGES", "android.permission.READ_EXTERNAL_STORAGE"}, 9402);
-                }
-            } else {
-                if (a.checkSelfPermission(android.Manifest.permission.READ_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED
-                        || a.checkSelfPermission(android.Manifest.permission.WRITE_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED) {
-                    a.requestPermissions(new String[]{
-                            android.Manifest.permission.READ_EXTERNAL_STORAGE,
-                            android.Manifest.permission.WRITE_EXTERNAL_STORAGE
-                    }, 9402);
-                }
-            }
-        } catch (Throwable ignored) {
-        }
-    }
-
     public static boolean onActivityResult(int reqCode, int resCode, Intent data) {
+        if (reqCode == REQ_TREE_PICK) {
+            PendingTreePick pick = pendingTreePick;
+            pendingTreePick = null;
+            if (pick != null && resCode == Activity.RESULT_OK && data != null && data.getData() != null) {
+                handleTreePicked(pick.activity, pick.scope, data.getData(), pick.callback);
+            }
+            return true;
+        }
+        if (reqCode == REQ_BACKUP_CREATE) {
+            PendingIo pend = pendingBackup;
+            pendingBackup = null;
+            if (pend != null && resCode == Activity.RESULT_OK && data != null && data.getData() != null) {
+                writeBackupToUri(pend.activity, data.getData(), pend.done);
+            }
+            return true;
+        }
+        if (reqCode == REQ_BACKUP_OPEN) {
+            PendingIo pend = pendingRestore;
+            pendingRestore = null;
+            if (pend != null && resCode == Activity.RESULT_OK && data != null && data.getData() != null) {
+                restoreSettingsFromUri(pend.activity, data.getData(), pend.done);
+            }
+            return true;
+        }
         if (reqCode != REQ_SYSTEM_FILE_PICKER) return false;
         PendingSystemPick pick = pendingSystemPick;
         pendingSystemPick = null;
@@ -2514,302 +2490,188 @@ public final class CustomMedia {
             Runnable onReset,
             ImagePickedCallback callback) {
         if (activity == null || activity.isFinishing()) return;
-        ensureStoragePermissions(activity);
-        showDirectoryBrowser(activity, title, null, allowIco, maxW, maxH, resetLabel, onReset, callback);
+        if (resetLabel != null && onReset != null) {
+            String[] items = {
+                    I18n.resourceString(activity, R.string.text_choose_an_image),
+                    resetLabel
+            };
+            new AlertDialog.Builder(activity, android.R.style.Theme_DeviceDefault_Dialog_Alert)
+                    .setTitle(title)
+                    .setItems(items, (d, which) -> {
+                        if (which == 0) openSystemImagePicker(activity, title, allowIco, maxW, maxH, callback);
+                        else onReset.run();
+                    })
+                    .setNegativeButton(I18n.resourceString(activity, R.string.text_cancel), null)
+                    .show();
+            return;
+        }
+        openSystemImagePicker(activity, title, allowIco, maxW, maxH, callback);
     }
 
-    private static Map<String, File> getStorageRoots(Context c) {
-        Map<String, File> roots = new LinkedHashMap<>();
-        File ext = Environment.getExternalStorageDirectory();
-        if (ext == null || !ext.exists()) {
-            ext = new File("/storage/emulated/0");
+    /**
+     * The system's own document picker (SAF): works on every Android version without any storage
+     * permission, and the USB drives of TV boxes show up in it as roots. The picked image is
+     * copied into the app's private storage right away, so no access has to be kept.
+     */
+    private static void openSystemImagePicker(
+            Activity activity, String title, boolean allowIco, int maxW, int maxH, ImagePickedCallback callback) {
+        try {
+            pendingSystemPick = new PendingSystemPick(activity, allowIco, maxW, maxH, callback);
+            Intent intent = new Intent(Intent.ACTION_GET_CONTENT);
+            intent.setType(allowIco ? "*/*" : "image/*");
+            intent.addCategory(Intent.CATEGORY_OPENABLE);
+            activity.startActivityForResult(
+                    Intent.createChooser(intent, title),
+                    REQ_SYSTEM_FILE_PICKER);
+        } catch (Throwable t) {
+            pendingSystemPick = null;
+            android.widget.Toast.makeText(activity,
+                    I18n.resourceString(activity, R.string.text_no_system_file_picker_available_on_this),
+                    android.widget.Toast.LENGTH_SHORT).show();
         }
-        if (!ext.exists()) {
-            ext = new File("/sdcard");
-        }
-        if (ext.exists()) {
-            File dl = new File(ext, "Download");
-            if (dl.exists() && dl.isDirectory()) roots.put("\ud83d\udce5  " + I18n.resourceString(c, R.string.text_download) + " (" + dl.getAbsolutePath() + ")", dl);
-            File pics = new File(ext, "Pictures");
-            if (pics.exists() && pics.isDirectory()) roots.put("\ud83d\uddbc\ufe0f  " + I18n.resourceString(c, R.string.text_pictures) + " (" + pics.getAbsolutePath() + ")", pics);
-            File dcim = new File(ext, "DCIM");
-            if (dcim.exists() && dcim.isDirectory()) roots.put("📷  DCIM (" + dcim.getAbsolutePath() + ")", dcim);
-            roots.put("\ud83d\udcbe  " + I18n.resourceString(c, R.string.text_internal_storage) + " (" + ext.getAbsolutePath() + ")", ext);
-        }
-        // Check USB drives in /storage and /mnt/media_rw
-        String[] mountParents = {"/storage", "/mnt/media_rw", "/mnt/usb", "/mnt/usb_storage"};
-        for (String mp : mountParents) {
-            File parent = new File(mp);
-            File[] children = parent.listFiles();
-            if (children == null) continue;
-            for (File ch : children) {
-                String n = ch.getName();
-                if ("emulated".equals(n) || "self".equals(n) || "enc_emulated".equals(n)) continue;
-                if (ch.isDirectory() && ch.canRead()) {
-                    roots.put("\ud83d\udd0c  " + I18n.resourceString(c, R.string.text_usb_storage) + " (" + ch.getAbsolutePath() + ")", ch);
-                }
-            }
-        }
-        return roots;
-    }
-
-    private static boolean matchesImageExtension(String name, boolean allowIco) {
-        String low = name.toLowerCase(Locale.US);
-        if (low.endsWith(".jpg") || low.endsWith(".jpeg") || low.endsWith(".png")) return true;
-        return allowIco && low.endsWith(".ico");
-    }
-
-    private static void showDirectoryBrowser(
-            Activity activity,
-            String title,
-            File currentDir,
-            boolean allowIco,
-            int maxW,
-            int maxH,
-            String resetLabel,
-            Runnable onReset,
-            ImagePickedCallback callback) {
-        if (activity == null || activity.isFinishing()) return;
-
-        List<String> labels = new ArrayList<>();
-        List<Runnable> actions = new ArrayList<>();
-
-        if (currentDir == null) {
-            if (resetLabel != null && onReset != null) {
-                labels.add("↺  " + resetLabel);
-                actions.add(onReset);
-            }
-            Map<String, File> roots = getStorageRoots(activity);
-            for (Map.Entry<String, File> entry : roots.entrySet()) {
-                final File dir = entry.getValue();
-                labels.add(entry.getKey());
-                actions.add(() -> showDirectoryBrowser(activity, title, dir, allowIco, maxW, maxH, resetLabel, onReset, callback));
-            }
-            labels.add("📂  " + I18n.resourceString(activity, R.string.text_open_system_file_picker));
-            actions.add(() -> {
-                try {
-                    pendingSystemPick = new PendingSystemPick(activity, allowIco, maxW, maxH, callback);
-                    Intent intent = new Intent(Intent.ACTION_GET_CONTENT);
-                    intent.setType("image/*");
-                    intent.addCategory(Intent.CATEGORY_OPENABLE);
-                    activity.startActivityForResult(
-                            Intent.createChooser(intent, title),
-                            REQ_SYSTEM_FILE_PICKER);
-                } catch (Throwable t) {
-                    pendingSystemPick = null;
-                    android.widget.Toast.makeText(activity,
-                            I18n.resourceString(activity, R.string.text_no_system_file_picker_available_on_this),
-                            android.widget.Toast.LENGTH_SHORT).show();
-                }
-            });
-            if (Build.VERSION.SDK_INT >= 30 && !Environment.isExternalStorageManager()) {
-                labels.add("🔓  " + I18n.resourceString(activity, R.string.text_grant_all_files_access));
-                actions.add(() -> {
-                    try {
-                        Intent i = new Intent(Settings.ACTION_MANAGE_APP_ALL_FILES_ACCESS_PERMISSION,
-                                Uri.parse("package:" + activity.getPackageName()));
-                        activity.startActivity(i);
-                    } catch (Throwable t) {
-                        try {
-                            activity.startActivity(new Intent(Settings.ACTION_MANAGE_ALL_FILES_ACCESS_PERMISSION));
-                        } catch (Throwable ignored) {
-                        }
-                    }
-                });
-            }
-        } else {
-            labels.add("⬆️  .. (" + I18n.resourceString(activity, R.string.text_back_to_folders) + ")");
-            actions.add(() -> {
-                File parent = currentDir.getParentFile();
-                if (parent != null && parent.canRead() && !currentDir.getAbsolutePath().equals("/storage/emulated/0")
-                        && !currentDir.getAbsolutePath().equals("/sdcard")) {
-                    showDirectoryBrowser(activity, title, parent, allowIco, maxW, maxH, resetLabel, onReset, callback);
-                } else {
-                    showDirectoryBrowser(activity, title, null, allowIco, maxW, maxH, resetLabel, onReset, callback);
-                }
-            });
-
-            File[] files = currentDir.listFiles();
-            if (files != null && files.length > 0) {
-                List<File> dirs = new ArrayList<>();
-                List<File> imgs = new ArrayList<>();
-                for (File f : files) {
-                    if (f.getName().startsWith(".")) continue;
-                    if (f.isDirectory()) {
-                        dirs.add(f);
-                    } else if (f.isFile() && matchesImageExtension(f.getName(), allowIco)) {
-                        imgs.add(f);
-                    }
-                }
-                Collections.sort(dirs, (a, b) -> a.getName().compareToIgnoreCase(b.getName()));
-                Collections.sort(imgs, (a, b) -> a.getName().compareToIgnoreCase(b.getName()));
-
-                for (File d : dirs) {
-                    labels.add("📁  " + d.getName());
-                    actions.add(() -> showDirectoryBrowser(activity, title, d, allowIco, maxW, maxH, resetLabel, onReset, callback));
-                }
-                for (File img : imgs) {
-                    long kb = Math.max(1L, img.length() / 1024L);
-                    labels.add("🖼️  " + img.getName() + "  (" + kb + " KB)");
-                    actions.add(() -> {
-                        new Thread(() -> {
-                            Bitmap decoded = decodeImageOrIco(img, maxW, maxH);
-                            activity.runOnUiThread(() -> {
-                                if (decoded != null) {
-                                    pendingPickedUri = null;
-                                    pendingPickedFile = img;
-                                    try {
-                                        callback.onImagePicked(decoded);
-                                    } finally {
-                                        pendingPickedFile = null;
-                                        pendingPickedUri = null;
-                                    }
-                                } else {
-                                    android.widget.Toast.makeText(activity,
-                                            I18n.resourceString(activity, R.string.text_could_not_decode_image_file),
-                                            android.widget.Toast.LENGTH_SHORT).show();
-                                }
-                            });
-                        }, "decode-file").start();
-                    });
-                }
-            }
-            if (labels.size() == 1) {
-                String exts = allowIco ? ".jpg, .jpeg, .png, .ico" : ".jpg, .jpeg, .png";
-                labels.add("ℹ️  " + I18n.resourceString(activity, R.string.folder_no_image_files, exts));
-                actions.add(() -> showDirectoryBrowser(activity, title, currentDir, allowIco, maxW, maxH, resetLabel, onReset, callback));
-            }
-        }
-
-        String dlgTitle = currentDir == null
-                ? title + " (" + (allowIco ? "JPG, PNG, ICO" : "JPG, PNG") + ")"
-                : currentDir.getAbsolutePath();
-
-        new AlertDialog.Builder(activity, android.R.style.Theme_DeviceDefault_Dialog_Alert)
-                .setTitle(dlgTitle)
-                .setItems(labels.toArray(new String[0]), (d, which) -> {
-                    if (which >= 0 && which < actions.size()) {
-                        actions.get(which).run();
-                    }
-                })
-                .setNegativeButton(I18n.resourceString(activity, R.string.text_cancel), null)
-                .show();
     }
 
     public interface SimpleFolderPickedCallback {
-        void onFolderSelected(File folder);
+        void onFolderSelected(String folderName);
     }
 
+    public static final int REQ_TREE_PICK = 9405;
+
+    private static final class PendingTreePick {
+        final Activity activity;
+        final String scope;
+        final SimpleFolderPickedCallback callback;
+
+        PendingTreePick(Activity activity, String scope, SimpleFolderPickedCallback callback) {
+            this.activity = activity;
+            this.scope = scope;
+            this.callback = callback;
+        }
+    }
+
+    private static volatile PendingTreePick pendingTreePick;
+
+    /**
+     * Folder shuffle through SAF: the person picks a folder once in the system document picker
+     * (USB drives included) and the app keeps the tree grant — no storage permission needed.
+     */
     public static void showFolderPicker(
             Activity activity,
             String scope,
             String title,
             SimpleFolderPickedCallback callback) {
-        showFolderPicker(activity, title, (folder, count) -> {
-            if (folder != null) {
-                setWallpaperShuffleFolder(activity, scope, folder.getAbsolutePath());
-                if (callback != null) callback.onFolderSelected(folder);
-            }
+        if (activity == null || activity.isFinishing()) return;
+        try {
+            pendingTreePick = new PendingTreePick(activity, scope, callback);
+            Intent i = new Intent(Intent.ACTION_OPEN_DOCUMENT_TREE);
+            activity.startActivityForResult(Intent.createChooser(i, title), REQ_TREE_PICK);
+        } catch (Throwable t) {
+            pendingTreePick = null;
+            android.widget.Toast.makeText(activity,
+                    I18n.resourceString(activity, R.string.text_no_system_file_picker_available_on_this),
+                    android.widget.Toast.LENGTH_SHORT).show();
+        }
+    }
+
+    private static void handleTreePicked(Activity activity, String scope, Uri treeUri, SimpleFolderPickedCallback callback) {
+        try {
+            activity.getContentResolver().takePersistableUriPermission(treeUri, Intent.FLAG_GRANT_READ_URI_PERMISSION);
+        } catch (Throwable ignored) {
+            // some providers do not offer persistable grants; the tree still works until reboot
+        }
+        setWallpaperShuffleFolder(activity, scope, treeUri.toString());
+        String name = treeUri.getLastPathSegment();
+        if (name == null) name = "";
+        int colon = name.indexOf(':');
+        if (colon >= 0 && colon + 1 < name.length()) name = name.substring(colon + 1);
+        final String display = name.isEmpty()
+                ? I18n.resourceString(activity, R.string.text_shuffle_folder_dc8ec3) : name;
+        activity.runOnUiThread(() -> {
+            if (callback != null) callback.onFolderSelected(display);
         });
     }
 
-    public static void showFolderPicker(
-            Activity activity,
-            String title,
-            FolderPickedCallback callback) {
-        if (activity == null || activity.isFinishing()) return;
-        ensureStoragePermissions(activity);
-        showFolderBrowser(activity, title, null, callback);
+    // -------------------------------------------------- document-tree (SAF) image folders
+
+    static final class DocEntry {
+        String docId, name, mime, uri;
+        boolean dir;
     }
 
-    private static void showFolderBrowser(
-            Activity activity,
-            String title,
-            File currentDir,
-            FolderPickedCallback callback) {
-        if (activity == null || activity.isFinishing()) return;
-
-        List<String> labels = new ArrayList<>();
-        List<Runnable> actions = new ArrayList<>();
-
-        if (currentDir == null) {
-            Map<String, File> roots = getStorageRoots(activity);
-            for (Map.Entry<String, File> entry : roots.entrySet()) {
-                final File dir = entry.getValue();
-                labels.add(entry.getKey());
-                actions.add(() -> showFolderBrowser(activity, title, dir, callback));
-            }
-            if (Build.VERSION.SDK_INT >= 30 && !Environment.isExternalStorageManager()) {
-                labels.add("🔓  " + I18n.resourceString(activity, R.string.text_grant_all_files_access));
-                actions.add(() -> {
-                    try {
-                        Intent i = new Intent(Settings.ACTION_MANAGE_APP_ALL_FILES_ACCESS_PERMISSION,
-                                Uri.parse("package:" + activity.getPackageName()));
-                        activity.startActivity(i);
-                    } catch (Throwable t) {
-                        try {
-                            activity.startActivity(new Intent(Settings.ACTION_MANAGE_ALL_FILES_ACCESS_PERMISSION));
-                        } catch (Throwable ignored) {
-                        }
-                    }
-                });
-            }
-        } else {
-            int imgCount = countImagesInFolder(currentDir);
-            if (imgCount > 0) {
-                labels.add("✓  " + I18n.resourceString(activity, R.string.folder_select_shuffle_count, imgCount));
-                actions.add(() -> {
-                    if (callback != null) callback.onFolderPicked(currentDir, imgCount);
-                });
-            } else {
-                labels.add("ℹ️  " + I18n.resourceString(activity, R.string.text_no_images_in_this_folder_open_a_subfolde));
-                actions.add(() -> showFolderBrowser(activity, title, currentDir, callback));
-            }
-
-            labels.add("⬆️  .. (" + I18n.resourceString(activity, R.string.text_back_to_parent_folder) + ")");
-            actions.add(() -> {
-                File parent = currentDir.getParentFile();
-                if (parent != null && parent.canRead() && !currentDir.getAbsolutePath().equals("/storage/emulated/0")
-                        && !currentDir.getAbsolutePath().equals("/sdcard")) {
-                    showFolderBrowser(activity, title, parent, callback);
-                } else {
-                    showFolderBrowser(activity, title, null, callback);
-                }
-            });
-
-            File[] files = currentDir.listFiles();
-            if (files != null && files.length > 0) {
-                List<File> dirs = new ArrayList<>();
-                for (File f : files) {
-                    if (f != null && !f.getName().startsWith(".") && f.isDirectory()) {
-                        dirs.add(f);
+    private static List<DocEntry> listDocChildren(Context c, String treeUriStr, String docId) {
+        List<DocEntry> out = new ArrayList<>();
+        try {
+            Uri tree = Uri.parse(treeUriStr);
+            Uri childrenUri = DocumentsContract.buildChildDocumentsUriUsingTree(tree, docId);
+            android.database.Cursor cur = null;
+            try {
+                cur = c.getContentResolver().query(childrenUri, new String[]{
+                        DocumentsContract.Document.COLUMN_DOCUMENT_ID,
+                        DocumentsContract.Document.COLUMN_DISPLAY_NAME,
+                        DocumentsContract.Document.COLUMN_MIME_TYPE}, null, null, null);
+                if (cur != null) {
+                    while (cur.moveToNext()) {
+                        DocEntry e = new DocEntry();
+                        e.docId = cur.getString(0);
+                        e.name = cur.getString(1);
+                        e.mime = cur.getString(2);
+                        e.dir = DocumentsContract.Document.MIME_TYPE_DIR.equals(e.mime);
+                        e.uri = DocumentsContract.buildDocumentUriUsingTree(tree, e.docId).toString();
+                        out.add(e);
                     }
                 }
-                Collections.sort(dirs, (a, b) -> a.getName().compareToIgnoreCase(b.getName()));
-                for (File d : dirs) {
-                    int subCount = countImagesInFolder(d);
-                    String badge = subCount > 0
-                            ? "  (" + subCount + " " + I18n.resourceString(activity, R.string.text_images) + ")"
-                            : "";
-                    labels.add("📁  " + d.getName() + badge);
-                    actions.add(() -> showFolderBrowser(activity, title, d, callback));
-                }
+            } finally {
+                if (cur != null) try { cur.close(); } catch (Throwable ignored) { }
             }
+        } catch (Throwable ignored) {
         }
+        return out;
+    }
 
-        String dlgTitle = currentDir == null
-                ? title
-                : currentDir.getAbsolutePath();
+    private static boolean matchesImageDoc(DocEntry e) {
+        if (e == null || e.dir || e.name == null) return false;
+        String low = e.name.toLowerCase(Locale.US);
+        return low.endsWith(".jpg") || low.endsWith(".jpeg") || low.endsWith(".png");
+    }
 
-        new AlertDialog.Builder(activity, android.R.style.Theme_DeviceDefault_Dialog_Alert)
-                .setTitle(dlgTitle)
-                .setItems(labels.toArray(new String[0]), (d, which) -> {
-                    if (which >= 0 && which < actions.size()) {
-                        actions.get(which).run();
-                    }
-                })
-                .setNegativeButton(I18n.resourceString(activity, R.string.text_cancel), null)
-                .show();
+    /** Images in the tree root plus one level of subfolders, capped like before. */
+    public static List<DocEntry> listFolderImageDocs(Context c, String scope) {
+        List<DocEntry> out = new ArrayList<>();
+        String stored = getWallpaperShuffleFolder(c, scope);
+        if (!stored.startsWith("content://")) return out;
+        String rootId;
+        try {
+            rootId = DocumentsContract.getTreeDocumentId(Uri.parse(stored));
+        } catch (Throwable t) {
+            return out;
+        }
+        for (DocEntry e : listDocChildren(c, stored, rootId)) {
+            if (e.name != null && e.name.startsWith(".")) continue;
+            if (matchesImageDoc(e)) {
+                out.add(e);
+            } else if (e.dir) {
+                for (DocEntry sub : listDocChildren(c, stored, subId(stored, e))) {
+                    if (sub.name != null && !sub.name.startsWith(".") && matchesImageDoc(sub)) out.add(sub);
+                }
+            }
+            if (out.size() >= 500) break;
+        }
+        return out;
+    }
+
+    private static String subId(String treeUriStr, DocEntry dir) {
+        return dir.docId;
+    }
+
+    public static List<DocEntry> listEnabledFolderImageDocs(Context c, String scope) {
+        List<DocEntry> all = listFolderImageDocs(c, scope);
+        java.util.Set<String> disabled = prefs(c).getStringSet("disabled_folder_imgs_" + scope, null);
+        if (disabled == null || disabled.isEmpty()) return all;
+        List<DocEntry> enabled = new ArrayList<>();
+        for (DocEntry e : all) {
+            if (!disabled.contains(e.uri)) enabled.add(e);
+        }
+        return enabled.isEmpty() ? all : enabled;
     }
 
     // ---------------------------------------------------------------- Settings Backup & Restore (Download/tvos-launcher-settings.json)
@@ -2823,29 +2685,6 @@ public final class CustomMedia {
         "media_watch", "cleanyourtv", "cleanyourtv_prefs", "local_adb", "present",
         "custom_media", "app_updater", "screensaver"
     };
-
-    private static File resolveDownloadFolder() {
-        File dl = null;
-        try {
-            dl = Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS);
-        } catch (Throwable ignored) {
-        }
-        if (dl == null) {
-            File ext = Environment.getExternalStorageDirectory();
-            if (ext == null || !ext.exists()) {
-                ext = new File("/storage/emulated/0");
-            }
-            if (!ext.exists()) {
-                ext = new File("/sdcard");
-            }
-            dl = new File(ext, "Download");
-        }
-        if (!dl.exists()) {
-            //noinspection ResultOfMethodCallIgnored
-            dl.mkdirs();
-        }
-        return dl;
-    }
 
     public static String buildSettingsBackupJson(Context c) throws Exception {
         org.json.JSONObject root = new org.json.JSONObject();
@@ -2968,61 +2807,75 @@ public final class CustomMedia {
         return restoredFiles > 0;
     }
 
+    /**
+     * Backup through the system picker (SAF): the person chooses where the JSON goes and no
+     * storage permission is ever needed. The old flow wrote straight into Download/, which is
+     * exactly what needed all-files access.
+     */
+    private static final class PendingIo {
+        final Activity activity;
+        final Runnable done;
+
+        PendingIo(Activity activity, Runnable done) {
+            this.activity = activity;
+            this.done = done;
+        }
+    }
+
+    private static volatile PendingIo pendingBackup;
+    private static volatile PendingIo pendingRestore;
+
     public static void backupSettingsToDownload(Activity activity, Runnable onDone) {
         if (activity == null || activity.isFinishing()) return;
-        ensureStoragePermissions(activity);
+        try {
+            pendingBackup = new PendingIo(activity, onDone);
+            Intent i = new Intent(Intent.ACTION_CREATE_DOCUMENT);
+            i.addCategory(Intent.CATEGORY_OPENABLE);
+            i.setType("application/json");
+            i.putExtra(Intent.EXTRA_TITLE, SETTINGS_BACKUP_FILENAME);
+            activity.startActivityForResult(i, REQ_BACKUP_CREATE);
+        } catch (Throwable t) {
+            pendingBackup = null;
+            android.widget.Toast.makeText(activity,
+                    I18n.resourceString(activity, R.string.text_no_system_file_picker_available_on_this),
+                    android.widget.Toast.LENGTH_SHORT).show();
+        }
+    }
+
+    public static void showRestoreSettingsPicker(Activity activity, Runnable onRestored) {
+        if (activity == null || activity.isFinishing()) return;
+        try {
+            pendingRestore = new PendingIo(activity, onRestored);
+            Intent i = new Intent(Intent.ACTION_GET_CONTENT);
+            i.addCategory(Intent.CATEGORY_OPENABLE);
+            i.setType("*/*");
+            activity.startActivityForResult(Intent.createChooser(i,
+                    I18n.resourceString(activity, R.string.text_settings_restored)), REQ_BACKUP_OPEN);
+        } catch (Throwable t) {
+            pendingRestore = null;
+            android.widget.Toast.makeText(activity,
+                    I18n.resourceString(activity, R.string.text_no_system_file_picker_available_on_this),
+                    android.widget.Toast.LENGTH_SHORT).show();
+        }
+    }
+
+    private static void writeBackupToUri(Activity activity, Uri uri, Runnable onDone) {
         new Thread(() -> {
-            File dlDir = resolveDownloadFolder();
-            File outFile = new File(dlDir, SETTINGS_BACKUP_FILENAME);
             boolean ok = false;
             String errMsg = null;
             try {
                 String json = buildSettingsBackupJson(activity);
-                byte[] bytes = json.getBytes( java.nio.charset.StandardCharsets.UTF_8);
-                try {
-                    if (!dlDir.exists()) dlDir.mkdirs();
-                    try (FileOutputStream fos = new FileOutputStream(outFile, false)) {
-                        fos.write(bytes);
-                        fos.flush();
-                    }
-                    ok = outFile.exists() && outFile.length() > 0;
-                } catch (Throwable writeErr) {
-                    errMsg = writeErr.getMessage();
-                    // Fallback on Android 10+ Scoped Storage if direct file write to existing file was blocked
-                    if (Build.VERSION.SDK_INT >= 29) {
-                        try {
-                            android.content.ContentResolver cr = activity.getContentResolver();
-                            try {
-                                cr.delete(android.provider.MediaStore.Downloads.EXTERNAL_CONTENT_URI,
-                                        android.provider.MediaStore.MediaColumns.DISPLAY_NAME + "=?",
-                                        new String[]{SETTINGS_BACKUP_FILENAME});
-                            } catch (Throwable ignored) {
-                            }
-                            android.content.ContentValues cv = new android.content.ContentValues();
-                            cv.put(android.provider.MediaStore.MediaColumns.DISPLAY_NAME, SETTINGS_BACKUP_FILENAME);
-                            cv.put(android.provider.MediaStore.MediaColumns.MIME_TYPE, "application/json");
-                            cv.put(android.provider.MediaStore.MediaColumns.RELATIVE_PATH, Environment.DIRECTORY_DOWNLOADS);
-                            Uri uri = cr.insert(android.provider.MediaStore.Downloads.EXTERNAL_CONTENT_URI, cv);
-                            if (uri != null) {
-                                try (java.io.OutputStream os = cr.openOutputStream(uri, "w")) {
-                                    if (os != null) {
-                                        os.write(bytes);
-                                        os.flush();
-                                        ok = true;
-                                    }
-                                }
-                            }
-                        } catch (Throwable msErr) {
-                            errMsg = msErr.getMessage();
-                        }
-                    }
+                byte[] bytes = json.getBytes(java.nio.charset.StandardCharsets.UTF_8);
+                try (java.io.OutputStream os = activity.getContentResolver().openOutputStream(uri, "w")) {
+                    if (os == null) throw new IllegalStateException("no output stream");
+                    os.write(bytes);
+                    os.flush();
+                    ok = true;
                 }
             } catch (Throwable e) {
                 errMsg = e.getMessage();
             }
-
             final boolean success = ok;
-            final String finalPath = "Download/" + SETTINGS_BACKUP_FILENAME + "\n(" + outFile.getAbsolutePath() + ")";
             final String finalErr = errMsg;
             activity.runOnUiThread(() -> {
                 if (activity.isFinishing()) return;
@@ -3030,149 +2883,30 @@ public final class CustomMedia {
                 if (success) {
                     new AlertDialog.Builder(activity, android.R.style.Theme_DeviceDefault_Dialog_Alert)
                             .setTitle(I18n.resourceString(activity, R.string.text_settings_backed_up))
-                            .setMessage(I18n.resourceString(activity, R.string.message_your_current_tvos_launcher_settings_have_been_sa, finalPath))
+                            .setMessage(I18n.resourceString(activity, R.string.settings_backup_saf_saved))
                             .setPositiveButton(I18n.resourceString(activity, R.string.text_ok), null)
                             .show();
                 } else {
                     new AlertDialog.Builder(activity, android.R.style.Theme_DeviceDefault_Dialog_Alert)
                             .setTitle(I18n.resourceString(activity, R.string.text_backup_failed))
-                            .setMessage(I18n.resourceString(activity, R.string.settings_backup_write_failed,
-                                    finalErr != null ? "\n\n" + finalErr : "", SETTINGS_BACKUP_FILENAME))
-                            .setPositiveButton(I18n.resourceString(activity, R.string.text_grant_storage_access), (d, w) -> {
-                                if (Build.VERSION.SDK_INT >= 30) {
-                                    try {
-                                        activity.startActivity(new Intent(Settings.ACTION_MANAGE_APP_ALL_FILES_ACCESS_PERMISSION,
-                                                Uri.parse("package:" + activity.getPackageName())));
-                                        return;
-                                    } catch (Throwable ignored) {
-                                    }
-                                }
-                                ensureStoragePermissions(activity);
-                            })
-                            .setNegativeButton(I18n.resourceString(activity, R.string.text_cancel), null)
+                            .setMessage(finalErr != null ? finalErr : "")
+                            .setPositiveButton(I18n.resourceString(activity, R.string.text_ok), null)
                             .show();
                 }
             });
         }, "settings-backup").start();
     }
 
-    public static void showRestoreSettingsPicker(Activity activity, Runnable onRestored) {
-        if (activity == null || activity.isFinishing()) return;
-        ensureStoragePermissions(activity);
-        showRestoreFolderBrowser(activity, null, onRestored);
-    }
-
-    private static void showRestoreFolderBrowser(Activity activity, File currentDir, Runnable onRestored) {
-        if (activity == null || activity.isFinishing()) return;
-
-        List<String> labels = new ArrayList<>();
-        List<Runnable> actions = new ArrayList<>();
-
-        if (currentDir == null) {
-            File dl = resolveDownloadFolder();
-            File defaultBackup = new File(dl, SETTINGS_BACKUP_FILENAME);
-            if (defaultBackup.exists() && defaultBackup.isFile()) {
-                labels.add("⚡  " + I18n.resourceString(activity, R.string.settings_restore_from_download, SETTINGS_BACKUP_FILENAME));
-                actions.add(() -> restoreSettingsFromFile(activity, defaultBackup, onRestored));
-            }
-            Map<String, File> roots = getStorageRoots(activity);
-            for (Map.Entry<String, File> entry : roots.entrySet()) {
-                final File dir = entry.getValue();
-                labels.add(entry.getKey());
-                actions.add(() -> showRestoreFolderBrowser(activity, dir, onRestored));
-            }
-            if (Build.VERSION.SDK_INT >= 30 && !Environment.isExternalStorageManager()) {
-                labels.add("🔓  " + I18n.resourceString(activity, R.string.text_grant_all_files_access));
-                actions.add(() -> {
-                    try {
-                        Intent i = new Intent(Settings.ACTION_MANAGE_APP_ALL_FILES_ACCESS_PERMISSION,
-                                Uri.parse("package:" + activity.getPackageName()));
-                        activity.startActivity(i);
-                    } catch (Throwable t) {
-                        try {
-                            activity.startActivity(new Intent(Settings.ACTION_MANAGE_ALL_FILES_ACCESS_PERMISSION));
-                        } catch (Throwable ignored) {
-                        }
-                    }
-                });
-            }
-        } else {
-            File defaultInFolder = new File(currentDir, SETTINGS_BACKUP_FILENAME);
-            if (defaultInFolder.exists() && defaultInFolder.isFile()) {
-                labels.add("✓  " + I18n.resourceString(activity, R.string.settings_restore_from_folder, SETTINGS_BACKUP_FILENAME));
-                actions.add(() -> restoreSettingsFromFile(activity, defaultInFolder, onRestored));
-            }
-
-            labels.add("⬆️  .. (" + I18n.resourceString(activity, R.string.text_back_to_parent_folder) + ")");
-            actions.add(() -> {
-                File parent = currentDir.getParentFile();
-                if (parent != null && parent.canRead() && !currentDir.getAbsolutePath().equals("/storage/emulated/0")
-                        && !currentDir.getAbsolutePath().equals("/sdcard")) {
-                    showRestoreFolderBrowser(activity, parent, onRestored);
-                } else {
-                    showRestoreFolderBrowser(activity, null, onRestored);
-                }
-            });
-
-            File[] files = currentDir.listFiles();
-            if (files != null && files.length > 0) {
-                List<File> dirs = new ArrayList<>();
-                List<File> jsons = new ArrayList<>();
-                for (File f : files) {
-                    if (f == null || f.getName().startsWith(".")) continue;
-                    if (f.isDirectory()) {
-                        dirs.add(f);
-                    } else if (f.isFile() && f.getName().toLowerCase(Locale.US).endsWith(".json")) {
-                        jsons.add(f);
-                    }
-                }
-                Collections.sort(dirs, (a, b) -> a.getName().compareToIgnoreCase(b.getName()));
-                Collections.sort(jsons, (a, b) -> a.getName().compareToIgnoreCase(b.getName()));
-
-                for (File jf : jsons) {
-                    long kb = Math.max(1L, jf.length() / 1024L);
-                    labels.add("📄  " + jf.getName() + "  (" + kb + " KB)");
-                    actions.add(() -> restoreSettingsFromFile(activity, jf, onRestored));
-                }
-                for (File d : dirs) {
-                    File subBackup = new File(d, SETTINGS_BACKUP_FILENAME);
-                    String badge = (subBackup.exists() && subBackup.isFile())
-                            ? "  (" + SETTINGS_BACKUP_FILENAME + ")"
-                            : "";
-                    labels.add("📁  " + d.getName() + badge);
-                    actions.add(() -> showRestoreFolderBrowser(activity, d, onRestored));
-                }
-            }
-            if (labels.size() == 1) {
-                labels.add("ℹ️  " + I18n.resourceString(activity, R.string.text_no_settings_backup_json_found_in_this_fo));
-                actions.add(() -> showRestoreFolderBrowser(activity, currentDir, onRestored));
-            }
-        }
-
-        String dlgTitle = currentDir == null
-                ? I18n.resourceString(activity, R.string.text_choose_folder_to_restore_settings)
-                : currentDir.getAbsolutePath();
-
-        new AlertDialog.Builder(activity, android.R.style.Theme_DeviceDefault_Dialog_Alert)
-                .setTitle(dlgTitle)
-                .setItems(labels.toArray(new String[0]), (d, which) -> {
-                    if (which >= 0 && which < actions.size()) {
-                        actions.get(which).run();
-                    }
-                })
-                .setNegativeButton(I18n.resourceString(activity, R.string.text_cancel), null)
-                .show();
-    }
-
-    private static void restoreSettingsFromFile(Activity activity, File file, Runnable onRestored) {
-        if (activity == null || file == null) return;
+    private static void restoreSettingsFromUri(Activity activity, Uri uri, Runnable onRestored) {
+        if (activity == null || uri == null) return;
         new Thread(() -> {
             boolean ok = false;
             String errMsg = null;
             try {
                 byte[] bytes;
-                try (java.io.FileInputStream fis = new java.io.FileInputStream(file)) {
-                    bytes = Suggestions.readAll(fis);
+                try (java.io.InputStream is = activity.getContentResolver().openInputStream(uri)) {
+                    if (is == null) throw new IllegalStateException("no input stream");
+                    bytes = Suggestions.readAll(is);
                 }
                 String json = new String(bytes, java.nio.charset.StandardCharsets.UTF_8);
                 ok = applySettingsBackupJson(activity, json);
@@ -3187,16 +2921,14 @@ public final class CustomMedia {
                     if (onRestored != null) onRestored.run();
                     new AlertDialog.Builder(activity, android.R.style.Theme_DeviceDefault_Dialog_Alert)
                             .setTitle(I18n.resourceString(activity, R.string.text_settings_restored))
-                            .setMessage(I18n.resourceString(activity, R.string.settings_restored_from_path,
-                                    file.getAbsolutePath()))
+                            .setMessage(I18n.resourceString(activity, R.string.settings_backup_saf_restored))
                             .setPositiveButton(I18n.resourceString(activity, R.string.text_ok), (d, w) -> activity.recreate())
                             .setOnCancelListener(d -> activity.recreate())
                             .show();
                 } else {
                     new AlertDialog.Builder(activity, android.R.style.Theme_DeviceDefault_Dialog_Alert)
                             .setTitle(I18n.resourceString(activity, R.string.text_restore_failed))
-                            .setMessage(I18n.resourceString(activity, R.string.settings_restore_failed_from_path,
-                                    file.getAbsolutePath() + (finalErr != null ? "\n\n" + finalErr : "")))
+                            .setMessage(finalErr != null ? finalErr : "")
                             .setPositiveButton(I18n.resourceString(activity, R.string.text_ok), null)
                             .show();
                 }

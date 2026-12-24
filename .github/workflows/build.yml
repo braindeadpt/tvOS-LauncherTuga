@@ -34,6 +34,9 @@ jobs:
       - name: Check pt-PT uses formal você
         run: python3 tools/check_pt_formal.py
 
+      - name: Check permanent Portugal cuts (no cricket/prayer/bible)
+        run: python3 tools/check_portugal_cuts.py
+
       - name: Build development APK
         run: bash build.sh
 

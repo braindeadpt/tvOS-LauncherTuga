@@ -69,7 +69,6 @@
     <string name="text_4_open_android_system_home_settings" formatted="false">"4. Открыть системные настройки главного экрана Android"</string>
     <string name="text_5_day_forecast" formatted="false">"ПРОГНОЗ НА 5 ДНЕЙ"</string>
     <string name="text_a_big_glass_clock_scenes_taking_turns" formatted="false">"Большие стеклянные часы и сменяющиеся сцены"</string>
-    <string name="text_a_small_weather_display_on_home_with_a_5" formatted="false">"Компактный виджет погоды на главном экране с прогнозом на 5 дней (также синхронизирует город для времени молитв)."</string>
     <string name="text_about" formatted="false">"О приложении"</string>
     <string name="text_accessibility" formatted="false">"Спец. возможности"</string>
     <string name="text_accessibility_service_a268b7" formatted="false">"СЛУЖБА СПЕЦИАЛЬНЫХ ВОЗМОЖНОСТЕЙ"</string>

@@ -849,7 +849,6 @@
     <string name="text_3_fix_home_button_via_accessibility_butt">"3. Correggi il tasto Home tramite Accessibilità (Button Mapper)"</string>
     <string name="text_4_open_android_system_home_settings">"4. Apri impostazioni Home di sistema Android"</string>
     <string name="text_5_day_forecast">"PREVISIONI A 5 GIORNI"</string>
-    <string name="text_a_small_weather_display_on_home_with_a_5">"Un piccolo riquadro meteo nella Home con previsioni a 5 giorni (sincronizza anche la posizione per gli Orari di preghiera)."</string>
     <string name="text_accessibility">"Accessibilità"</string>
     <string name="text_accessibility_service_bb9182">"Servizio di accessibilità"</string>
     <string name="text_account">"Account"</string>

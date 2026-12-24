@@ -964,10 +964,7 @@ final class LocalAdb {
         new Thread(() -> {
             String pkg = c.getPackageName();
             String script = "pm grant " + pkg + " android.permission.WRITE_SECURE_SETTINGS 2>/dev/null; "
-                    + "pm grant " + pkg + " android.permission.DUMP 2>/dev/null; "
                     + "pm grant " + pkg + " android.permission.SET_VOLUME_KEY_LONG_PRESS_LISTENER 2>/dev/null; "
-                    + "pm grant " + pkg + " android.permission.READ_TV_LISTINGS 2>/dev/null; "
-                    + "appops set " + pkg + " READ_TV_LISTINGS allow 2>/dev/null; "
                     + "settings put global hidden_api_policy 1 2>/dev/null; "
                     + "settings put global hidden_api_policy_p_apps 1 2>/dev/null; "
                     + "settings put global hidden_api_policy_pre_p_apps 1 2>/dev/null";
@@ -1101,10 +1098,7 @@ final class LocalAdb {
         new Thread(() -> {
             String pkg = c.getPackageName();
             String script = "pm grant " + pkg + " android.permission.WRITE_SECURE_SETTINGS 2>/dev/null; "
-                    + "pm grant " + pkg + " android.permission.DUMP 2>/dev/null; "
                     + "pm grant " + pkg + " android.permission.SET_VOLUME_KEY_LONG_PRESS_LISTENER 2>/dev/null; "
-                    + "pm grant " + pkg + " android.permission.READ_TV_LISTINGS 2>/dev/null; "
-                    + "appops set " + pkg + " READ_TV_LISTINGS allow 2>/dev/null; "
                     + "settings put global hidden_api_policy 1 2>/dev/null; "
                     + "settings put global hidden_api_policy_p_apps 1 2>/dev/null; "
                     + "settings put global hidden_api_policy_pre_p_apps 1 2>/dev/null; "
@@ -1226,44 +1220,13 @@ final class LocalAdb {
                 String pkg = c.getPackageName();
                 List<String> cmds = new ArrayList<>();
 
-                // 0. Grant WRITE_SECURE_SETTINGS, DUMP, SET_VOLUME_KEY_LONG_PRESS_LISTENER, and READ_TV_LISTINGS
+                // 0. Grant WRITE_SECURE_SETTINGS and SET_VOLUME_KEY_LONG_PRESS_LISTENER
                 cmds.add("pm grant " + pkg + " android.permission.WRITE_SECURE_SETTINGS 2>/dev/null");
-                cmds.add("pm grant " + pkg + " android.permission.DUMP 2>/dev/null");
                 cmds.add("pm grant " + pkg + " android.permission.SET_VOLUME_KEY_LONG_PRESS_LISTENER 2>/dev/null");
-                cmds.add("pm grant " + pkg + " android.permission.READ_TV_LISTINGS 2>/dev/null");
-                cmds.add("appops set " + pkg + " READ_TV_LISTINGS allow 2>/dev/null");
                 cmds.add("settings put global hidden_api_policy 1 2>/dev/null");
                 cmds.add("settings put global hidden_api_policy_p_apps 1 2>/dev/null");
                 cmds.add("settings put global hidden_api_policy_pre_p_apps 1 2>/dev/null");
 
-                // 1. Runtime Location permissions (only if not already granted)
-                try {
-                    if (c.checkSelfPermission(android.Manifest.permission.ACCESS_FINE_LOCATION)
-                            != android.content.pm.PackageManager.PERMISSION_GRANTED) {
-                        cmds.add("pm grant " + pkg + " android.permission.ACCESS_FINE_LOCATION 2>/dev/null");
-                        cmds.add("pm grant " + pkg + " android.permission.ACCESS_COARSE_LOCATION 2>/dev/null");
-                    }
-                } catch (Throwable ignored) {
-                }
-
-                // 2. Storage permissions (only if not already granted — avoids Android 11/12 StorageManagerService killUid loop!)
-                try {
-                    if (android.os.Build.VERSION.SDK_INT >= 30) {
-                        if (!android.os.Environment.isExternalStorageManager()) {
-                            cmds.add("appops set " + pkg + " MANAGE_EXTERNAL_STORAGE allow 2>/dev/null");
-                        }
-                    } else {
-                        if (c.checkSelfPermission(android.Manifest.permission.READ_EXTERNAL_STORAGE)
-                                != android.content.pm.PackageManager.PERMISSION_GRANTED) {
-                            cmds.add("pm grant " + pkg + " android.permission.READ_EXTERNAL_STORAGE 2>/dev/null");
-                        }
-                        if (c.checkSelfPermission(android.Manifest.permission.WRITE_EXTERNAL_STORAGE)
-                                != android.content.pm.PackageManager.PERMISSION_GRANTED) {
-                            cmds.add("pm grant " + pkg + " android.permission.WRITE_EXTERNAL_STORAGE 2>/dev/null");
-                        }
-                    }
-                } catch (Throwable ignored) {
-                }
 
                 try {
                     if (android.os.Build.VERSION.SDK_INT < 26 || !c.getPackageManager().canRequestPackageInstalls()) {
@@ -1271,7 +1234,6 @@ final class LocalAdb {
                     }
                 } catch (Throwable ignored) {
                 }
-                cmds.add("appops set " + pkg + " GET_USAGE_STATS allow 2>/dev/null");
                 cmds.add("appops set " + pkg + " ACCESS_RESTRICTED_SETTINGS allow 2>/dev/null");
 
                 // 3. Notification Listener & MediaSession access (both cmd notification allow_listener and
@@ -1531,6 +1493,33 @@ final class LocalAdb {
                     : R.string.text_permissions_revoked_hidden_api_pending;
             if (cb != null) cb.onResult(true, token + I18n.resourceString(appCtx, msgRes));
         }, "local-adb-revoke").start();
+    }
+
+    /**
+     * Best-effort undo of the hidden-API relaxation: deletes the three overrides so the device
+     * returns to factory enforcement. Only possible when the local adb shell is reachable (the
+     * public Settings API has no delete); when it is not, nothing happens and the overrides stay
+     * until the next factory reset — the same limitation documented for permission revoke.
+     */
+    static void resetHiddenApiPolicyAsync(Context c) {
+        if (c == null) return;
+        final Context appCtx = c.getApplicationContext();
+        new Thread(() -> {
+            List<String> cmds = new ArrayList<>();
+            cmds.add("settings delete global hidden_api_policy 2>/dev/null");
+            cmds.add("settings delete global hidden_api_policy_p_apps 2>/dev/null");
+            cmds.add("settings delete global hidden_api_policy_pre_p_apps 2>/dev/null");
+            String[] hosts = {"127.0.0.1", localLanIp()};
+            for (String h : hosts) {
+                if (h == null || h.isEmpty()) continue;
+                int port = resolveOpenPort(appCtx, h, 400);
+                if (port <= 0) continue;
+                try {
+                    runShellCommandsOnHost(appCtx, h, port, cmds, null);
+                    return;
+                } catch (Exception ignored) { }
+            }
+        }, "local-adb-hiddenapi-reset").start();
     }
 
     static void forceStopPackagesAsync(Context c, java.util.List<String> pkgs) {

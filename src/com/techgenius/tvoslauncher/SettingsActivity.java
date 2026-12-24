@@ -65,6 +65,7 @@ public class SettingsActivity extends Activity {
             QUICK = "Quick buttons",
             ADVANCED = "Advanced",
             UPDATES = "Updates",
+            PRIVACY = "Privacy",
             ABOUT = "About",
             SHELF = "Top Shelf",
             PRESENT = "Presentation",
@@ -83,6 +84,7 @@ public class SettingsActivity extends Activity {
         {QUICK, "bolt"},
         {LANGUAGE, "globe"},
         {ADVANCED, "shield"},
+        {PRIVACY, "shield"},
         {UPDATES, "update"},
         {ABOUT, "info"}
     };
@@ -270,6 +272,7 @@ public class SettingsActivity extends Activity {
             case LANGUAGE: return I18n.resourceString(SettingsActivity.this, R.string.text_language);
             case ADVANCED: return I18n.resourceString(SettingsActivity.this, R.string.text_advanced_e7d42a);
             case UPDATES: return I18n.resourceString(SettingsActivity.this, R.string.text_updates_3c957c);
+            case PRIVACY: return I18n.resourceString(SettingsActivity.this, R.string.text_privacy);
             case ABOUT: return I18n.resourceString(SettingsActivity.this, R.string.text_about);
             default: return sec;
         }
@@ -872,6 +875,9 @@ public class SettingsActivity extends Activity {
                     case UPDATES:
                         pageUpdates();
                         break;
+                    case PRIVACY:
+                        pagePrivacy();
+                        break;
                     case ABOUT:
                     default:
                         pageAbout();
@@ -948,9 +954,6 @@ public class SettingsActivity extends Activity {
                     int next = cur == 15 ? 30 : cur == 30 ? 60 : 15;
                     Weather.prefs(this).edit().putInt(Weather.K_REFRESH, next).apply();
                 });
-        row(I18n.resourceString(SettingsActivity.this, R.string.text_weather_source),
-                () -> Weather.sourceName(Weather.source(this)),
-                () -> openSubMenu("weather_source"));
         infoRow(I18n.resourceString(SettingsActivity.this, R.string.text_weather_from),
                 "Open-Meteo",
                 I18n.resourceString(SettingsActivity.this, R.string.text_free_forecast_service_no_account_needed));
@@ -2170,6 +2173,33 @@ public class SettingsActivity extends Activity {
                 .show();
     }
 
+    void pagePrivacy() {
+        section(I18n.resourceString(SettingsActivity.this, R.string.privacy_switches_section));
+        for (String id : Privacy.ALL) {
+            final String fid = id;
+            row(Privacy.label(this, fid),
+                    () -> Privacy.enabled(this, fid)
+                            ? I18n.resourceString(SettingsActivity.this, R.string.status_on)
+                            : I18n.resourceString(SettingsActivity.this, R.string.status_off),
+                    () -> {
+                        Privacy.setEnabled(this, fid, !Privacy.enabled(this, fid));
+                        refreshAll();
+                    });
+        }
+        infoNote(I18n.resourceString(this, R.string.privacy_switches_note));
+
+        section(I18n.resourceString(SettingsActivity.this, R.string.privacy_inventory_section));
+        for (String id : Privacy.ALL) {
+            infoRow(Privacy.label(this, id), null, Privacy.detail(this, id));
+        }
+        infoRow(I18n.resourceString(this, R.string.privacy_inv_search_title), null,
+                I18n.resourceString(this, R.string.privacy_inv_search_detail));
+        infoRow(I18n.resourceString(this, R.string.privacy_inv_updates_title), null,
+                I18n.resourceString(this, R.string.privacy_inv_updates_detail));
+        infoRow(I18n.resourceString(this, R.string.privacy_inv_reddit_title), null,
+                I18n.resourceString(this, R.string.privacy_inv_reddit_detail));
+    }
+
     void pageAbout() {
         section(I18n.resourceString(SettingsActivity.this, R.string.text_application));
         infoRow(I18n.resourceString(SettingsActivity.this, R.string.text_home_screen), "TV Bela", null);
@@ -2264,11 +2294,10 @@ public class SettingsActivity extends Activity {
 
     private String permissionsSummaryCount() {
         int granted = 0;
-        int total = 4;
+        int total = 3;
         if (Perms.isDefaultHome(this)) granted++;
         if (ButtonMapper.isServiceEnabled(this)) granted++;
         if (Perms.hasListener(this)) granted++;
-        if (Perms.hasLocation(this)) granted++;
         return granted + " / " + total + " " + I18n.resourceString(SettingsActivity.this, R.string.text_active_42209d);
     }
 
@@ -2436,6 +2465,7 @@ public class SettingsActivity extends Activity {
         boolean currentlyOn = LocalAdb.isKeepAliveEnabled(this);
         if (currentlyOn) {
             LocalAdb.setKeepAliveEnabled(this, false);
+            LocalAdb.resetHiddenApiPolicyAsync(this);
             refreshAll();
             showStatusMsg(I18n.resourceString(SettingsActivity.this, R.string.text_keep_alive_disabled));
             return;
@@ -2632,8 +2662,6 @@ public class SettingsActivity extends Activity {
             subMenuReleasesCountries();
         } else if ("news_country".equals(subId)) {
             subMenuNewsCountry();
-        } else if ("prayer_location".equals(subId)) {
-            subMenuPrayerLocation();
         } else if ("cp_inputs_mgr".equals(subId)) {
             subMenuControlPanelInputs();
         } else if ("cp_notif_hidden_apps".equals(subId)) {
@@ -2648,8 +2676,6 @@ public class SettingsActivity extends Activity {
             subMenuAmbientThemes();
         } else if ("lock_screen_settings".equals(subId)) {
             subMenuLockScreenSettings();
-        } else if ("weather_source".equals(subId)) {
-            subMenuWeatherSource();
         } else if ("top_shelf".equals(subId)) {
             subMenuTopShelf();
         } else if ("nuvio_apps".equals(subId)) {
@@ -3011,12 +3037,6 @@ public class SettingsActivity extends Activity {
         row("📰  " + I18n.resourceString(this, R.string.text_news_country_setting) + "…",
                 () -> HomeDashboard.getNewsCountrySummary(this),
                 () -> openSubMenu("news_country"));
-        row("🕌  " + I18n.resourceString(SettingsActivity.this, R.string.text_prayer_times_location_3a3188) + "…",
-                () -> HomeDashboard.getPrayerLocationSummary(this),
-                () -> openSubMenu("prayer_location"));
-        row(I18n.resourceString(SettingsActivity.this, R.string.text_prayer_calculation_method_92d541),
-                () -> HomeDashboard.getPrayerMethodName(this),
-                this::promptPrayerMethodDialog);
         row(I18n.resourceString(SettingsActivity.this, R.string.text_add_favorite_football_team_0ba5b6),
                 () -> "＋",
                 this::promptAddFavoriteTeamDialog);
@@ -3108,125 +3128,9 @@ public class SettingsActivity extends Activity {
         infoNote(I18n.resourceString(SettingsActivity.this, R.string.text_by_default_live_news_automatically_syncs));
     }
 
-    private void subMenuPrayerLocation() {
-        mainHeadView.setText(I18n.resourceString(SettingsActivity.this, R.string.text_prayer_times_location_3a3188));
-        backSubMenuRow();
 
-        boolean autoMode = HomeDashboard.isPrayerLocationAuto(this);
-        String wxCity = Weather.place(this);
 
-        section(I18n.resourceString(SettingsActivity.this, R.string.text_location_mode));
-        choiceRow(I18n.resourceString(SettingsActivity.this, R.string.text_sync_with_weather_location),
-                (wxCity != null && !wxCity.isEmpty())
-                        ? I18n.resourceString(SettingsActivity.this, R.string.text_currently_synced_to_e6a065) + wxCity
-                        : I18n.resourceString(SettingsActivity.this, R.string.text_automatically_follows_your_weather_locat),
-                autoMode,
-                () -> {
-                    HomeDashboard.setPrayerLocationAuto(this);
-                    HomeDashboard.fetchPrayerTimes(this, true, null);
-                    rebuildMainRows();
-                });
-        row(I18n.resourceString(SettingsActivity.this, R.string.text_search_city_or_country_96234e),
-                () -> chev(),
-                this::promptPrayerCitySearchDialog);
 
-        section(I18n.resourceString(SettingsActivity.this, R.string.text_popular_cities));
-        String curCustom = HomeDashboard.getEffectivePrayerCity(this);
-        for (int i = 0; i < HomeDashboard.PRAYER_POPULAR_CITIES.length; i++) {
-            final String label = HomeDashboard.PRAYER_POPULAR_CITIES[i][0];
-            final double lat = Double.parseDouble(HomeDashboard.PRAYER_POPULAR_CITIES[i][1]);
-            final double lon = Double.parseDouble(HomeDashboard.PRAYER_POPULAR_CITIES[i][2]);
-            boolean selected = !autoMode && label.equalsIgnoreCase(curCustom);
-            choiceRow(label,
-                    selected ? I18n.resourceString(SettingsActivity.this, R.string.text_selected)
-                             : I18n.resourceString(SettingsActivity.this, R.string.text_press_ok_to_select_this_city),
-                    selected,
-                    () -> {
-                        HomeDashboard.setPrayerLocation(this, label, lat, lon);
-                        HomeDashboard.fetchPrayerTimes(this, true, null);
-                        rebuildMainRows();
-                    });
-        }
-        infoNote(I18n.resourceString(SettingsActivity.this, R.string.text_by_default_prayer_times_syncs_with_the_w));
-    }
-
-    private void promptPrayerCitySearchDialog() {
-        android.widget.EditText in = new android.widget.EditText(this);
-        in.setSingleLine(true);
-        in.setHint(I18n.resourceString(SettingsActivity.this, R.string.text_city_or_country_e_g_istanbul_london));
-        in.setInputType(android.text.InputType.TYPE_CLASS_TEXT | android.text.InputType.TYPE_TEXT_FLAG_CAP_WORDS);
-        int pad = u(14);
-        FrameLayout box = new FrameLayout(this);
-        box.setPaddingRelative(pad, pad / 2, pad, 0);
-        box.addView(in);
-        AlertDialog dlg = dialog(I18n.resourceString(SettingsActivity.this, R.string.text_search_city_or_country_65bcc6))
-                .setView(box)
-                .setPositiveButton(I18n.resourceString(SettingsActivity.this, R.string.text_search_946f53), (d, w) -> {
-                    String q = in.getText().toString().trim();
-                    if (q.isEmpty()) return;
-                    showStatusMsg(I18n.resourceString(SettingsActivity.this, R.string.text_searching));
-                    new Thread(() -> {
-                        List<Weather.Place> found;
-                        try {
-                            found = Weather.search(this, q);
-                        } catch (Exception e) {
-                            found = null;
-                        }
-                        List<Weather.Place> res = found;
-                        runOnUiThread(() -> showPrayerCityMatches(q, res));
-                    }).start();
-                })
-                .setNegativeButton(I18n.resourceString(SettingsActivity.this, R.string.text_cancel), null)
-                .show();
-        Ui.setupDialogEditText(in, dlg);
-        in.requestFocus();
-    }
-
-    private void showPrayerCityMatches(String q, List<Weather.Place> res) {
-        if (isFinishing()) return;
-        showStatusMsg(null);
-        if (res == null) {
-            showStatusMsg(I18n.resourceString(SettingsActivity.this, R.string.text_couldn_t_search_check_the_internet_conne));
-            return;
-        }
-        if (res.isEmpty()) {
-            showStatusMsg(I18n.resourceString(this, R.string.message_no_place_found, q));
-            return;
-        }
-        String[] names = new String[res.size()];
-        for (int i = 0; i < res.size(); i++) {
-            Weather.Place pl = res.get(i);
-            names[i] = pl.detail.isEmpty() ? pl.name : (pl.name + "  \u00b7  " + pl.detail);
-        }
-        dialog(I18n.resourceString(SettingsActivity.this, R.string.text_matching_places))
-                .setItems(names, (d, which) -> {
-                    Weather.Place picked = res.get(which);
-                    String label = picked.detail.isEmpty() ? picked.name : (picked.name + ", " + picked.detail);
-                    HomeDashboard.setPrayerLocation(this, label, picked.lat, picked.lon);
-                    HomeDashboard.fetchPrayerTimes(this, true, null);
-                    rebuildMainRows();
-                })
-                .setNegativeButton(I18n.resourceString(SettingsActivity.this, R.string.text_cancel), null)
-                .show();
-    }
-
-    private void promptPrayerMethodDialog() {
-        int cur = HomeDashboard.getPrayerMethod(this);
-        String[] opts = new String[HomeDashboard.PRAYER_METHOD_IDS.length];
-        for (int i = 0; i < opts.length; i++) {
-            opts[i] = (HomeDashboard.PRAYER_METHOD_IDS[i] == cur ? "✓ " : "   ")
-                    + HomeDashboard.PRAYER_METHOD_NAMES[i];
-        }
-        dialog(I18n.resourceString(SettingsActivity.this, R.string.text_prayer_calculation_method_f4f921))
-                .setItems(opts, (d, which) -> {
-                    if (which >= 0 && which < HomeDashboard.PRAYER_METHOD_IDS.length) {
-                        HomeDashboard.setPrayerMethod(this, HomeDashboard.PRAYER_METHOD_IDS[which]);
-                        refreshAll();
-                    }
-                })
-                .setNegativeButton(I18n.resourceString(SettingsActivity.this, R.string.text_cancel), null)
-                .show();
-    }
 
     private void promptAddFavoriteTeamDialog() {
         android.widget.EditText in = new android.widget.EditText(this);
@@ -3434,15 +3338,14 @@ public class SettingsActivity extends Activity {
                             folder -> rebuildMainRows()));
 
             String folderPath = CustomMedia.getWallpaperShuffleFolder(this, scope);
-            if (!folderPath.isEmpty()) {
-                java.io.File dir = new java.io.File(folderPath);
-                List<java.io.File> files = CustomMedia.listFolderImages(dir);
+            if (folderPath.startsWith("content://")) {
+                List<CustomMedia.DocEntry> files = CustomMedia.listFolderImageDocs(this, scope);
                 if (!files.isEmpty()) {
                     section(I18n.resourceString(SettingsActivity.this, R.string.text_wallpapers_in_folder_tap_to_enable_disab));
-                    for (final java.io.File imgFile : files) {
-                        final String abs = imgFile.getAbsolutePath();
+                    for (final CustomMedia.DocEntry imgFile : files) {
+                        final String abs = imgFile.uri;
                         boolean enabled = !CustomMedia.isFolderImageDisabled(this, scope, abs);
-                        choiceRow("🖼️  " + imgFile.getName(),
+                        choiceRow("🖼️  " + imgFile.name,
                                 enabled ? I18n.resourceString(SettingsActivity.this, R.string.text_enabled_in_shuffle)
                                         : I18n.resourceString(SettingsActivity.this, R.string.text_disabled_ae652f),
                                 enabled,
@@ -3526,24 +3429,6 @@ public class SettingsActivity extends Activity {
             final String name = MainActivity.wallName(this, i);
             choiceRow(name, null, key.equals(cur), () -> {
                 Profiles.homePrefs(this).edit().putString("wallpaper", key).apply();
-                rebuildMainRows();
-            });
-        }
-    }
-
-    private void subMenuWeatherSource() {
-        mainHeadView.setText(I18n.resourceString(SettingsActivity.this, R.string.text_weather_source));
-        backSubMenuRow();
-        section(I18n.resourceString(SettingsActivity.this, R.string.text_forecast_provider));
-        String cur = Weather.source(this);
-        String[] keys = Weather.SOURCES;
-        String[] names = {"Open-Meteo", "MET Norway (Yr)", "wttr.in  (" + I18n.resourceString(SettingsActivity.this, R.string.text_3_days) + ")"};
-        for (int i = 0; i < keys.length; i++) {
-            final String k = keys[i];
-            final String n = names[i];
-            choiceRow(n, null, k.equals(cur), () -> {
-                Weather.prefs(this).edit().putString(Weather.K_SOURCE, k).apply();
-                Weather.changed(this);
                 rebuildMainRows();
             });
         }
@@ -4062,9 +3947,6 @@ public class SettingsActivity extends Activity {
                 () -> Perms.hasListener(this) ? "✓  " + I18n.resourceString(SettingsActivity.this, R.string.text_allowed) : "✗  " + I18n.resourceString(SettingsActivity.this, R.string.text_not_allowed),
                 () -> Perms.requestListener(this));
 
-        row(I18n.resourceString(SettingsActivity.this, R.string.text_wi_fi_name_location),
-                () -> Perms.hasLocation(this) ? "✓  " + I18n.resourceString(SettingsActivity.this, R.string.text_allowed) : "✗  " + I18n.resourceString(SettingsActivity.this, R.string.text_not_allowed),
-                () -> Perms.requestLocation(this));
     }
 
     // ---------------- CleanYourTV Native Right-Side Sub-Menus ----------------
@@ -5352,7 +5234,7 @@ public class SettingsActivity extends Activity {
                     SCENE_THUMB_CACHE.remove("folder_scene");
                     Scenes.enableFolderShuffleScene(this, true);
                     rebuildMainRows();
-                    String name = dir.getName();
+                    String name = dir;
                     showStatusMsg(I18n.resourceString(this, name.isEmpty()
                             ? R.string.folder_shuffle_enabled_empty : R.string.folder_shuffle_enabled, name));
                 });
@@ -5504,7 +5386,7 @@ public class SettingsActivity extends Activity {
                     SCENE_THUMB_CACHE.remove("folder_classic");
                     Profiles.homePrefs(this).edit().putString("wallpaper", MainActivity.FOLDER_SHUFFLE_WALL_KEY).apply();
                     rebuildMainRows();
-                    String name = dir.getName();
+                    String name = dir;
                     showStatusMsg(I18n.resourceString(this, name.isEmpty()
                             ? R.string.folder_shuffle_enabled_empty : R.string.folder_shuffle_enabled, name));
                 });
@@ -5906,7 +5788,7 @@ public class SettingsActivity extends Activity {
                     SCENE_THUMB_CACHE.remove("folder_lock");
                     Scenes.enableLockScene(this, Scenes.LOCK_FOLDER_SHUFFLE_ID, true);
                     rebuildMainRows();
-                    String name = dir.getName();
+                    String name = dir;
                     showStatusMsg(I18n.resourceString(this, name.isEmpty()
                             ? R.string.lock_folder_shuffle_enabled_empty : R.string.lock_folder_shuffle_enabled, name));
                 });

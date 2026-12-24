@@ -43,7 +43,7 @@ import java.util.regex.Pattern;
  * fails soft (no films / no trailer) and the next source is tried.
  *
  * <ul>
- * <li>Listings: the AlloCin&eacute; network's "now showing" page for TR (Beyazperde), FR (AlloCin&eacute;),
+ * <li>Listings: the AlloCin&eacute; network's "now showing" page for FR (AlloCin&eacute;),
  * ES (SensaCine) and BR (AdoroCinema), parsed from HTML; every other country (or when that page
  * gives nothing) uses JustWatch's public GraphQL titles with the {@code CINEMA} monetization type.
  * One listing request per refresh, at most once an hour; only non-empty lists are cached.</li>
@@ -123,7 +123,6 @@ final class NowInCinemas {
 
     /** AlloCin&eacute;-network "now showing" pages: { country, site, list path, date locale, date pattern }. */
     private static final String[][] ALLOCINE_SITES = {
-        {"TR", "https://www.beyazperde.com", "/filmler/vizyondakiler/sinema-sayisi/", "tr-TR", "d MMMM yyyy"},
         {"FR", "https://www.allocine.fr", "/film/aucinema/", "fr-FR", "d MMMM yyyy"},
         {"ES", "https://www.sensacine.com", "/peliculas/en-cartelera/cines/", "es-ES", "d 'de' MMMM 'de' yyyy"},
         {"BR", "https://www.adorocinema.com", "/filmes/numero-cinemas/", "pt-BR", "d 'de' MMMM 'de' yyyy"},
@@ -211,9 +210,6 @@ final class NowInCinemas {
 
     /**
      * Blocking fetch (call off the UI thread):
-     * - For TR: blends Beyazperde (local Turkish cinema releases + MP4 trailers) with JustWatch's
-     *   international cinema releases localized to the UI language so Hollywood blockbusters
-     *   (Spider-Man, Odyssey, Resident Evil, etc.) appear alongside Turkish cinema releases.
      * - For FR/ES/BR: uses the AlloCin&eacute;-network site, falling back to JustWatch.
      * - For all other countries: uses JustWatch for that country, falling back to international
      *   JustWatch cinema releases (localized to the UI language) when JustWatch has no local
@@ -230,17 +226,6 @@ final class NowInCinemas {
                 localFilms = fetchAllocine(site);
                 anyAnswered = true;
             } catch (Exception ignored) {
-            }
-            if ("TR".equalsIgnoreCase(cc)) {
-                List<Film> intlFilms = Collections.emptyList();
-                try {
-                    intlFilms = fetchJustWatch("US", lang);
-                    anyAnswered = true;
-                } catch (Exception ignored) {
-                }
-                List<Film> merged = mergeFilms(intlFilms, localFilms, MAX_FILMS);
-                if (!merged.isEmpty()) return new Result(merged, false);
-                return new Result(Collections.<Film>emptyList(), !anyAnswered);
             }
             if (!localFilms.isEmpty()) return new Result(localFilms, false);
         }
@@ -261,26 +246,6 @@ final class NowInCinemas {
         return new Result(Collections.<Film>emptyList(), !anyAnswered);
     }
 
-    /** Interleaves two film lists while deduplicating by normalized title. */
-    private static List<Film> mergeFilms(List<Film> primary, List<Film> secondary, int limit) {
-        List<Film> out = new ArrayList<>();
-        Set<String> seen = new HashSet<>();
-        int i = 0, j = 0;
-        while (out.size() < limit && (i < primary.size() || j < secondary.size())) {
-            if (i < primary.size()) {
-                Film f = primary.get(i++);
-                String key = normTitle(f.title);
-                if (!key.isEmpty() && seen.add(key)) out.add(f);
-            }
-            if (out.size() >= limit) break;
-            if (j < secondary.size()) {
-                Film f = secondary.get(j++);
-                String key = normTitle(f.title);
-                if (!key.isEmpty() && seen.add(key)) out.add(f);
-            }
-        }
-        return out;
-    }
 
     private static String normTitle(String title) {
         if (title == null) return "";
